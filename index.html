@@ -35,6 +35,9 @@
       <label for="nama">Nama Lengkap</label>
       <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required>
 
+      <label for="nim">Nomor Induk Mahasiswa (NIM)</label>
+      <input type="text" id="nim" placeholder="Contoh: 230101001" required>
+
       <label for="instansi">Asal Instansi / Universitas</label>
       <input type="text" id="instansi" placeholder="Contoh: Universitas Mulawarman" required>
 
@@ -70,6 +73,7 @@
       const payload = {
         peran: document.getElementById("peran").value,
         nama: document.getElementById("nama").value,
+        nim: document.getElementById("nim").value,
         instansi: document.getElementById("instansi").value,
         whatsapp: document.getElementById("whatsapp").value,
         keterangan: "Hadir"
