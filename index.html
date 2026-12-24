@@ -5,47 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Absensi LKEI 2027</title>
 
+  <!-- Google Fonts: Roboto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="LKEI • Lembaga Kajian Ekonomi Islam" />
-  <meta property="og:description" content="Sistem Absensi Terintegrasi Edisi 2027 - Presensi Kehadiran Online LKEI." />
-  <meta property="og:image" content="https://ahmaddaffa359-dot.github.io/absen-seminar/logo-lkei.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://ahmaddaffa359-dot.github.io/absen-seminar/logo-lkei.png" />
-
   <style>
     :root {
       --bg-gradient: linear-gradient(180deg, #dcf0e3 0%, #f4f9f6 40%, #ffffff 100%);
-      --card-bg: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.75);
       --text-dark: #1e3325;
       --text-muted: #6b8272;
       --accent-green: #11532f;
       --accent-gold: #c2a11b;
-      --gradient-banner: linear-gradient(135deg, #0e4426 0%, #176539 45%, #b2971b 100%);
-      --border-color: #e2ede5;
-      --input-bg: #f8fbf9;
-      --chip-bg: #f5f8f6;
+      --gradient-banner: linear-gradient(135deg, rgba(14, 68, 38, 0.88) 0%, rgba(23, 101, 57, 0.88) 45%, rgba(178, 151, 27, 0.88) 100%);
+      --border-color: rgba(255, 255, 255, 0.6);
+      --input-bg: rgba(248, 251, 249, 0.8);
+      --chip-bg: rgba(245, 248, 246, 0.8);
       --danger: #b91c1c;
       --success: #15803d;
+      --glass-shadow: 0 8px 32px 0 rgba(17, 83, 47, 0.12);
+      --glass-blur: blur(14px);
     }
 
     body.dark {
       --bg-gradient: linear-gradient(180deg, #0b1c13 0%, #11241a 50%, #0d1712 100%);
-      --card-bg: #17271e;
+      --card-bg: rgba(23, 39, 30, 0.75);
       --text-dark: #eaf4ee;
       --text-muted: #9db3a5;
       --accent-green: #38b36d;
       --accent-gold: #e0bd2d;
-      --gradient-banner: linear-gradient(135deg, #092e1a 0%, #124d2c 48%, #8f7712 100%);
-      --border-color: #284033;
-      --input-bg: #111f17;
-      --chip-bg: #1d3126;
+      --gradient-banner: linear-gradient(135deg, rgba(9, 46, 26, 0.88) 0%, rgba(18, 77, 44, 0.88) 48%, rgba(143, 119, 18, 0.88) 100%);
+      --border-color: rgba(40, 64, 51, 0.6);
+      --input-bg: rgba(17, 31, 23, 0.8);
+      --chip-bg: rgba(29, 49, 38, 0.8);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -62,26 +56,48 @@
     .container { max-width: 500px; margin: 0 auto; }
 
     .header-card, .banner-card, .status-card, .info-card, .content-card {
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-color);
       border-radius: 24px;
       margin-bottom: 12px;
+      box-shadow: var(--glass-shadow);
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
+    /* HEADER */
     .header-card {
-      background: var(--card-bg);
       padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 16px rgba(17, 83, 47, 0.06);
-      border: 1px solid var(--border-color);
+      gap: 10px;
     }
-    .header-left { display: flex; align-items: center; gap: 10px; }
-    .header-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .header-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); flex-shrink: 0; }
+    .header-info { min-width: 0; flex: 1; }
     .header-info h1 { margin: 0; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; }
-    .header-info h2 { margin: 1px 0 0; font-size: 0.95rem; font-weight: 700; color: var(--text-dark); }
-    .header-info p { margin: 1px 0 0; font-size: 0.72rem; color: var(--text-muted); }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-info h2 { margin: 1px 0 0; font-size: 0.95rem; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-event-pill {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border-color);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-info p { margin: 2px 0 0; font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .theme-icon {
       font-size: 1.05rem;
       cursor: pointer;
@@ -97,7 +113,7 @@
     }
     .theme-icon:active { transform: scale(0.9); }
     .status-badge {
-      background: rgba(17, 83, 47, 0.12);
+      background: var(--chip-bg);
       color: var(--accent-green);
       font-size: 0.7rem;
       font-weight: 700;
@@ -107,14 +123,14 @@
       letter-spacing: 0.5px;
     }
 
+    /* BANNER + POSTER */
     .banner-card {
       background: var(--gradient-banner);
       padding: 20px 18px;
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(17, 68, 38, 0.22);
     }
     .banner-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; font-weight: 700; }
-    .banner-title { font-size: 1.35rem; font-weight: 700; margin: 4px 0 10px; }
+    .banner-title { font-size: 1.3rem; font-weight: 700; margin: 4px 0 10px; line-height: 1.25; }
     .pill-role {
       display: inline-block;
       background: rgba(0, 0, 0, 0.25);
@@ -124,16 +140,29 @@
       font-weight: 700;
       padding: 4px 12px;
       color: #f4ea7c;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       text-transform: uppercase;
+    }
+    .poster-box {
+      display: none;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .poster-box.active { display: block; animation: tabFadeIn 0.28s ease; }
+    .poster-box img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
     }
     .banner-meta { font-size: 0.72rem; line-height: 1.4; opacity: 0.88; border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 8px; }
 
+    /* STATUS & CALENDAR */
     .status-card, .info-card, .content-card {
-      background: var(--card-bg);
       padding: 16px 18px;
-      box-shadow: 0 4px 16px rgba(17, 83, 47, 0.06);
-      border: 1px solid var(--border-color);
     }
     .status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.82rem; }
     .status-label { font-weight: 500; }
@@ -159,45 +188,102 @@
     .day-circle.active { border: 2px solid var(--accent-green); background: var(--card-bg); color: var(--accent-green); }
     .day-circle.active span { background: var(--accent-green); color: #ffffff; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.75rem; }
 
+    /* CUACA KALTIM */
     .info-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .info-title { margin: 0; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent-green); }
     .info-sub { font-size: 0.7rem; color: var(--text-muted); }
-    .weather-select {
-      width: auto;
-      min-width: 175px;
-      padding: 6px 10px;
-      border-radius: 12px;
+
+    .weather-controls { display: flex; align-items: center; gap: 8px; }
+    .weather-batch-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: var(--chip-bg);
       border: 1px solid var(--border-color);
-      background: var(--input-bg);
-      color: var(--text-dark);
-      font-size: 0.76rem;
-      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .weather-box {
+    .weather-pause-btn {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: var(--chip-bg);
+      border: 1px solid var(--border-color);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .weather-slider-viewport {
+      max-height: 295px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .weather-slider-viewport::-webkit-scrollbar { width: 5px; }
+    .weather-slider-viewport::-webkit-scrollbar-thumb { background: rgba(17, 83, 47, 0.25); border-radius: 999px; }
+
+    .weather-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    .weather-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: var(--chip-bg);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 10px 13px;
+      opacity: 0;
+      transform: translateY(-16px) scale(0.985);
+      will-change: transform, opacity;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .weather-temp { font-size: 1.45rem; font-weight: 900; line-height: 1; }
-    .weather-desc { font-size: 0.8rem; font-weight: 700; margin-top: 3px; }
-    .weather-meta { font-size: 0.72rem; color: var(--text-muted); text-align: right; }
+    .weather-item.enter { animation: weatherStackIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .weather-item.exit { animation: weatherStackOut 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .weather-item:hover { box-shadow: 0 4px 12px rgba(17, 83, 47, 0.08); }
 
-    .prayer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .prayer-item {
-      background: var(--chip-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
+    @keyframes weatherStackIn {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes weatherStackOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(14px) scale(0.98); }
+    }
+
+    .w-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .w-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; flex-shrink: 0;
+    }
+    .w-city { font-size: 0.82rem; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .w-desc { font-size: 0.7rem; color: var(--text-muted); margin-top: 1px; }
+    .w-right { text-align: right; flex-shrink: 0; }
+    .w-temp { font-size: 1.05rem; font-weight: 900; color: var(--accent-green); line-height: 1; }
+    .w-hum { font-size: 0.66rem; color: var(--text-muted); margin-top: 2px; }
+
+    .weather-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 0.68rem; color: var(--text-muted); }
+    .weather-dots { display: flex; align-items: center; gap: 6px; }
+    .w-dot {
+      width: 8px; height: 8px; border-radius: 999px;
+      border: none; padding: 0; cursor: pointer;
+      background: var(--border-color);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .w-dot.active { width: 22px; background: var(--accent-green); }
+
+    /* JADWAL SHOLAT */
+    .prayer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .prayer-item { background: var(--chip-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 8px 4px; text-align: center; }
     .prayer-name { font-size: 0.64rem; color: var(--text-muted); font-weight: 500; }
     .prayer-time { font-size: 0.78rem; font-weight: 700; margin-top: 2px; color: var(--text-dark); }
 
+    /* FORM & CONTENT */
     .section-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent-green); margin: 0 0 16px; border-bottom: 2px solid var(--border-color); padding-bottom: 6px; }
     .field-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.78rem; font-weight: 500; margin-bottom: 6px; }
@@ -216,6 +302,9 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent-green); box-shadow: 0 0 0 3px rgba(17, 83, 47, 0.1); }
 
+    .password-row { display: flex; gap: 8px; align-items: center; }
+    .password-row input { flex: 1; }
+
     .file-input-wrapper {
       position: relative;
       border: 2px dashed var(--border-color);
@@ -226,8 +315,9 @@
       cursor: pointer;
     }
     .file-input-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .file-preview { margin-top: 8px; max-height: 120px; border-radius: 10px; object-fit: contain; display: none; }
+    .file-preview { margin-top: 8px; max-height: 150px; border-radius: 10px; object-fit: contain; display: none; }
 
+    .btn-row { display: flex; gap: 8px; align-items: center; }
     .btn-submit {
       width: 100%;
       padding: 14px;
@@ -238,6 +328,7 @@
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 83, 47, 0.25);
       transition: transform 0.12s ease, opacity 0.2s ease;
     }
     .btn-submit:active { transform: scale(0.98); }
@@ -271,9 +362,12 @@
     .alert-success { background: #e6f6ee; border: 1px solid #a3e6be; color: #155724; }
     .alert-error { background: #fef2f2; border: 1px solid #fca5a5; color: #721c24; }
 
+    /* DOCK & FLOATING MENU */
     .dock-container { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 472px; z-index: 1000; }
     .floating-menu-box {
       background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border-radius: 20px;
       box-shadow: 0 10px 32px rgba(17, 68, 38, 0.22);
       border: 1px solid var(--border-color);
@@ -304,7 +398,10 @@
     .floating-item span { font-size: 0.82rem; font-weight: 500; }
 
     .dock {
-      background: var(--card-bg); border-radius: 30px; display: flex; align-items: center;
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-radius: 30px; display: flex; align-items: center;
       justify-content: space-between; padding: 6px 12px 6px 6px;
       box-shadow: 0 8px 30px rgba(17, 68, 38, 0.16); border: 1px solid var(--border-color);
     }
@@ -332,13 +429,15 @@
 </head>
 <body>
   <div class="container">
+    <!-- HEADER (DENGAN NAMA KEGIATAN AKTIF) -->
     <header class="header-card">
       <div class="header-left">
         <img class="header-logo" src="logo-lkei.png" alt="Logo LKEI" onerror="this.src='https://placehold.co/100x100?text=LKEI'" />
         <div class="header-info">
           <h1>LKEI • Lembaga Kajian Ekonomi Islam</h1>
           <h2 id="salamWaktu">Selamat Pagi, LKEI 2027</h2>
-          <p>Samarinda &amp; Kaltim • Presensi Terintegrasi</p>
+          <div class="header-event-pill" id="headerKegiatanLabel">Kegiatan: Absensi Umum</div>
+          <p>Samarinda & Kaltim • Presensi Terintegrasi</p>
         </div>
       </div>
       <div class="header-right">
@@ -347,13 +446,20 @@
       </div>
     </header>
 
+    <!-- BANNER + POSTER KEGIATAN -->
     <div class="banner-card">
       <div class="banner-sub">Lembaga Kajian Ekonomi Islam • Edisi 2027</div>
       <h2 class="banner-title" id="bannerJudul">Daftar Hadir: Absensi Umum</h2>
       <div class="pill-role" id="bannerPeran">Peran: Peserta</div>
-      <div class="banner-meta">Parameter QR: ?kegiatan=...&amp;peran=Peserta|Panitia</div>
+
+      <div class="poster-box" id="posterDisplayBox">
+        <img id="posterDisplayImg" src="" alt="Poster Kegiatan" />
+      </div>
+
+      <div class="banner-meta">Parameter QR: ?kegiatan=...&peran=Peserta|Panitia</div>
     </div>
 
+    <!-- STATUS SESI -->
     <div class="status-card">
       <div class="status-row">
         <span class="status-label">Status Sesi</span>
@@ -368,34 +474,33 @@
       </div>
     </div>
 
+    <!-- SLIDE CUACA KALIMANTAN TIMUR -->
     <section class="info-card" aria-label="Prakiraan Cuaca Kalimantan Timur">
       <div class="info-top">
         <div>
           <h3 class="info-title">Cuaca Kalimantan Timur</h3>
-          <div class="info-sub">Seluruh Kab/Kota (WITA)</div>
+          <div class="info-sub">5 Kab/Kota per slide • Bisa di-scroll</div>
         </div>
-        <select id="kaltimRegionSelect" class="weather-select" aria-label="Pilih Kabupaten atau Kota di Kalimantan Timur">
-          <option value="samarinda" selected>Kota Samarinda</option>
-          <option value="balikpapan">Kota Balikpapan</option>
-          <option value="bontang">Kota Bontang</option>
-          <option value="kukar">Kab. Kutai Kartanegara</option>
-          <option value="kutim">Kab. Kutai Timur</option>
-          <option value="kubar">Kab. Kutai Barat</option>
-          <option value="berau">Kab. Berau</option>
-          <option value="paser">Kab. Paser</option>
-          <option value="ppu">Kab. Penajam Paser Utara</option>
-          <option value="mahulu">Kab. Mahakam Ulu</option>
-        </select>
+        <div class="weather-controls">
+          <span class="weather-batch-badge" id="weatherBatchBadge">Slide 1/2</span>
+          <button type="button" class="weather-pause-btn" id="weatherPauseBtn">Jeda</button>
+        </div>
       </div>
-      <div class="weather-box">
-        <div>
-          <div class="weather-temp" id="weatherTemp">25°C</div>
-          <div class="weather-desc" id="weatherDesc">Hujan Ringan</div>
+
+      <div class="weather-slider-viewport" id="weatherViewport">
+        <div class="weather-stack" id="weatherStack"></div>
+      </div>
+
+      <div class="weather-footer">
+        <span id="weatherStatusNote">Berganti otomatis tiap 6 detik</span>
+        <div class="weather-dots" aria-label="Pilih Slide Cuaca">
+          <button type="button" class="w-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="w-dot" data-slide="1" aria-label="Slide 2"></button>
         </div>
-        <div class="weather-meta" id="weatherMeta">Kota Samarinda<br/>Referensi BMKG / Open-Meteo</div>
       </div>
     </section>
 
+    <!-- JADWAL SHOLAT KHUSUS KOTA SAMARINDA -->
     <section class="info-card" aria-label="Jadwal Sholat Kota Samarinda">
       <div class="info-top">
         <h3 class="info-title">Jadwal Sholat • Kota Samarinda</h3>
@@ -410,6 +515,7 @@
       </div>
     </section>
 
+    <!-- TAB FORM -->
     <section id="tab-form" class="content-card tab-panel active">
       <h3 class="section-title">Identitas Kehadiran</h3>
       <form id="absenForm">
@@ -455,6 +561,7 @@
       </form>
     </section>
 
+    <!-- TAB REKAP -->
     <section id="tab-rekap" class="content-card tab-panel">
       <div class="rekap-header">
         <h3 class="section-title" style="margin:0;">Rekap Kehadiran</h3>
@@ -472,17 +579,30 @@
       </div>
     </section>
 
+    <!-- TAB ADMIN -->
     <section id="tab-admin" class="content-card tab-panel">
       <div id="adminGate">
         <h3 class="section-title">Login Admin</h3>
         <form id="adminLoginForm">
           <div class="field-group">
             <label for="adminUser">Username</label>
-            <input id="adminUser" type="text" placeholder="Masukkan username admin" required />
+            <input id="adminUser" type="text" placeholder="Masukkan username admin" autocomplete="username" autocapitalize="off" required />
           </div>
           <div class="field-group">
             <label for="adminPass">Password</label>
-            <input id="adminPass" type="password" placeholder="Masukkan password" required />
+            <div class="password-row">
+              <input
+                id="adminPass"
+                type="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                required
+              />
+              <button type="button" id="toggleAdminPass" class="btn-refresh" style="white-space:nowrap; padding:11px 12px;">Lihat</button>
+            </div>
           </div>
           <button type="submit" class="btn-submit" id="adminLoginBtn">Masuk</button>
           <div id="adminLoginErr" class="admin-err"></div>
@@ -494,9 +614,10 @@
           <h3 class="section-title" style="margin:0;">Panel Admin</h3>
           <button type="button" class="admin-logout" id="adminLogoutBtn">Keluar</button>
         </div>
+
         <form id="adminKonfigForm" style="margin-bottom: 24px;">
           <div class="field-group">
-            <label for="konfigJudul">Nama Kegiatan Aktif</label>
+            <label for="konfigJudul">Nama Kegiatan (Header & Sesi)</label>
             <input id="konfigJudul" type="text" value="Absensi_Umum" required />
           </div>
           <div class="field-group">
@@ -506,7 +627,18 @@
               <option value="TUTUP">TUTUP (Sesi Selesai)</option>
             </select>
           </div>
-          <button type="submit" class="btn-submit" style="padding:10px;">Simpan Konfigurasi</button>
+          <div class="field-group">
+            <label>Poster Kegiatan <span class="optional-tag">(Upload langsung tampil di banner)</span></label>
+            <div class="file-input-wrapper">
+              <span id="posterFileLabel" style="font-size:0.8rem; font-weight:500;">🖼️ Pilih / Upload Poster Kegiatan</span>
+              <input id="posterInput" type="file" accept="image/*" />
+            </div>
+            <img id="posterAdminPreview" class="file-preview" alt="Pratinjau Poster" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-submit" style="padding:11px;">Simpan Konfigurasi & Poster</button>
+            <button type="button" class="btn-refresh" id="btnHapusPoster" style="padding:11px 12px; white-space:nowrap;">Hapus Poster</button>
+          </div>
           <div id="konfigAlert" class="alert"></div>
         </form>
 
@@ -527,6 +659,7 @@
       </div>
     </section>
 
+    <!-- DOCK & FLOATING MENU -->
     <div class="dock-container">
       <div class="floating-menu-box" id="floatingMenu">
         <div class="floating-item" data-action="quick-form">
@@ -572,24 +705,26 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
     const ADMIN_SESSION_KEY = "lkei_admin_creds_2027";
+    const POSTER_STORAGE_KEY = "lkei_poster_kegiatan_2027";
+    const KEGIATAN_STORAGE_KEY = "lkei_kegiatan_aktif_2027";
 
-    const KALTIM_REGIONS = {
-      samarinda:  { label: "Kota Samarinda",           lat: -0.5022, lon: 117.1537, fallback: "25–31°C • Hujan Ringan" },
-      balikpapan: { label: "Kota Balikpapan",          lat: -1.2379, lon: 116.8529, fallback: "25–31°C • Hujan Ringan" },
-      bontang:    { label: "Kota Bontang",             lat: 0.1333,  lon: 117.5000, fallback: "25–32°C • Hujan Ringan" },
-      kukar:      { label: "Kab. Kutai Kartanegara",   lat: -0.4402, lon: 116.9826, fallback: "24–33°C • Hujan Ringan" },
-      kutim:      { label: "Kab. Kutai Timur",         lat: 0.5697,  lon: 117.5356, fallback: "24–30°C • Hujan Ringan" },
-      kubar:      { label: "Kab. Kutai Barat",         lat: -0.2369, lon: 115.7989, fallback: "25–32°C • Hujan Ringan" },
-      berau:      { label: "Kab. Berau",               lat: 2.1500,  lon: 117.5000, fallback: "23–28°C • Hujan Ringan" },
-      paser:      { label: "Kab. Paser",               lat: -1.9167, lon: 116.1833, fallback: "24–31°C • Hujan Petir" },
-      ppu:        { label: "Kab. Penajam Paser Utara", lat: -1.2500, lon: 116.6500, fallback: "24–31°C • Hujan Ringan" },
-      mahulu:     { label: "Kab. Mahakam Ulu",         lat: 0.7200,  lon: 115.3500, fallback: "21–29°C • Hujan Ringan" }
-    };
+    const KALTIM_LIST = [
+      { key: "samarinda",  label: "Kota Samarinda",           lat: -0.5022, lon: 117.1537, temp: 26, desc: "Berawan Tebal", hum: 94, icon: "☁️" },
+      { key: "balikpapan", label: "Kota Balikpapan",          lat: -1.2379, lon: 116.8529, temp: 27, desc: "Hujan Ringan",  hum: 88, icon: "🌦️" },
+      { key: "bontang",    label: "Kota Bontang",             lat: 0.1333,  lon: 117.5000, temp: 28, desc: "Cerah Berawan", hum: 82, icon: "⛅" },
+      { key: "kukar",      label: "Kab. Kutai Kartanegara",   lat: -0.4402, lon: 116.9826, temp: 26, desc: "Hujan Ringan",  hum: 92, icon: "🌧️" },
+      { key: "kutim",      label: "Kab. Kutai Timur",         lat: 0.5697,  lon: 117.5356, temp: 27, desc: "Berawan",       hum: 86, icon: "☁️" },
+      { key: "kubar",      label: "Kab. Kutai Barat",         lat: -0.2369, lon: 115.7989, temp: 25, desc: "Hujan Sedang",  hum: 95, icon: "🌧️" },
+      { key: "berau",      label: "Kab. Berau",               lat: 2.1500,  lon: 117.5000, temp: 25, desc: "Hujan Ringan",  hum: 93, icon: "🌦️" },
+      { key: "paser",      label: "Kab. Paser",               lat: -1.9167, lon: 116.1833, temp: 26, desc: "Hujan Petir",   hum: 91, icon: "⛈️" },
+      { key: "ppu",        label: "Kab. Penajam Paser Utara", lat: -1.2500, lon: 116.6500, temp: 27, desc: "Hujan Ringan",  hum: 87, icon: "🌦️" },
+      { key: "mahulu",     label: "Kab. Mahakam Ulu",         lat: 0.7200,  lon: 115.3500, temp: 23, desc: "Kabut / Hujan", hum: 97, icon: "🌫️" }
+    ];
 
-    const WMO_LABEL = {
-      0: "Cerah", 1: "Cerah Berawan", 2: "Berawan Sebagian", 3: "Berawan Tebal",
-      45: "Kabut", 48: "Kabut", 51: "Gerimis", 61: "Hujan Ringan", 63: "Hujan Sedang",
-      65: "Hujan Lebat", 80: "Hujan Lokal", 95: "Hujan Petir"
+    const WMO_MAP = {
+      0: ["Cerah", "☀️"], 1: ["Cerah Berawan", "🌤️"], 2: ["Berawan Sebagian", "⛅"], 3: ["Berawan Tebal", "☁️"],
+      45: ["Kabut", "🌫️"], 48: ["Kabut", "🌫️"], 51: ["Gerimis", "🌦️"], 61: ["Hujan Ringan", "🌦️"],
+      63: ["Hujan Sedang", "🌧️"], 65: ["Hujan Lebat", "🌧️"], 80: ["Hujan Lokal", "🌦️"], 95: ["Hujan Petir", "⛈️"]
     };
 
     const SAMARINDA_PRAYER_FALLBACK = {
@@ -597,8 +732,9 @@
     };
 
     const escapeHtml = (str = "") =>
-      String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      String(str).replace(/&/g, "&").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, """).replace(/'/g, "'");
 
+    // 1. Dark/Light Mode
     const themeToggle = document.getElementById("themeToggle");
     if (localStorage.getItem("lkei_theme") === "dark") {
       document.body.classList.add("dark");
@@ -610,36 +746,131 @@
       themeToggle.textContent = isDark ? "☀️" : "🌙";
     });
 
+    // 2. Salam WITA
     const witaHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", hour12: false }).format(new Date()));
     const salamText = witaHour < 11 ? "Selamat Pagi" : witaHour < 15 ? "Selamat Siang" : witaHour < 18 ? "Selamat Sore" : "Selamat Malam";
     document.getElementById("salamWaktu").textContent = `${salamText}, LKEI 2027`;
 
-    const regionSelect = document.getElementById("kaltimRegionSelect");
-    async function muatCuacaKaltim() {
-      const cfg = KALTIM_REGIONS[regionSelect.value] || KALTIM_REGIONS.samarinda;
-      const tempEl = document.getElementById("weatherTemp");
-      const descEl = document.getElementById("weatherDesc");
-      const metaEl = document.getElementById("weatherMeta");
+    // 3. Slide Cuaca Kaltim
+    const weatherStack = document.getElementById("weatherStack");
+    const weatherViewport = document.getElementById("weatherViewport");
+    const weatherBatchBadge = document.getElementById("weatherBatchBadge");
+    const weatherPauseBtn = document.getElementById("weatherPauseBtn");
+    const weatherStatusNote = document.getElementById("weatherStatusNote");
+    const weatherDots = document.querySelectorAll(".w-dot");
 
+    let currentWeatherSlide = 0;
+    let isWeatherPaused = false;
+    let isUserInteracting = false;
+    let weatherTimer = null;
+    let isAnimatingSlide = false;
+
+    function renderWeatherSlide(slideIndex, animateExit = false) {
+      if (isAnimatingSlide) return;
+      isAnimatingSlide = true;
+
+      const start = slideIndex * 5;
+      const items = KALTIM_LIST.slice(start, start + 5);
+
+      const mountNewItems = () => {
+        weatherViewport.scrollTop = 0;
+        weatherStack.innerHTML = items.map((c, idx) => `
+          <div class="weather-item enter" style="animation-delay: ${idx * 110}ms;">
+            <div class="w-left">
+              <div class="w-icon">${escapeHtml(c.icon)}</div>
+              <div style="min-width:0;">
+                <div class="w-city">${escapeHtml(c.label)}</div>
+                <div class="w-desc">${escapeHtml(c.desc)}</div>
+              </div>
+            </div>
+            <div class="w-right">
+              <div class="w-temp">${escapeHtml(c.temp)}°C</div>
+              <div class="w-hum">Lembap ${escapeHtml(c.hum)}%</div>
+            </div>
+          </div>
+        `).join("");
+
+        weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/2`;
+        weatherDots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
+        currentWeatherSlide = slideIndex;
+        setTimeout(() => { isAnimatingSlide = false; }, 650);
+      };
+
+      if (animateExit && weatherStack.children.length > 0) {
+        Array.from(weatherStack.children).forEach((el, idx) => {
+          el.classList.remove("enter");
+          el.style.animationDelay = `${idx * 45}ms`;
+          el.classList.add("exit");
+        });
+        setTimeout(mountNewItems, 420);
+      } else {
+        mountNewItems();
+      }
+    }
+
+    function startWeatherAutoSlide() {
+      clearInterval(weatherTimer);
+      weatherTimer = setInterval(() => {
+        if (!isWeatherPaused && !isUserInteracting) {
+          const next = (currentWeatherSlide + 1) % 2;
+          renderWeatherSlide(next, true);
+        }
+      }, 6000);
+    }
+
+    weatherPauseBtn.addEventListener("click", () => {
+      isWeatherPaused = !isWeatherPaused;
+      weatherPauseBtn.textContent = isWeatherPaused ? "Lanjut" : "Jeda";
+      weatherStatusNote.textContent = isWeatherPaused ? "Slide dijeda manual" : "Berganti otomatis tiap 6 detik";
+    });
+
+    weatherDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slide);
+        if (idx !== currentWeatherSlide) {
+          renderWeatherSlide(idx, true);
+          startWeatherAutoSlide();
+        }
+      });
+    });
+
+    const pauseTemp = () => {
+      isUserInteracting = true;
+      if (!isWeatherPaused) weatherStatusNote.textContent = "Dijeda sementara saat membaca";
+    };
+    const resumeTemp = () => {
+      isUserInteracting = false;
+      if (!isWeatherPaused) weatherStatusNote.textContent = "Berganti otomatis tiap 6 detik";
+    };
+    weatherViewport.addEventListener("mouseenter", pauseTemp);
+    weatherViewport.addEventListener("mouseleave", resumeTemp);
+    weatherViewport.addEventListener("touchstart", pauseTemp, { passive: true });
+    weatherViewport.addEventListener("touchend", () => setTimeout(resumeTemp, 1200), { passive: true });
+
+    async function muatCuacaSemuaKaltim() {
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FMakassar`;
+        const lats = KALTIM_LIST.map((c) => c.lat).join(",");
+        const lons = KALTIM_LIST.map((c) => c.lon).join(",");
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FMakassar`;
         const res = await fetch(url);
         const data = await res.json();
-        const curr = data?.current;
-        if (curr && typeof curr.temperature_2m === "number") {
-          tempEl.textContent = `${Math.round(curr.temperature_2m)}°C`;
-          descEl.textContent = WMO_LABEL[curr.weather_code] || "Berawan";
-          metaEl.innerHTML = `${escapeHtml(cfg.label)} • Lembap ${curr.relative_humidity_2m}%<br/>WITA (Tanpa GPS)`;
-          return;
-        }
+        const arr = Array.isArray(data) ? data : [data];
+
+        arr.forEach((entry, i) => {
+          const curr = entry?.current;
+          if (curr && KALTIM_LIST[i]) {
+            KALTIM_LIST[i].temp = Math.round(curr.temperature_2m);
+            KALTIM_LIST[i].hum = curr.relative_humidity_2m;
+            const mapped = WMO_MAP[curr.weather_code] || ["Berawan", "☁️"];
+            KALTIM_LIST[i].desc = mapped[0];
+            KALTIM_LIST[i].icon = mapped[1];
+          }
+        });
+        renderWeatherSlide(currentWeatherSlide, false);
       } catch {}
-
-      tempEl.textContent = cfg.fallback.split("•")[0].trim();
-      descEl.textContent = cfg.fallback.split("•")[1]?.trim() || "Berawan";
-      metaEl.innerHTML = `${escapeHtml(cfg.label)}<br/>Referensi BMKG Kaltim`;
     }
-    regionSelect.addEventListener("change", muatCuacaKaltim);
 
+    // 4. Jadwal Sholat Samarinda
     async function muatSholatSamarinda() {
       const nowWita = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Makassar", day: "2-digit", month: "2-digit", year: "numeric"
@@ -667,6 +898,7 @@
       document.getElementById("pIsya").textContent = SAMARINDA_PRAYER_FALLBACK.Isha;
     }
 
+    // 5. Navigasi Dock & Floating Menu
     const menuToggleBtn = document.getElementById("menuToggleBtn");
     const floatingMenu = document.getElementById("floatingMenu");
     menuToggleBtn.addEventListener("click", (e) => {
@@ -712,6 +944,7 @@
       });
     });
 
+    // 6. Foto Opsional Absensi
     const fotoInput = document.getElementById("fotoInput");
     const fotoPreview = document.getElementById("fotoPreview");
     const fileLabel = document.getElementById("fileLabel");
@@ -724,26 +957,85 @@
       reader.readAsDataURL(file);
     });
 
+    // 7. Nama Kegiatan & Poster Kegiatan
     const params = new URLSearchParams(window.location.search);
     const kegiatanSelect = document.getElementById("kegiatanSelect");
     const peranSelect = document.getElementById("peranSelect");
+    const headerKegiatanLabel = document.getElementById("headerKegiatanLabel");
     const bannerJudul = document.getElementById("bannerJudul");
     const bannerPeran = document.getElementById("bannerPeran");
     const konfigJudul = document.getElementById("konfigJudul");
     const konfigStatus = document.getElementById("konfigStatus");
 
-    if (params.get("kegiatan")) {
-      const k = params.get("kegiatan");
-      if (!Array.from(kegiatanSelect.options).some(opt => opt.value === k)) {
+    const posterDisplayBox = document.getElementById("posterDisplayBox");
+    const posterDisplayImg = document.getElementById("posterDisplayImg");
+    const posterInput = document.getElementById("posterInput");
+    const posterFileLabel = document.getElementById("posterFileLabel");
+    const posterAdminPreview = document.getElementById("posterAdminPreview");
+    let pendingPosterDataUrl = "";
+
+    function terapkanNamaKegiatan(namaKegiatan) {
+      const bersih = String(namaKegiatan || "Absensi_Umum").trim() || "Absensi_Umum";
+      const label = bersih.replace(/_/g, " ");
+      if (!Array.from(kegiatanSelect.options).some((opt) => opt.value === bersih)) {
         const opt = document.createElement("option");
-        opt.value = k;
-        opt.textContent = k.replace(/_/g, " ");
+        opt.value = bersih;
+        opt.textContent = label;
         kegiatanSelect.appendChild(opt);
       }
-      kegiatanSelect.value = k;
-      konfigJudul.value = k;
-      bannerJudul.textContent = `Daftar Hadir: ${k.replace(/_/g, " ")}`;
+      kegiatanSelect.value = bersih;
+      konfigJudul.value = bersih;
+      headerKegiatanLabel.textContent = `Kegiatan: ${label}`;
+      bannerJudul.textContent = `Daftar Hadir: ${label}`;
+      localStorage.setItem(KEGIATAN_STORAGE_KEY, bersih);
     }
+
+    function terapkanPoster(dataUrl) {
+      if (dataUrl) {
+        posterDisplayImg.src = dataUrl;
+        posterDisplayBox.classList.add("active");
+        posterAdminPreview.src = dataUrl;
+        posterAdminPreview.style.display = "block";
+      } else {
+        posterDisplayImg.src = "";
+        posterDisplayBox.classList.remove("active");
+        posterAdminPreview.src = "";
+        posterAdminPreview.style.display = "none";
+      }
+    }
+
+    const savedKegiatan = params.get("kegiatan") || localStorage.getItem(KEGIATAN_STORAGE_KEY) || "Absensi_Umum";
+    terapkanNamaKegiatan(savedKegiatan);
+
+    const savedPoster = localStorage.getItem(POSTER_STORAGE_KEY) || "";
+    if (savedPoster) terapkanPoster(savedPoster);
+
+    posterInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      posterFileLabel.textContent = `Poster terpilih: ${file.name}`;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pendingPosterDataUrl = ev.target.result;
+        posterAdminPreview.src = pendingPosterDataUrl;
+        posterAdminPreview.style.display = "block";
+        terapkanPoster(pendingPosterDataUrl);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnHapusPoster").addEventListener("click", () => {
+      pendingPosterDataUrl = "";
+      posterInput.value = "";
+      posterFileLabel.textContent = "🖼️ Pilih / Upload Poster Kegiatan";
+      localStorage.removeItem(POSTER_STORAGE_KEY);
+      terapkanPoster("");
+      const box = document.getElementById("konfigAlert");
+      box.className = "alert alert-success";
+      box.textContent = "Poster kegiatan dihapus dari tampilan.";
+      box.style.display = "block";
+    });
+
     if (params.get("peran")) {
       const p = params.get("peran");
       peranSelect.value = p;
@@ -762,6 +1054,7 @@
       } catch {}
     }
 
+    // 8. Kirim Absensi
     const form = document.getElementById("absenForm");
     const submitBtn = document.getElementById("submitBtn");
     const alertBox = document.getElementById("statusAlert");
@@ -789,6 +1082,7 @@
           alertBox.innerHTML = `<strong>Presensi Berhasil!</strong><br/>Ref ID: <span class="badge-ref">${escapeHtml(result.refId)}</span>`;
           alertBox.style.display = "block";
           form.reset();
+          terapkanNamaKegiatan(savedKegiatan);
           fotoPreview.style.display = "none";
           fileLabel.textContent = "📸 Ambil / Pilih Foto (Opsional)";
         } else {
@@ -806,6 +1100,7 @@
       }
     });
 
+    // 9. Rekap Publik
     const rekapBody = document.getElementById("rekapTableBody");
     document.getElementById("btnRefreshRekap").addEventListener("click", muatRekap);
     async function muatRekap() {
@@ -826,10 +1121,22 @@
       }
     }
 
+    // 10. Panel Admin + Toggle Password + Simpan Nama Kegiatan & Poster
     function getAdminCreds() { try { const raw = sessionStorage.getItem(ADMIN_SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
     const adminGate = document.getElementById("adminGate");
     const adminPanel = document.getElementById("adminPanel");
     const adminTableBody = document.getElementById("adminTableBody");
+    const adminPassInput = document.getElementById("adminPass");
+    const toggleAdminPass = document.getElementById("toggleAdminPass");
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+
+    toggleAdminPass.addEventListener("click", () => {
+      const isPwd = adminPassInput.type === "password";
+      adminPassInput.type = isPwd ? "text" : "password";
+      toggleAdminPass.textContent = isPwd ? "Sembunyi" : "Lihat";
+      adminPassInput.focus();
+    });
+
     function renderAdminState() {
       const creds = getAdminCreds();
       const authed = Boolean(creds?.username && creds?.password);
@@ -840,15 +1147,37 @@
 
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const err = document.getElementById("adminLoginErr"); err.style.display = "none";
+      const err = document.getElementById("adminLoginErr");
+      err.style.display = "none";
       const username = document.getElementById("adminUser").value.trim();
-      const password = document.getElementById("adminPass").value;
+      const password = adminPassInput.value;
+
+      adminLoginBtn.disabled = true;
+      adminLoginBtn.textContent = "Memeriksa...";
       try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminLogin", username, password }) });
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminLogin", username, password })
+        });
         const data = await res.json();
-        if (data?.ok) { sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ username, password })); e.target.reset(); renderAdminState(); }
-        else { err.textContent = data?.message || "Username atau password salah."; err.style.display = "block"; }
-      } catch { err.textContent = "Gagal memverifikasi login."; err.style.display = "block"; }
+        if (data?.ok) {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ username, password }));
+          e.target.reset();
+          adminPassInput.type = "password";
+          toggleAdminPass.textContent = "Lihat";
+          renderAdminState();
+        } else {
+          err.textContent = data?.message || "Username atau password salah.";
+          err.style.display = "block";
+        }
+      } catch {
+        err.textContent = "Gagal memverifikasi login (cek koneksi atau deploy Web App).";
+        err.style.display = "block";
+      } finally {
+        adminLoginBtn.disabled = false;
+        adminLoginBtn.textContent = "Masuk";
+      }
     });
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => { sessionStorage.removeItem(ADMIN_SESSION_KEY); renderAdminState(); });
@@ -857,22 +1186,48 @@
       e.preventDefault();
       const creds = getAdminCreds(); if (!creds) return renderAdminState();
       const judulBaru = konfigJudul.value.trim() || "Absensi_Umum";
-      const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "simpanKonfigurasi", username: creds.username, password: creds.password, kegiatan: judulBaru, status: konfigStatus.value }) });
-      const data = await res.json();
       const box = document.getElementById("konfigAlert");
-      box.className = data?.ok ? "alert alert-success" : "alert alert-error";
-      box.textContent = data?.ok ? "Konfigurasi tersimpan sukses!" : (data?.message || "Gagal menyimpan.");
-      box.style.display = "block";
-      if (data?.ok) {
-        if (!Array.from(kegiatanSelect.options).some(opt => opt.value === judulBaru)) {
-          const opt = document.createElement("option");
-          opt.value = judulBaru;
-          opt.textContent = judulBaru.replace(/_/g, " ");
-          kegiatanSelect.appendChild(opt);
+
+      if (pendingPosterDataUrl) {
+        try {
+          localStorage.setItem(POSTER_STORAGE_KEY, pendingPosterDataUrl);
+          terapkanPoster(pendingPosterDataUrl);
+        } catch {
+          box.className = "alert alert-error";
+          box.textContent = "Ukuran poster terlalu besar untuk penyimpanan lokal browser.";
+          box.style.display = "block";
+          return;
         }
-        kegiatanSelect.value = judulBaru;
-        bannerJudul.textContent = `Daftar Hadir: ${judulBaru.replace(/_/g, " ")}`;
-        muatKonfigurasi();
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "simpanKonfigurasi",
+            username: creds.username,
+            password: creds.password,
+            kegiatan: judulBaru,
+            status: konfigStatus.value
+          })
+        });
+        const data = await res.json();
+        box.className = data?.ok ? "alert alert-success" : "alert alert-error";
+        box.textContent = data?.ok
+          ? "Nama kegiatan, status sesi, dan poster berhasil diperbarui!"
+          : (data?.message || "Gagal menyimpan ke server.");
+        box.style.display = "block";
+        if (data?.ok) {
+          terapkanNamaKegiatan(judulBaru);
+          pendingPosterDataUrl = "";
+          muatKonfigurasi();
+        }
+      } catch {
+        terapkanNamaKegiatan(judulBaru);
+        box.className = "alert alert-success";
+        box.textContent = "Nama kegiatan & poster tersimpan di browser (cek koneksi backend untuk sinkronisasi server).";
+        box.style.display = "block";
       }
     });
 
@@ -900,8 +1255,11 @@
       if (data?.ok) { muatDataAdmin(); muatRekap(); } else { alert(data?.message || "Gagal menghapus data."); }
     });
 
+    // Inisialisasi
+    renderWeatherSlide(0, false);
+    startWeatherAutoSlide();
+    muatCuacaSemuaKaltim();
     muatKonfigurasi();
-    muatCuacaKaltim();
     muatSholatSamarinda();
   </script>
 </body>
