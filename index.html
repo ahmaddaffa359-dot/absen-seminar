@@ -136,10 +136,6 @@
     .hidden { display: none !important; }
     .alert-err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px; text-align: center; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(18, 60, 22, 0.12); text-align: left; }
-    th { background: rgba(220, 252, 231, 0.65); color: var(--lkei-forest); font-weight: 800; }
-
     @media (max-width: 820px) {
       .tile-hero, .tile-nav, .span-6 { grid-column: span 12; }
     }
@@ -162,10 +158,10 @@
       <div>
         <div class="hero-kicker">Lembaga Kajian Ekonomi Islam &bull; Edisi 2027</div>
         <h1 class="hero-title" id="judulKegiatan">Sistem Absensi Terpadu</h1>
-        <p class="hero-sub">Pilih menu navigasi di samping untuk mengakses dashboard Peserta, Panitia, atau Admin.</p>
+        <p class="hero-sub" id="heroSubtitle">Pilih menu navigasi di samping untuk mengakses absensi Peserta, Panitia, atau Admin.</p>
       </div>
       <div style="font-size:12px; opacity:0.9;">
-        Parameter URL: <code>?kegiatan=Nama_Kegiatan</code>
+        Parameter URL: <code>?kegiatan=Nama_Kegiatan&amp;peran=Peserta|Panitia</code>
       </div>
     </section>
 
@@ -198,7 +194,7 @@
         </div>
 
         <div class="tile span-6">
-          <h2 class="tile-title">Verifikasi Kehadiran</h2>
+          <h2 class="tile-title">Verifikasi Kehadiran Peserta</h2>
           <label>Status Kehadiran</label>
           <select id="p_status">
             <option value="Hadir">Hadir</option>
@@ -211,22 +207,45 @@
           </div>
           <label>Catatan Singkat (Opsional)</label>
           <textarea id="p_catatan" placeholder="Keterangan tambahan..."></textarea>
-          <button type="submit" id="btnKirimPeserta" class="btn-primary" style="margin-top:14px;">Kirim Absensi</button>
+          <button type="submit" id="btnKirimPeserta" class="btn-primary" style="margin-top:14px;">Kirim Absensi Peserta</button>
         </div>
       </form>
       <div id="p_statusMsg" class="span-12"></div>
     </section>
 
     <!-- 2. DASHBOARD PANITIA -->
-    <section id="view-panitia" class="tile span-12 hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <h2 class="tile-title" style="margin:0;">Dashboard Lapangan Panitia (<span id="panitiaTotal">0</span>)</h2>
-        <button type="button" class="btn-secondary" style="width:auto; margin:0; padding:8px 14px;" onclick="muatRekapPanitia()">Muat Ulang</button>
-      </div>
-      <table>
-        <thead><tr><th>Waktu</th><th>Nama</th><th>Peran</th><th>Status</th></tr></thead>
-        <tbody id="panitiaBody"><tr><td colspan="4" style="text-align:center; color:var(--muted);">Memuat data...</td></tr></tbody>
-      </table>
+    <section id="view-panitia" class="span-12 hidden">
+      <form id="formPanitia" class="form-grid">
+        <div class="tile span-6">
+          <h2 class="tile-title">Formulir Absensi Panitia</h2>
+          <label>Nama Lengkap</label>
+          <input type="text" id="pt_nama" placeholder="Contoh: Siti Aminah" required>
+          <label>NIM / ID Panitia</label>
+          <input type="text" id="pt_nim" placeholder="Contoh: 230101999" required>
+          <label>Divisi / Asal Instansi</label>
+          <input type="text" id="pt_instansi" placeholder="Contoh: Divisi Acara LKEI" required>
+          <label>Nomor WhatsApp</label>
+          <input type="tel" id="pt_whatsapp" placeholder="Contoh: 081234567890" required>
+        </div>
+
+        <div class="tile span-6">
+          <h2 class="tile-title">Verifikasi Kehadiran Panitia</h2>
+          <label>Status Kehadiran</label>
+          <select id="pt_status">
+            <option value="Hadir">Hadir</option>
+            <option value="Izin">Izin</option>
+            <option value="Sakit">Sakit</option>
+          </select>
+          <div id="pt_pinWrapper" class="hidden">
+            <label>PIN / Kode Sesi</label>
+            <input type="text" id="pt_pin" placeholder="Masukkan PIN dari Koordinator">
+          </div>
+          <label>Catatan Tugas / Penugasan (Opsional)</label>
+          <textarea id="pt_catatan" placeholder="Keterangan tugas shift..."></textarea>
+          <button type="submit" id="btnKirimPanitia" class="btn-primary" style="margin-top:14px;">Kirim Absensi Panitia</button>
+        </div>
+      </form>
+      <div id="pt_statusMsg" class="span-12"></div>
     </section>
 
     <!-- 3. DASHBOARD ADMIN -->
@@ -259,7 +278,11 @@
   </main>
 
   <script>
+    // =========================================================================
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
+    // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
+
     let islandTimer = null, islandHideTimer = null;
 
     function showIsland(message, isError = false) {
@@ -275,14 +298,26 @@
 
     const params = new URLSearchParams(window.location.search);
     const currentActivity = (params.get("kegiatan") || "Absensi_Umum").trim();
+    const urlPeran = (params.get("peran") || "").trim().toLowerCase();
+
     document.getElementById("judulKegiatan").textContent = "Absensi: " + currentActivity.replace(/_/g, " ");
+
+    if (urlPeran === "panitia") {
+      switchView("panitia");
+    } else {
+      switchView("peserta");
+    }
 
     function switchView(view) {
       document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", ["peserta", "panitia", "admin"][i] === view));
       document.getElementById("view-peserta").classList.toggle("hidden", view !== "peserta");
       document.getElementById("view-panitia").classList.toggle("hidden", view !== "panitia");
       document.getElementById("view-admin").classList.toggle("hidden", view !== "admin");
-      if (view === "panitia") muatRekapPanitia();
+      
+      const sub = document.getElementById("heroSubtitle");
+      if(view === "peserta") sub.textContent = "Formulir absensi khusus peserta kegiatan.";
+      else if(view === "panitia") sub.textContent = "Formulir absensi khusus panitia dan petugas lapangan.";
+      else sub.textContent = "Panel administrator untuk kontrol sesi dan pengelolaan data.";
     }
 
     async function cekKonfigurasiSesi() {
@@ -293,11 +328,13 @@
         if (json.sesiStatus === "TUTUP") {
           badge.textContent = "SESI DITUTUP"; badge.classList.add("badge-closed");
           document.getElementById("btnKirimPeserta").disabled = true;
+          document.getElementById("btnKirimPanitia").disabled = true;
         } else {
           badge.textContent = "SESI BUKA"; badge.classList.remove("badge-closed");
         }
         if (json.butuhPin) {
           document.getElementById("p_pinWrapper").classList.remove("hidden");
+          document.getElementById("pt_pinWrapper").classList.remove("hidden");
         }
       } catch (e) {
         document.getElementById("sesiBadge").textContent = "SIAP";
@@ -306,20 +343,49 @@
 
     document.getElementById("formPeserta").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const statusMsg = document.getElementById("p_statusMsg");
-      const btn = document.getElementById("btnKirimPeserta");
-      btn.disabled = true; btn.textContent = "Mengirim...";
-      statusMsg.innerHTML = "";
-
-      const payload = {
-        action: "submit", kegiatan: currentActivity, peran: "Peserta",
+      await kirimAbsensi({
+        peran: "Peserta",
         nama: document.getElementById("p_nama").value.trim(),
         nim: document.getElementById("p_nim").value.trim(),
         instansi: document.getElementById("p_instansi").value.trim(),
         whatsapp: document.getElementById("p_whatsapp").value.trim(),
         status: document.getElementById("p_status").value,
         pin: document.getElementById("p_pin").value.trim(),
-        catatan: document.getElementById("p_catatan").value.trim(),
+        catatan: document.getElementById("p_catatan").value.trim()
+      }, "p_statusMsg", "btnKirimPeserta", "formPeserta");
+    });
+
+    document.getElementById("formPanitia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await kirimAbsensi({
+        peran: "Panitia",
+        nama: document.getElementById("pt_nama").value.trim(),
+        nim: document.getElementById("pt_nim").value.trim(),
+        instansi: document.getElementById("pt_instansi").value.trim(),
+        whatsapp: document.getElementById("pt_whatsapp").value.trim(),
+        status: document.getElementById("pt_status").value,
+        pin: document.getElementById("pt_pin").value.trim(),
+        catatan: document.getElementById("pt_catatan").value.trim()
+      }, "pt_statusMsg", "btnKirimPanitia", "formPanitia");
+    });
+
+    async function kirimAbsensi(dataObj, msgId, btnId, formId) {
+      const statusMsg = document.getElementById(msgId);
+      const btn = document.getElementById(btnId);
+      btn.disabled = true; btn.textContent = "Mengirim...";
+      statusMsg.innerHTML = "";
+
+      const payload = {
+        action: "submit",
+        kegiatan: currentActivity,
+        peran: dataObj.peran,
+        nama: dataObj.nama,
+        nim: dataObj.nim,
+        instansi: dataObj.instansi,
+        whatsapp: dataObj.whatsapp,
+        status: dataObj.status,
+        pin: dataObj.pin,
+        catatan: dataObj.catatan,
         gps: "-"
       };
 
@@ -327,8 +393,8 @@
         const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
         const result = await res.json();
         if (result.status === "success") {
-          showIsland(`Absensi sukses • Ref: ${result.refId}`);
-          document.getElementById("formPeserta").reset();
+          showIsland(`Absensi ${dataObj.peran} sukses • Ref: ${result.refId}`);
+          document.getElementById(formId).reset();
         } else {
           statusMsg.innerHTML = `<div class="alert-err">${result.message}</div>`;
           showIsland(result.message, true);
@@ -337,25 +403,7 @@
         statusMsg.innerHTML = `<div class="alert-err">Gangguan jaringan atau URL Web App salah.</div>`;
         showIsland("Gagal terhubung ke server", true);
       } finally {
-        btn.disabled = false; btn.textContent = "Kirim Absensi";
-      }
-    });
-
-    async function muatRekapPanitia() {
-      const body = document.getElementById("panitiaBody");
-      body.innerHTML = `<tr><td colspan="4" style="text-align:center;">Memuat data...</td></tr>`;
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=rekap&kegiatan=${encodeURIComponent(currentActivity)}`);
-        const json = await res.json();
-        const rows = json.data || [];
-        document.getElementById("panitiaTotal").textContent = json.total || 0;
-        if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Belum ada data masuk.</td></tr>`;
-          return;
-        }
-        body.innerHTML = rows.map(r => `<tr><td>${r.timestamp}</td><td><b>${r.nama}</b></td><td>${r.peran}</td><td><span class="badge">${r.status}</span></td></tr>`).join("");
-      } catch (e) {
-        body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#991b1b;">Gagal memuat rekap.</td></tr>`;
+        btn.disabled = false; btn.textContent = `Kirim Absensi ${dataObj.peran}`;
       }
     }
 
