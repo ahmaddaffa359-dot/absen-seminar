@@ -429,7 +429,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- HEADER (DENGAN NAMA KEGIATAN AKTIF) -->
+    <!-- HEADER -->
     <header class="header-card">
       <div class="header-left">
         <img class="header-logo" src="logo-lkei.png" alt="Logo LKEI" onerror="this.src='https://placehold.co/100x100?text=LKEI'" />
@@ -446,7 +446,7 @@
       </div>
     </header>
 
-    <!-- BANNER + POSTER KEGIATAN -->
+    <!-- BANNER + POSTER -->
     <div class="banner-card">
       <div class="banner-sub">Lembaga Kajian Ekonomi Islam • Edisi 2027</div>
       <h2 class="banner-title" id="bannerJudul">Daftar Hadir: Absensi Umum</h2>
@@ -474,7 +474,7 @@
       </div>
     </div>
 
-    <!-- SLIDE CUACA KALIMANTAN TIMUR -->
+    <!-- SLIDE CUACA KALTIM -->
     <section class="info-card" aria-label="Prakiraan Cuaca Kalimantan Timur">
       <div class="info-top">
         <div>
@@ -500,7 +500,7 @@
       </div>
     </section>
 
-    <!-- JADWAL SHOLAT KHUSUS KOTA SAMARINDA -->
+    <!-- JADWAL SHOLAT SAMARINDA -->
     <section class="info-card" aria-label="Jadwal Sholat Kota Samarinda">
       <div class="info-top">
         <h3 class="info-title">Jadwal Sholat • Kota Samarinda</h3>
@@ -703,564 +703,588 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
-    const ADMIN_SESSION_KEY = "lkei_admin_creds_2027";
-    const POSTER_STORAGE_KEY = "lkei_poster_kegiatan_2027";
-    const KEGIATAN_STORAGE_KEY = "lkei_kegiatan_aktif_2027";
+    document.addEventListener("DOMContentLoaded", () => {
+      // ⚠️ Ganti URL di bawah dengan URL Deploy Web App GAS Anda yang terbaru
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
+      const ADMIN_SESSION_KEY = "lkei_admin_creds_2027";
+      const POSTER_STORAGE_KEY = "lkei_poster_kegiatan_2027";
+      const KEGIATAN_STORAGE_KEY = "lkei_kegiatan_aktif_2027";
 
-    const KALTIM_LIST = [
-      { key: "samarinda",  label: "Kota Samarinda",           lat: -0.5022, lon: 117.1537, temp: 26, desc: "Berawan Tebal", hum: 94, icon: "☁️" },
-      { key: "balikpapan", label: "Kota Balikpapan",          lat: -1.2379, lon: 116.8529, temp: 27, desc: "Hujan Ringan",  hum: 88, icon: "🌦️" },
-      { key: "bontang",    label: "Kota Bontang",             lat: 0.1333,  lon: 117.5000, temp: 28, desc: "Cerah Berawan", hum: 82, icon: "⛅" },
-      { key: "kukar",      label: "Kab. Kutai Kartanegara",   lat: -0.4402, lon: 116.9826, temp: 26, desc: "Hujan Ringan",  hum: 92, icon: "🌧️" },
-      { key: "kutim",      label: "Kab. Kutai Timur",         lat: 0.5697,  lon: 117.5356, temp: 27, desc: "Berawan",       hum: 86, icon: "☁️" },
-      { key: "kubar",      label: "Kab. Kutai Barat",         lat: -0.2369, lon: 115.7989, temp: 25, desc: "Hujan Sedang",  hum: 95, icon: "🌧️" },
-      { key: "berau",      label: "Kab. Berau",               lat: 2.1500,  lon: 117.5000, temp: 25, desc: "Hujan Ringan",  hum: 93, icon: "🌦️" },
-      { key: "paser",      label: "Kab. Paser",               lat: -1.9167, lon: 116.1833, temp: 26, desc: "Hujan Petir",   hum: 91, icon: "⛈️" },
-      { key: "ppu",        label: "Kab. Penajam Paser Utara", lat: -1.2500, lon: 116.6500, temp: 27, desc: "Hujan Ringan",  hum: 87, icon: "🌦️" },
-      { key: "mahulu",     label: "Kab. Mahakam Ulu",         lat: 0.7200,  lon: 115.3500, temp: 23, desc: "Kabut / Hujan", hum: 97, icon: "🌫️" }
-    ];
+      const KALTIM_LIST = [
+        { key: "samarinda",  label: "Kota Samarinda",           lat: -0.5022, lon: 117.1537, temp: 26, desc: "Berawan Tebal", hum: 94, icon: "☁️" },
+        { key: "balikpapan", label: "Kota Balikpapan",          lat: -1.2379, lon: 116.8529, temp: 27, desc: "Hujan Ringan",  hum: 88, icon: "🌦️" },
+        { key: "bontang",    label: "Kota Bontang",             lat: 0.1333,  lon: 117.5000, temp: 28, desc: "Cerah Berawan", hum: 82, icon: "⛅" },
+        { key: "kukar",      label: "Kab. Kutai Kartanegara",   lat: -0.4402, lon: 116.9826, temp: 26, desc: "Hujan Ringan",  hum: 92, icon: "🌧️" },
+        { key: "kutim",      label: "Kab. Kutai Timur",         lat: 0.5697,  lon: 117.5356, temp: 27, desc: "Berawan",       hum: 86, icon: "☁️" },
+        { key: "kubar",      label: "Kab. Kutai Barat",         lat: -0.2369, lon: 115.7989, temp: 25, desc: "Hujan Sedang",  hum: 95, icon: "🌧️" },
+        { key: "berau",      label: "Kab. Berau",               lat: 2.1500,  lon: 117.5000, temp: 25, desc: "Hujan Ringan",  hum: 93, icon: "🌦️" },
+        { key: "paser",      label: "Kab. Paser",               lat: -1.9167, lon: 116.1833, temp: 26, desc: "Hujan Petir",   hum: 91, icon: "⛈️" },
+        { key: "ppu",        label: "Kab. Penajam Paser Utara", lat: -1.2500, lon: 116.6500, temp: 27, desc: "Hujan Ringan",  hum: 87, icon: "🌦️" },
+        { key: "mahulu",     label: "Kab. Mahakam Ulu",         lat: 0.7200,  lon: 115.3500, temp: 23, desc: "Kabut / Hujan", hum: 97, icon: "🌫️" }
+      ];
 
-    const WMO_MAP = {
-      0: ["Cerah", "☀️"], 1: ["Cerah Berawan", "🌤️"], 2: ["Berawan Sebagian", "⛅"], 3: ["Berawan Tebal", "☁️"],
-      45: ["Kabut", "🌫️"], 48: ["Kabut", "🌫️"], 51: ["Gerimis", "🌦️"], 61: ["Hujan Ringan", "🌦️"],
-      63: ["Hujan Sedang", "🌧️"], 65: ["Hujan Lebat", "🌧️"], 80: ["Hujan Lokal", "🌦️"], 95: ["Hujan Petir", "⛈️"]
-    };
+      const WMO_MAP = {
+        0: ["Cerah", "☀️"], 1: ["Cerah Berawan", "🌤️"], 2: ["Berawan Sebagian", "⛅"], 3: ["Berawan Tebal", "☁️"],
+        45: ["Kabut", "🌫️"], 48: ["Kabut", "🌫️"], 51: ["Gerimis", "🌦️"], 61: ["Hujan Ringan", "🌦️"],
+        63: ["Hujan Sedang", "🌧️"], 65: ["Hujan Lebat", "🌧️"], 80: ["Hujan Lokal", "🌦️"], 95: ["Hujan Petir", "⛈️"]
+      };
 
-    const SAMARINDA_PRAYER_FALLBACK = {
-      Fajr: "04:45", Dhuhr: "12:15", Asr: "15:40", Maghrib: "18:19", Isha: "19:34"
-    };
+      const SAMARINDA_PRAYER_FALLBACK = {
+        Fajr: "04:45", Dhuhr: "12:15", Asr: "15:40", Maghrib: "18:19", Isha: "19:34"
+      };
 
-    const escapeHtml = (str = "") =>
-      String(str).replace(/&/g, "&").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, """).replace(/'/g, "'");
+      const escapeHtml = (str = "") =>
+        String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 
-    // 1. Dark/Light Mode
-    const themeToggle = document.getElementById("themeToggle");
-    if (localStorage.getItem("lkei_theme") === "dark") {
-      document.body.classList.add("dark");
-      themeToggle.textContent = "☀️";
-    }
-    themeToggle.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark");
-      localStorage.setItem("lkei_theme", isDark ? "dark" : "light");
-      themeToggle.textContent = isDark ? "☀️" : "🌙";
-    });
+      // 1. Dark/Light Mode
+      const themeToggle = document.getElementById("themeToggle");
+      if (localStorage.getItem("lkei_theme") === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "☀️";
+      }
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark");
+        localStorage.setItem("lkei_theme", isDark ? "dark" : "light");
+        themeToggle.textContent = isDark ? "☀️" : "🌙";
+      });
 
-    // 2. Salam WITA
-    const witaHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", hour12: false }).format(new Date()));
-    const salamText = witaHour < 11 ? "Selamat Pagi" : witaHour < 15 ? "Selamat Siang" : witaHour < 18 ? "Selamat Sore" : "Selamat Malam";
-    document.getElementById("salamWaktu").textContent = `${salamText}, LKEI 2027`;
+      // 2. Salam WITA
+      const witaHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", hour12: false }).format(new Date()));
+      const salamText = witaHour < 11 ? "Selamat Pagi" : witaHour < 15 ? "Selamat Siang" : witaHour < 18 ? "Selamat Sore" : "Selamat Malam";
+      document.getElementById("salamWaktu").textContent = `${salamText}, LKEI 2027`;
 
-    // 3. Slide Cuaca Kaltim
-    const weatherStack = document.getElementById("weatherStack");
-    const weatherViewport = document.getElementById("weatherViewport");
-    const weatherBatchBadge = document.getElementById("weatherBatchBadge");
-    const weatherPauseBtn = document.getElementById("weatherPauseBtn");
-    const weatherStatusNote = document.getElementById("weatherStatusNote");
-    const weatherDots = document.querySelectorAll(".w-dot");
+      // 3. Slide Cuaca Kaltim
+      const weatherStack = document.getElementById("weatherStack");
+      const weatherViewport = document.getElementById("weatherViewport");
+      const weatherBatchBadge = document.getElementById("weatherBatchBadge");
+      const weatherPauseBtn = document.getElementById("weatherPauseBtn");
+      const weatherStatusNote = document.getElementById("weatherStatusNote");
+      const weatherDots = document.querySelectorAll(".w-dot");
 
-    let currentWeatherSlide = 0;
-    let isWeatherPaused = false;
-    let isUserInteracting = false;
-    let weatherTimer = null;
-    let isAnimatingSlide = false;
+      let currentWeatherSlide = 0;
+      let isWeatherPaused = false;
+      let isUserInteracting = false;
+      let weatherTimer = null;
+      let isAnimatingSlide = false;
 
-    function renderWeatherSlide(slideIndex, animateExit = false) {
-      if (isAnimatingSlide) return;
-      isAnimatingSlide = true;
+      function renderWeatherSlide(slideIndex, animateExit = false) {
+        if (isAnimatingSlide) return;
+        isAnimatingSlide = true;
 
-      const start = slideIndex * 5;
-      const items = KALTIM_LIST.slice(start, start + 5);
+        const start = slideIndex * 5;
+        const items = KALTIM_LIST.slice(start, start + 5);
 
-      const mountNewItems = () => {
-        weatherViewport.scrollTop = 0;
-        weatherStack.innerHTML = items.map((c, idx) => `
-          <div class="weather-item enter" style="animation-delay: ${idx * 110}ms;">
-            <div class="w-left">
-              <div class="w-icon">${escapeHtml(c.icon)}</div>
-              <div style="min-width:0;">
-                <div class="w-city">${escapeHtml(c.label)}</div>
-                <div class="w-desc">${escapeHtml(c.desc)}</div>
+        const mountNewItems = () => {
+          weatherViewport.scrollTop = 0;
+          weatherStack.innerHTML = items.map((c, idx) => `
+            <div class="weather-item enter" style="animation-delay: ${idx * 110}ms;">
+              <div class="w-left">
+                <div class="w-icon">${escapeHtml(c.icon)}</div>
+                <div style="min-width:0;">
+                  <div class="w-city">${escapeHtml(c.label)}</div>
+                  <div class="w-desc">${escapeHtml(c.desc)}</div>
+                </div>
+              </div>
+              <div class="w-right">
+                <div class="w-temp">${escapeHtml(c.temp)}°C</div>
+                <div class="w-hum">Lembap ${escapeHtml(c.hum)}%</div>
               </div>
             </div>
-            <div class="w-right">
-              <div class="w-temp">${escapeHtml(c.temp)}°C</div>
-              <div class="w-hum">Lembap ${escapeHtml(c.hum)}%</div>
-            </div>
-          </div>
-        `).join("");
+          `).join("");
 
-        weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/2`;
-        weatherDots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
-        currentWeatherSlide = slideIndex;
-        setTimeout(() => { isAnimatingSlide = false; }, 650);
-      };
+          weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/2`;
+          weatherDots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
+          currentWeatherSlide = slideIndex;
+          setTimeout(() => { isAnimatingSlide = false; }, 650);
+        };
 
-      if (animateExit && weatherStack.children.length > 0) {
-        Array.from(weatherStack.children).forEach((el, idx) => {
-          el.classList.remove("enter");
-          el.style.animationDelay = `${idx * 45}ms`;
-          el.classList.add("exit");
-        });
-        setTimeout(mountNewItems, 420);
-      } else {
-        mountNewItems();
+        if (animateExit && weatherStack.children.length > 0) {
+          Array.from(weatherStack.children).forEach((el, idx) => {
+            el.classList.remove("enter");
+            el.style.animationDelay = `${idx * 45}ms`;
+            el.classList.add("exit");
+          });
+          setTimeout(mountNewItems, 420);
+        } else {
+          mountNewItems();
+        }
       }
-    }
 
-    function startWeatherAutoSlide() {
-      clearInterval(weatherTimer);
-      weatherTimer = setInterval(() => {
-        if (!isWeatherPaused && !isUserInteracting) {
-          const next = (currentWeatherSlide + 1) % 2;
-          renderWeatherSlide(next, true);
-        }
-      }, 6000);
-    }
+      function startWeatherAutoSlide() {
+        clearInterval(weatherTimer);
+        weatherTimer = setInterval(() => {
+          if (!isWeatherPaused && !isUserInteracting) {
+            const next = (currentWeatherSlide + 1) % 2;
+            renderWeatherSlide(next, true);
+          }
+        }, 6000);
+      }
 
-    weatherPauseBtn.addEventListener("click", () => {
-      isWeatherPaused = !isWeatherPaused;
-      weatherPauseBtn.textContent = isWeatherPaused ? "Lanjut" : "Jeda";
-      weatherStatusNote.textContent = isWeatherPaused ? "Slide dijeda manual" : "Berganti otomatis tiap 6 detik";
-    });
-
-    weatherDots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const idx = Number(dot.dataset.slide);
-        if (idx !== currentWeatherSlide) {
-          renderWeatherSlide(idx, true);
-          startWeatherAutoSlide();
-        }
+      weatherPauseBtn.addEventListener("click", () => {
+        isWeatherPaused = !isWeatherPaused;
+        weatherPauseBtn.textContent = isWeatherPaused ? "Lanjut" : "Jeda";
+        weatherStatusNote.textContent = isWeatherPaused ? "Slide dijeda manual" : "Berganti otomatis tiap 6 detik";
       });
-    });
 
-    const pauseTemp = () => {
-      isUserInteracting = true;
-      if (!isWeatherPaused) weatherStatusNote.textContent = "Dijeda sementara saat membaca";
-    };
-    const resumeTemp = () => {
-      isUserInteracting = false;
-      if (!isWeatherPaused) weatherStatusNote.textContent = "Berganti otomatis tiap 6 detik";
-    };
-    weatherViewport.addEventListener("mouseenter", pauseTemp);
-    weatherViewport.addEventListener("mouseleave", resumeTemp);
-    weatherViewport.addEventListener("touchstart", pauseTemp, { passive: true });
-    weatherViewport.addEventListener("touchend", () => setTimeout(resumeTemp, 1200), { passive: true });
-
-    async function muatCuacaSemuaKaltim() {
-      try {
-        const lats = KALTIM_LIST.map((c) => c.lat).join(",");
-        const lons = KALTIM_LIST.map((c) => c.lon).join(",");
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FMakassar`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const arr = Array.isArray(data) ? data : [data];
-
-        arr.forEach((entry, i) => {
-          const curr = entry?.current;
-          if (curr && KALTIM_LIST[i]) {
-            KALTIM_LIST[i].temp = Math.round(curr.temperature_2m);
-            KALTIM_LIST[i].hum = curr.relative_humidity_2m;
-            const mapped = WMO_MAP[curr.weather_code] || ["Berawan", "☁️"];
-            KALTIM_LIST[i].desc = mapped[0];
-            KALTIM_LIST[i].icon = mapped[1];
+      weatherDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = Number(dot.dataset.slide);
+          if (idx !== currentWeatherSlide) {
+            renderWeatherSlide(idx, true);
+            startWeatherAutoSlide();
           }
         });
-        renderWeatherSlide(currentWeatherSlide, false);
-      } catch {}
-    }
-
-    // 4. Jadwal Sholat Samarinda
-    async function muatSholatSamarinda() {
-      const nowWita = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Makassar", day: "2-digit", month: "2-digit", year: "numeric"
-      }).format(new Date()).replace(/\//g, "-");
-      document.getElementById("prayerDateLabel").textContent = `Samarinda • ${nowWita}`;
-
-      try {
-        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${nowWita}?city=Samarinda&country=Indonesia&method=20`);
-        const data = await res.json();
-        const t = data?.data?.timings;
-        if (t) {
-          document.getElementById("pSubuh").textContent = (t.Fajr || SAMARINDA_PRAYER_FALLBACK.Fajr).slice(0, 5);
-          document.getElementById("pDzuhur").textContent = (t.Dhuhr || SAMARINDA_PRAYER_FALLBACK.Dhuhr).slice(0, 5);
-          document.getElementById("pAshar").textContent = (t.Asr || SAMARINDA_PRAYER_FALLBACK.Asr).slice(0, 5);
-          document.getElementById("pMaghrib").textContent = (t.Maghrib || SAMARINDA_PRAYER_FALLBACK.Maghrib).slice(0, 5);
-          document.getElementById("pIsya").textContent = (t.Isha || SAMARINDA_PRAYER_FALLBACK.Isha).slice(0, 5);
-          return;
-        }
-      } catch {}
-
-      document.getElementById("pSubuh").textContent = SAMARINDA_PRAYER_FALLBACK.Fajr;
-      document.getElementById("pDzuhur").textContent = SAMARINDA_PRAYER_FALLBACK.Dhuhr;
-      document.getElementById("pAshar").textContent = SAMARINDA_PRAYER_FALLBACK.Asr;
-      document.getElementById("pMaghrib").textContent = SAMARINDA_PRAYER_FALLBACK.Maghrib;
-      document.getElementById("pIsya").textContent = SAMARINDA_PRAYER_FALLBACK.Isha;
-    }
-
-    // 5. Navigasi Dock & Floating Menu
-    const menuToggleBtn = document.getElementById("menuToggleBtn");
-    const floatingMenu = document.getElementById("floatingMenu");
-    menuToggleBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      menuToggleBtn.classList.toggle("open");
-      floatingMenu.classList.toggle("open");
-    });
-    document.addEventListener("click", (e) => {
-      if (!floatingMenu.contains(e.target) && e.target !== menuToggleBtn) {
-        menuToggleBtn.classList.remove("open");
-        floatingMenu.classList.remove("open");
-      }
-    });
-
-    const dockButtons = document.querySelectorAll(".dock-btn");
-    const panels = {
-      form: document.getElementById("tab-form"),
-      rekap: document.getElementById("tab-rekap"),
-      admin: document.getElementById("tab-admin")
-    };
-    function switchTab(tabName) {
-      Object.entries(panels).forEach(([k, el]) => {
-        el.classList.remove("active");
-        if (k === tabName) {
-          void el.offsetWidth;
-          el.classList.add("active");
-        }
       });
-      dockButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-      if (tabName === "rekap") muatRekap();
-      if (tabName === "admin") renderAdminState();
-    }
-    dockButtons.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.querySelectorAll(".floating-item").forEach((item) => {
-      item.addEventListener("click", () => {
-        const a = item.dataset.action;
-        menuToggleBtn.classList.remove("open");
-        floatingMenu.classList.remove("open");
-        if (a === "quick-form") switchTab("form");
-        else if (a === "quick-rekap") switchTab("rekap");
-        else if (a === "quick-admin") switchTab("admin");
-        else if (a === "quick-refresh") window.location.reload();
-      });
-    });
 
-    // 6. Foto Opsional Absensi
-    const fotoInput = document.getElementById("fotoInput");
-    const fotoPreview = document.getElementById("fotoPreview");
-    const fileLabel = document.getElementById("fileLabel");
-    fotoInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) { fileLabel.textContent = "📸 Ambil / Pilih Foto (Opsional)"; fotoPreview.style.display = "none"; return; }
-      fileLabel.textContent = `Terpilih: ${file.name}`;
-      const reader = new FileReader();
-      reader.onload = (ev) => { fotoPreview.src = ev.target.result; fotoPreview.style.display = "block"; };
-      reader.readAsDataURL(file);
-    });
-
-    // 7. Nama Kegiatan & Poster Kegiatan
-    const params = new URLSearchParams(window.location.search);
-    const kegiatanSelect = document.getElementById("kegiatanSelect");
-    const peranSelect = document.getElementById("peranSelect");
-    const headerKegiatanLabel = document.getElementById("headerKegiatanLabel");
-    const bannerJudul = document.getElementById("bannerJudul");
-    const bannerPeran = document.getElementById("bannerPeran");
-    const konfigJudul = document.getElementById("konfigJudul");
-    const konfigStatus = document.getElementById("konfigStatus");
-
-    const posterDisplayBox = document.getElementById("posterDisplayBox");
-    const posterDisplayImg = document.getElementById("posterDisplayImg");
-    const posterInput = document.getElementById("posterInput");
-    const posterFileLabel = document.getElementById("posterFileLabel");
-    const posterAdminPreview = document.getElementById("posterAdminPreview");
-    let pendingPosterDataUrl = "";
-
-    function terapkanNamaKegiatan(namaKegiatan) {
-      const bersih = String(namaKegiatan || "Absensi_Umum").trim() || "Absensi_Umum";
-      const label = bersih.replace(/_/g, " ");
-      if (!Array.from(kegiatanSelect.options).some((opt) => opt.value === bersih)) {
-        const opt = document.createElement("option");
-        opt.value = bersih;
-        opt.textContent = label;
-        kegiatanSelect.appendChild(opt);
-      }
-      kegiatanSelect.value = bersih;
-      konfigJudul.value = bersih;
-      headerKegiatanLabel.textContent = `Kegiatan: ${label}`;
-      bannerJudul.textContent = `Daftar Hadir: ${label}`;
-      localStorage.setItem(KEGIATAN_STORAGE_KEY, bersih);
-    }
-
-    function terapkanPoster(dataUrl) {
-      if (dataUrl) {
-        posterDisplayImg.src = dataUrl;
-        posterDisplayBox.classList.add("active");
-        posterAdminPreview.src = dataUrl;
-        posterAdminPreview.style.display = "block";
-      } else {
-        posterDisplayImg.src = "";
-        posterDisplayBox.classList.remove("active");
-        posterAdminPreview.src = "";
-        posterAdminPreview.style.display = "none";
-      }
-    }
-
-    const savedKegiatan = params.get("kegiatan") || localStorage.getItem(KEGIATAN_STORAGE_KEY) || "Absensi_Umum";
-    terapkanNamaKegiatan(savedKegiatan);
-
-    const savedPoster = localStorage.getItem(POSTER_STORAGE_KEY) || "";
-    if (savedPoster) terapkanPoster(savedPoster);
-
-    posterInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      posterFileLabel.textContent = `Poster terpilih: ${file.name}`;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        pendingPosterDataUrl = ev.target.result;
-        posterAdminPreview.src = pendingPosterDataUrl;
-        posterAdminPreview.style.display = "block";
-        terapkanPoster(pendingPosterDataUrl);
+      const pauseTemp = () => {
+        isUserInteracting = true;
+        if (!isWeatherPaused) weatherStatusNote.textContent = "Dijeda sementara saat membaca";
       };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("btnHapusPoster").addEventListener("click", () => {
-      pendingPosterDataUrl = "";
-      posterInput.value = "";
-      posterFileLabel.textContent = "🖼️ Pilih / Upload Poster Kegiatan";
-      localStorage.removeItem(POSTER_STORAGE_KEY);
-      terapkanPoster("");
-      const box = document.getElementById("konfigAlert");
-      box.className = "alert alert-success";
-      box.textContent = "Poster kegiatan dihapus dari tampilan.";
-      box.style.display = "block";
-    });
-
-    if (params.get("peran")) {
-      const p = params.get("peran");
-      peranSelect.value = p;
-      bannerPeran.textContent = `Peran: ${p}`;
-    }
-    peranSelect.addEventListener("change", (e) => { bannerPeran.textContent = `Peran: ${e.target.value}`; });
-
-    async function muatKonfigurasi() {
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=config&kegiatan=${encodeURIComponent(kegiatanSelect.value)}`);
-        const data = await res.json();
-        const stat = data?.status || "BUKA";
-        document.getElementById("sesiBadge").textContent = stat;
-        document.getElementById("statusSesiText").textContent = stat === "BUKA" ? "Aktif Menerima" : "Sesi Selesai";
-        konfigStatus.value = stat;
-      } catch {}
-    }
-
-    // 8. Kirim Absensi
-    const form = document.getElementById("absenForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const alertBox = document.getElementById("statusAlert");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true; submitBtn.textContent = "Mengirim..."; alertBox.style.display = "none";
-      const file = fotoInput.files[0];
-      const payload = {
-        action: "submitAbsensi",
-        kegiatan: kegiatanSelect.value,
-        nama: document.getElementById("namaInput").value.trim(),
-        peran: peranSelect.value,
-        nim: document.getElementById("nimInput").value.trim(),
-        telp: document.getElementById("telpInput").value.trim(),
-        keterangan: document.getElementById("keteranganInput").value.trim(),
-        fotoBase64: file && fotoPreview.src.includes(",") ? fotoPreview.src.split(",")[1] : "",
-        fotoName: file ? file.name : "",
-        fotoMime: file ? (file.type || "image/jpeg") : ""
+      const resumeTemp = () => {
+        isUserInteracting = false;
+        if (!isWeatherPaused) weatherStatusNote.textContent = "Berganti otomatis tiap 6 detik";
       };
-      try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-        const result = await res.json();
-        if (result?.ok) {
-          alertBox.className = "alert alert-success";
-          alertBox.innerHTML = `<strong>Presensi Berhasil!</strong><br/>Ref ID: <span class="badge-ref">${escapeHtml(result.refId)}</span>`;
-          alertBox.style.display = "block";
-          form.reset();
-          terapkanNamaKegiatan(savedKegiatan);
-          fotoPreview.style.display = "none";
-          fileLabel.textContent = "📸 Ambil / Pilih Foto (Opsional)";
-        } else {
-          alertBox.className = "alert alert-error";
-          alertBox.textContent = result?.message || "Gagal mencatat kehadiran.";
-          alertBox.style.display = "block";
-        }
-      } catch {
-        alertBox.className = "alert alert-error";
-        alertBox.textContent = "Gangguan koneksi atau Web App belum siap.";
-        alertBox.style.display = "block";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Kirim Absensi";
-      }
-    });
+      weatherViewport.addEventListener("mouseenter", pauseTemp);
+      weatherViewport.addEventListener("mouseleave", resumeTemp);
+      weatherViewport.addEventListener("touchstart", pauseTemp, { passive: true });
+      weatherViewport.addEventListener("touchend", () => setTimeout(resumeTemp, 1200), { passive: true });
 
-    // 9. Rekap Publik
-    const rekapBody = document.getElementById("rekapTableBody");
-    document.getElementById("btnRefreshRekap").addEventListener("click", muatRekap);
-    async function muatRekap() {
-      rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr>`;
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=rekap&kegiatan=${encodeURIComponent(kegiatanSelect.value)}`);
-        const data = await res.json();
-        const rows = Array.isArray(data?.rows) ? data.rows : [];
-        if (!rows.length) { rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data.</td></tr>`; return; }
-        rekapBody.innerHTML = rows.map((r) => {
-          const fotoCell = r.fotoUrl ? `<a href="${escapeHtml(r.fotoUrl)}" target="_blank" rel="noopener noreferrer" class="link-foto">Lihat</a>` : "-";
-          const waktu = r.waktu ? (r.waktu.split(" ")[1] || r.waktu) : "-";
-          const cls = String(r.peran || "").toLowerCase() === "panitia" ? "panitia" : "peserta";
-          return `<tr><td>${escapeHtml(waktu)}</td><td style="font-weight:700;">${escapeHtml(r.nama)}</td><td><span class="badge-peran ${cls}">${escapeHtml(r.peran)}</span></td><td>${fotoCell}</td><td><span class="badge-ref">${escapeHtml(r.refId)}</span></td></tr>`;
-        }).join("");
-      } catch {
-        rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--danger);">Gagal memuat rekap.</td></tr>`;
-      }
-    }
-
-    // 10. Panel Admin + Toggle Password + Simpan Nama Kegiatan & Poster
-    function getAdminCreds() { try { const raw = sessionStorage.getItem(ADMIN_SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
-    const adminGate = document.getElementById("adminGate");
-    const adminPanel = document.getElementById("adminPanel");
-    const adminTableBody = document.getElementById("adminTableBody");
-    const adminPassInput = document.getElementById("adminPass");
-    const toggleAdminPass = document.getElementById("toggleAdminPass");
-    const adminLoginBtn = document.getElementById("adminLoginBtn");
-
-    toggleAdminPass.addEventListener("click", () => {
-      const isPwd = adminPassInput.type === "password";
-      adminPassInput.type = isPwd ? "text" : "password";
-      toggleAdminPass.textContent = isPwd ? "Sembunyi" : "Lihat";
-      adminPassInput.focus();
-    });
-
-    function renderAdminState() {
-      const creds = getAdminCreds();
-      const authed = Boolean(creds?.username && creds?.password);
-      adminGate.style.display = authed ? "none" : "block";
-      adminPanel.style.display = authed ? "block" : "none";
-      if (authed) muatDataAdmin();
-    }
-
-    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const err = document.getElementById("adminLoginErr");
-      err.style.display = "none";
-      const username = document.getElementById("adminUser").value.trim();
-      const password = adminPassInput.value;
-
-      adminLoginBtn.disabled = true;
-      adminLoginBtn.textContent = "Memeriksa...";
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminLogin", username, password })
-        });
-        const data = await res.json();
-        if (data?.ok) {
-          sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ username, password }));
-          e.target.reset();
-          adminPassInput.type = "password";
-          toggleAdminPass.textContent = "Lihat";
-          renderAdminState();
-        } else {
-          err.textContent = data?.message || "Username atau password salah.";
-          err.style.display = "block";
-        }
-      } catch {
-        err.textContent = "Gagal memverifikasi login (cek koneksi atau deploy Web App).";
-        err.style.display = "block";
-      } finally {
-        adminLoginBtn.disabled = false;
-        adminLoginBtn.textContent = "Masuk";
-      }
-    });
-
-    document.getElementById("adminLogoutBtn").addEventListener("click", () => { sessionStorage.removeItem(ADMIN_SESSION_KEY); renderAdminState(); });
-
-    document.getElementById("adminKonfigForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const creds = getAdminCreds(); if (!creds) return renderAdminState();
-      const judulBaru = konfigJudul.value.trim() || "Absensi_Umum";
-      const box = document.getElementById("konfigAlert");
-
-      if (pendingPosterDataUrl) {
+      async function muatCuacaSemuaKaltim() {
         try {
-          localStorage.setItem(POSTER_STORAGE_KEY, pendingPosterDataUrl);
-          terapkanPoster(pendingPosterDataUrl);
-        } catch {
-          box.className = "alert alert-error";
-          box.textContent = "Ukuran poster terlalu besar untuk penyimpanan lokal browser.";
-          box.style.display = "block";
-          return;
-        }
+          const lats = KALTIM_LIST.map((c) => c.lat).join(",");
+          const lons = KALTIM_LIST.map((c) => c.lon).join(",");
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FMakassar`;
+          const res = await fetch(url);
+          const data = await res.json();
+          const arr = Array.isArray(data) ? data : [data];
+
+          arr.forEach((entry, i) => {
+            const curr = entry?.current;
+            if (curr && KALTIM_LIST[i]) {
+              KALTIM_LIST[i].temp = Math.round(curr.temperature_2m);
+              KALTIM_LIST[i].hum = curr.relative_humidity_2m;
+              const mapped = WMO_MAP[curr.weather_code] || ["Berawan", "☁️"];
+              KALTIM_LIST[i].desc = mapped[0];
+              KALTIM_LIST[i].icon = mapped[1];
+            }
+          });
+          renderWeatherSlide(currentWeatherSlide, false);
+        } catch {}
       }
 
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "simpanKonfigurasi",
-            username: creds.username,
-            password: creds.password,
-            kegiatan: judulBaru,
-            status: konfigStatus.value
-          })
+      // 4. Jadwal Sholat Samarinda
+      async function muatSholatSamarinda() {
+        const nowWita = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Makassar", day: "2-digit", month: "2-digit", year: "numeric"
+        }).format(new Date()).replace(/\//g, "-");
+        document.getElementById("prayerDateLabel").textContent = `Samarinda • ${nowWita}`;
+
+        try {
+          const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${nowWita}?city=Samarinda&country=Indonesia&method=20`);
+          const data = await res.json();
+          const t = data?.data?.timings;
+          if (t) {
+            document.getElementById("pSubuh").textContent = (t.Fajr || SAMARINDA_PRAYER_FALLBACK.Fajr).slice(0, 5);
+            document.getElementById("pDzuhur").textContent = (t.Dhuhr || SAMARINDA_PRAYER_FALLBACK.Dhuhr).slice(0, 5);
+            document.getElementById("pAshar").textContent = (t.Asr || SAMARINDA_PRAYER_FALLBACK.Asr).slice(0, 5);
+            document.getElementById("pMaghrib").textContent = (t.Maghrib || SAMARINDA_PRAYER_FALLBACK.Maghrib).slice(0, 5);
+            document.getElementById("pIsya").textContent = (t.Isha || SAMARINDA_PRAYER_FALLBACK.Isha).slice(0, 5);
+            return;
+          }
+        } catch {}
+
+        document.getElementById("pSubuh").textContent = SAMARINDA_PRAYER_FALLBACK.Fajr;
+        document.getElementById("pDzuhur").textContent = SAMARINDA_PRAYER_FALLBACK.Dhuhr;
+        document.getElementById("pAshar").textContent = SAMARINDA_PRAYER_FALLBACK.Asr;
+        document.getElementById("pMaghrib").textContent = SAMARINDA_PRAYER_FALLBACK.Maghrib;
+        document.getElementById("pIsya").textContent = SAMARINDA_PRAYER_FALLBACK.Isha;
+      }
+
+      // 5. Navigasi Dock & Floating Menu
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const floatingMenu = document.getElementById("floatingMenu");
+      menuToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menuToggleBtn.classList.toggle("open");
+        floatingMenu.classList.toggle("open");
+      });
+      document.addEventListener("click", (e) => {
+        if (!floatingMenu.contains(e.target) && e.target !== menuToggleBtn) {
+          menuToggleBtn.classList.remove("open");
+          floatingMenu.classList.remove("open");
+        }
+      });
+
+      const dockButtons = document.querySelectorAll(".dock-btn");
+      const panels = {
+        form: document.getElementById("tab-form"),
+        rekap: document.getElementById("tab-rekap"),
+        admin: document.getElementById("tab-admin")
+      };
+      function switchTab(tabName) {
+        Object.entries(panels).forEach(([k, el]) => {
+          el.classList.remove("active");
+          if (k === tabName) {
+            void el.offsetWidth;
+            el.classList.add("active");
+          }
         });
-        const data = await res.json();
-        box.className = data?.ok ? "alert alert-success" : "alert alert-error";
-        box.textContent = data?.ok
-          ? "Nama kegiatan, status sesi, dan poster berhasil diperbarui!"
-          : (data?.message || "Gagal menyimpan ke server.");
-        box.style.display = "block";
-        if (data?.ok) {
-          terapkanNamaKegiatan(judulBaru);
-          pendingPosterDataUrl = "";
-          muatKonfigurasi();
-        }
-      } catch {
-        terapkanNamaKegiatan(judulBaru);
-        box.className = "alert alert-success";
-        box.textContent = "Nama kegiatan & poster tersimpan di browser (cek koneksi backend untuk sinkronisasi server).";
-        box.style.display = "block";
+        dockButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+        if (tabName === "rekap") muatRekap();
+        if (tabName === "admin") renderAdminState();
       }
+      dockButtons.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.querySelectorAll(".floating-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          const a = item.dataset.action;
+          menuToggleBtn.classList.remove("open");
+          floatingMenu.classList.remove("open");
+          if (a === "quick-form") switchTab("form");
+          else if (a === "quick-rekap") switchTab("rekap");
+          else if (a === "quick-admin") switchTab("admin");
+          else if (a === "quick-refresh") window.location.reload();
+        });
+      });
+
+      // 6. Foto Opsional Absensi
+      const fotoInput = document.getElementById("fotoInput");
+      const fotoPreview = document.getElementById("fotoPreview");
+      const fileLabel = document.getElementById("fileLabel");
+      fotoInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) { fileLabel.textContent = "📸 Ambil / Pilih Foto (Opsional)"; fotoPreview.style.display = "none"; return; }
+        fileLabel.textContent = `Terpilih: ${file.name}`;
+        const reader = new FileReader();
+        reader.onload = (ev) => { fotoPreview.src = ev.target.result; fotoPreview.style.display = "block"; };
+        reader.readAsDataURL(file);
+      });
+
+      // 7. Nama Kegiatan & Poster Kegiatan
+      const params = new URLSearchParams(window.location.search);
+      const kegiatanSelect = document.getElementById("kegiatanSelect");
+      const peranSelect = document.getElementById("peranSelect");
+      const headerKegiatanLabel = document.getElementById("headerKegiatanLabel");
+      const bannerJudul = document.getElementById("bannerJudul");
+      const bannerPeran = document.getElementById("bannerPeran");
+      const konfigJudul = document.getElementById("konfigJudul");
+      const konfigStatus = document.getElementById("konfigStatus");
+
+      const posterDisplayBox = document.getElementById("posterDisplayBox");
+      const posterDisplayImg = document.getElementById("posterDisplayImg");
+      const posterInput = document.getElementById("posterInput");
+      const posterFileLabel = document.getElementById("posterFileLabel");
+      const posterAdminPreview = document.getElementById("posterAdminPreview");
+      let pendingPosterDataUrl = "";
+
+      function terapkanNamaKegiatan(namaKegiatan) {
+        const bersih = String(namaKegiatan || "Absensi_Umum").trim() || "Absensi_Umum";
+        const label = bersih.replace(/_/g, " ");
+        if (!Array.from(kegiatanSelect.options).some((opt) => opt.value === bersih)) {
+          const opt = document.createElement("option");
+          opt.value = bersih;
+          opt.textContent = label;
+          kegiatanSelect.appendChild(opt);
+        }
+        kegiatanSelect.value = bersih;
+        konfigJudul.value = bersih;
+        headerKegiatanLabel.textContent = `Kegiatan: ${label}`;
+        bannerJudul.textContent = `Daftar Hadir: ${label}`;
+        localStorage.setItem(KEGIATAN_STORAGE_KEY, bersih);
+      }
+
+      function terapkanPoster(dataUrl) {
+        if (dataUrl) {
+          posterDisplayImg.src = dataUrl;
+          posterDisplayBox.classList.add("active");
+          posterAdminPreview.src = dataUrl;
+          posterAdminPreview.style.display = "block";
+        } else {
+          posterDisplayImg.src = "";
+          posterDisplayBox.classList.remove("active");
+          posterAdminPreview.src = "";
+          posterAdminPreview.style.display = "none";
+        }
+      }
+
+      const savedKegiatan = params.get("kegiatan") || localStorage.getItem(KEGIATAN_STORAGE_KEY) || "Absensi_Umum";
+      terapkanNamaKegiatan(savedKegiatan);
+
+      const savedPoster = localStorage.getItem(POSTER_STORAGE_KEY) || "";
+      if (savedPoster) terapkanPoster(savedPoster);
+
+      posterInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        posterFileLabel.textContent = `Poster terpilih: ${file.name}`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pendingPosterDataUrl = ev.target.result;
+          posterAdminPreview.src = pendingPosterDataUrl;
+          posterAdminPreview.style.display = "block";
+          terapkanPoster(pendingPosterDataUrl);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("btnHapusPoster").addEventListener("click", () => {
+        pendingPosterDataUrl = "";
+        posterInput.value = "";
+        posterFileLabel.textContent = "🖼️ Pilih / Upload Poster Kegiatan";
+        localStorage.removeItem(POSTER_STORAGE_KEY);
+        terapkanPoster("");
+        const box = document.getElementById("konfigAlert");
+        box.className = "alert alert-success";
+        box.textContent = "Poster kegiatan dihapus dari tampilan.";
+        box.style.display = "block";
+      });
+
+      if (params.get("peran")) {
+        const p = params.get("peran");
+        peranSelect.value = p;
+        bannerPeran.textContent = `Peran: ${p}`;
+      }
+      peranSelect.addEventListener("change", (e) => { bannerPeran.textContent = `Peran: ${e.target.value}`; });
+
+      async function muatKonfigurasi() {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=config&kegiatan=${encodeURIComponent(kegiatanSelect.value)}`);
+          const data = await res.json();
+          const stat = data?.status || "BUKA";
+          document.getElementById("sesiBadge").textContent = stat;
+          document.getElementById("statusSesiText").textContent = stat === "BUKA" ? "Aktif Menerima" : "Sesi Selesai";
+          konfigStatus.value = stat;
+        } catch {}
+      }
+
+      kegiatanSelect.addEventListener("change", () => {
+        terapkanNamaKegiatan(kegiatanSelect.value);
+        muatKonfigurasi();
+      });
+
+      // 8. Kirim Absensi (POST)
+      const form = document.getElementById("absenForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const alertBox = document.getElementById("statusAlert");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true; submitBtn.textContent = "Mengirim..."; alertBox.style.display = "none";
+        const file = fotoInput.files[0];
+        const payload = {
+          action: "submitAbsensi",
+          kegiatan: kegiatanSelect.value,
+          nama: document.getElementById("namaInput").value.trim(),
+          peran: peranSelect.value,
+          nim: document.getElementById("nimInput").value.trim(),
+          telp: document.getElementById("telpInput").value.trim(),
+          keterangan: document.getElementById("keteranganInput").value.trim(),
+          fotoBase64: file && fotoPreview.src.includes(",") ? fotoPreview.src.split(",")[1] : "",
+          fotoName: file ? file.name : "",
+          fotoMime: file ? (file.type || "image/jpeg") : ""
+        };
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+          const result = await res.json();
+          if (result?.ok) {
+            alertBox.className = "alert alert-success";
+            alertBox.innerHTML = `<strong>Presensi Berhasil!</strong><br/>Ref ID: <span class="badge-ref">${escapeHtml(result.refId)}</span>`;
+            alertBox.style.display = "block";
+            form.reset();
+            terapkanNamaKegiatan(savedKegiatan);
+            fotoPreview.style.display = "none";
+            fileLabel.textContent = "📸 Ambil / Pilih Foto (Opsional)";
+          } else {
+            alertBox.className = "alert alert-error";
+            alertBox.textContent = result?.message || "Gagal mencatat kehadiran.";
+            alertBox.style.display = "block";
+          }
+        } catch {
+          alertBox.className = "alert alert-error";
+          alertBox.textContent = "Gangguan koneksi atau Web App belum siap.";
+          alertBox.style.display = "block";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Kirim Absensi";
+        }
+      });
+
+      // 9. Rekap Publik (GET)
+      const rekapBody = document.getElementById("rekapTableBody");
+      document.getElementById("btnRefreshRekap").addEventListener("click", muatRekap);
+      async function muatRekap() {
+        rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr>`;
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=rekap&kegiatan=${encodeURIComponent(kegiatanSelect.value)}`);
+          const data = await res.json();
+          const rows = Array.isArray(data?.rows) ? data.rows : [];
+          if (!rows.length) { rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data.</td></tr>`; return; }
+          rekapBody.innerHTML = rows.map((r) => {
+            const fotoCell = r.fotoUrl && r.fotoUrl !== "Gagal upload" ? `<a href="${escapeHtml(r.fotoUrl)}" target="_blank" rel="noopener noreferrer" class="link-foto">Lihat</a>` : "-";
+            const waktu = r.waktu ? (r.waktu.includes(" ") ? r.waktu.split(" ")[1] : r.waktu) : "-";
+            const cls = String(r.peran || "").toLowerCase() === "panitia" ? "panitia" : "peserta";
+            return `<tr><td>${escapeHtml(waktu)}</td><td style="font-weight:700;">${escapeHtml(r.nama)}</td><td><span class="badge-peran ${cls}">${escapeHtml(r.peran)}</span></td><td>${fotoCell}</td><td><span class="badge-ref">${escapeHtml(r.refId)}</span></td></tr>`;
+          }).join("");
+        } catch {
+          rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--danger);">Gagal memuat rekap.</td></tr>`;
+        }
+      }
+
+      // 10. Panel Admin + Toggle Password (POST)
+      function getAdminCreds() { try { const raw = sessionStorage.getItem(ADMIN_SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
+      const adminGate = document.getElementById("adminGate");
+      const adminPanel = document.getElementById("adminPanel");
+      const adminTableBody = document.getElementById("adminTableBody");
+      const adminPassInput = document.getElementById("adminPass");
+      const toggleAdminPass = document.getElementById("toggleAdminPass");
+      const adminLoginBtn = document.getElementById("adminLoginBtn");
+
+      toggleAdminPass.addEventListener("click", () => {
+        const isPwd = adminPassInput.type === "password";
+        adminPassInput.type = isPwd ? "text" : "password";
+        toggleAdminPass.textContent = isPwd ? "Sembunyi" : "Lihat";
+        adminPassInput.focus();
+      });
+
+      function renderAdminState() {
+        const creds = getAdminCreds();
+        const authed = Boolean(creds?.username && creds?.password);
+        adminGate.style.display = authed ? "none" : "block";
+        adminPanel.style.display = authed ? "block" : "none";
+        if (authed) muatDataAdmin();
+      }
+
+      document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("adminLoginErr");
+        err.style.display = "none";
+        const username = document.getElementById("adminUser").value.trim();
+        const password = adminPassInput.value;
+
+        adminLoginBtn.disabled = true;
+        adminLoginBtn.textContent = "Memeriksa...";
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "adminLogin", username, password })
+          });
+          const data = await res.json();
+          if (data?.ok) {
+            sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ username, password }));
+            e.target.reset();
+            adminPassInput.type = "password";
+            toggleAdminPass.textContent = "Lihat";
+            renderAdminState();
+          } else {
+            err.textContent = data?.message || "Username atau password salah.";
+            err.style.display = "block";
+          }
+        } catch {
+          err.textContent = "Gagal memverifikasi login (cek koneksi atau deploy Web App).";
+          err.style.display = "block";
+        } finally {
+          adminLoginBtn.disabled = false;
+          adminLoginBtn.textContent = "Masuk";
+        }
+      });
+
+      document.getElementById("adminLogoutBtn").addEventListener("click", () => { sessionStorage.removeItem(ADMIN_SESSION_KEY); renderAdminState(); });
+
+      document.getElementById("adminKonfigForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const creds = getAdminCreds(); if (!creds) return renderAdminState();
+        const judulBaru = konfigJudul.value.trim() || "Absensi_Umum";
+        const box = document.getElementById("konfigAlert");
+
+        if (pendingPosterDataUrl) {
+          try {
+            localStorage.setItem(POSTER_STORAGE_KEY, pendingPosterDataUrl);
+            terapkanPoster(pendingPosterDataUrl);
+          } catch {
+            box.className = "alert alert-error";
+            box.textContent = "Ukuran poster terlalu besar untuk penyimpanan lokal browser.";
+            box.style.display = "block";
+            return;
+          }
+        }
+
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "simpanKonfigurasi",
+              username: creds.username,
+              password: creds.password,
+              kegiatan: judulBaru,
+              status: konfigStatus.value
+            })
+          });
+          const data = await res.json();
+          box.className = data?.ok ? "alert alert-success" : "alert alert-error";
+          box.textContent = data?.ok
+            ? "Nama kegiatan, status sesi, dan poster berhasil diperbarui!"
+            : (data?.message || "Gagal menyimpan ke server.");
+          box.style.display = "block";
+          if (data?.ok) {
+            terapkanNamaKegiatan(judulBaru);
+            pendingPosterDataUrl = "";
+            muatKonfigurasi();
+          }
+        } catch {
+          terapkanNamaKegiatan(judulBaru);
+          box.className = "alert alert-success";
+          box.textContent = "Nama kegiatan & poster tersimpan di browser (cek koneksi backend untuk sinkronisasi server).";
+          box.style.display = "block";
+        }
+      });
+
+      document.getElementById("btnRefreshAdmin").addEventListener("click", muatDataAdmin);
+      async function muatDataAdmin() {
+        const creds = getAdminCreds(); if (!creds) return;
+        adminTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Memuat data...</td></tr>`;
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "adminRekap", username: creds.username, password: creds.password, kegiatan: kegiatanSelect.value })
+          });
+          const data = await res.json();
+          const rows = Array.isArray(data?.rows) ? data.rows : [];
+          if (!rows.length) { adminTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada data.</td></tr>`; return; }
+          adminTableBody.innerHTML = rows.map((r) => {
+            const cls = String(r.peran || "").toLowerCase() === "panitia" ? "panitia" : "peserta";
+            return `<tr><td style="font-weight:700;">${escapeHtml(r.nama)}</td><td><span class="badge-peran ${cls}">${escapeHtml(r.peran)}</span></td><td><span class="badge-ref">${escapeHtml(r.refId)}</span></td><td><button type="button" class="btn-danger" data-ref="${escapeHtml(r.refId)}">Hapus</button></td></tr>`;
+          }).join("");
+        } catch {
+          adminTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--danger);">Gagal memuat rekap admin.</td></tr>`;
+        }
+      }
+
+      adminTableBody.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-ref]"); if (!btn) return;
+        const refId = btn.dataset.ref;
+        if (!confirm(`Hapus absensi dengan Ref ID: ${refId}?`)) return;
+        const creds = getAdminCreds(); if (!creds) return;
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "hapusEntri", username: creds.username, password: creds.password, kegiatan: kegiatanSelect.value, refId })
+          });
+          const data = await res.json();
+          if (data?.ok) { muatDataAdmin(); muatRekap(); } else { alert(data?.message || "Gagal menghapus data."); }
+        } catch {
+          alert("Kesalahan jaringan saat menghapus entri.");
+        }
+      });
+
+      // Inisialisasi awal
+      renderWeatherSlide(0, false);
+      startWeatherAutoSlide();
+      muatCuacaSemuaKaltim();
+      muatKonfigurasi();
+      muatSholatSamarinda();
     });
-
-    document.getElementById("btnRefreshAdmin").addEventListener("click", muatDataAdmin);
-    async function muatDataAdmin() {
-      const creds = getAdminCreds(); if (!creds) return;
-      adminTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Memuat data...</td></tr>`;
-      const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminRekap", username: creds.username, password: creds.password, kegiatan: kegiatanSelect.value }) });
-      const data = await res.json();
-      const rows = Array.isArray(data?.rows) ? data.rows : [];
-      if (!rows.length) { adminTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada data.</td></tr>`; return; }
-      adminTableBody.innerHTML = rows.map((r) => {
-        const cls = String(r.peran || "").toLowerCase() === "panitia" ? "panitia" : "peserta";
-        return `<tr><td style="font-weight:700;">${escapeHtml(r.nama)}</td><td><span class="badge-peran ${cls}">${escapeHtml(r.peran)}</span></td><td><span class="badge-ref">${escapeHtml(r.refId)}</span></td><td><button type="button" class="btn-danger" data-ref="${escapeHtml(r.refId)}">Hapus</button></td></tr>`;
-      }).join("");
-    }
-
-    adminTableBody.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-ref]"); if (!btn) return;
-      const refId = btn.dataset.ref;
-      if (!confirm(`Hapus absensi dengan Ref ID: ${refId}?`)) return;
-      const creds = getAdminCreds(); if (!creds) return;
-      const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "hapusEntri", username: creds.username, password: creds.password, kegiatan: kegiatanSelect.value, refId }) });
-      const data = await res.json();
-      if (data?.ok) { muatDataAdmin(); muatRekap(); } else { alert(data?.message || "Gagal menghapus data."); }
-    });
-
-    // Inisialisasi
-    renderWeatherSlide(0, false);
-    startWeatherAutoSlide();
-    muatCuacaSemuaKaltim();
-    muatKonfigurasi();
-    muatSholatSamarinda();
   </script>
 </body>
 </html>
