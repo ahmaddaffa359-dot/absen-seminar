@@ -216,7 +216,7 @@
     }
 
     .weather-slider-viewport {
-      max-height: 295px;
+      max-height: 160px;
       overflow-y: auto;
       padding-right: 4px;
       scroll-behavior: smooth;
@@ -474,15 +474,15 @@
       </div>
     </div>
 
-    <!-- SLIDE CUACA KALTIM -->
+    <!-- SLIDE CUACA KALTIM (2 KOTA PER SLIDE) -->
     <section class="info-card" aria-label="Prakiraan Cuaca Kalimantan Timur">
       <div class="info-top">
         <div>
           <h3 class="info-title">Cuaca Kalimantan Timur</h3>
-          <div class="info-sub">5 Kab/Kota per slide • Bisa di-scroll</div>
+          <div class="info-sub">2 Kab/Kota per slide • Berganti otomatis</div>
         </div>
         <div class="weather-controls">
-          <span class="weather-batch-badge" id="weatherBatchBadge">Slide 1/2</span>
+          <span class="weather-batch-badge" id="weatherBatchBadge">Slide 1/5</span>
           <button type="button" class="weather-pause-btn" id="weatherPauseBtn">Jeda</button>
         </div>
       </div>
@@ -493,9 +493,8 @@
 
       <div class="weather-footer">
         <span id="weatherStatusNote">Berganti otomatis tiap 6 detik</span>
-        <div class="weather-dots" aria-label="Pilih Slide Cuaca">
-          <button type="button" class="w-dot active" data-slide="0" aria-label="Slide 1"></button>
-          <button type="button" class="w-dot" data-slide="1" aria-label="Slide 2"></button>
+        <div class="weather-dots" aria-label="Pilih Slide Cuaca" id="weatherDotsContainer">
+          <!-- Dot dibuat otomatis via JS (5 slide x 2 kota) -->
         </div>
       </div>
     </section>
@@ -704,7 +703,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // ⚠️ Ganti URL di bawah dengan URL Deploy Web App GAS Anda yang terbaru
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
       const ADMIN_SESSION_KEY = "lkei_admin_creds_2027";
       const POSTER_STORAGE_KEY = "lkei_poster_kegiatan_2027";
@@ -753,13 +751,28 @@
       const salamText = witaHour < 11 ? "Selamat Pagi" : witaHour < 15 ? "Selamat Siang" : witaHour < 18 ? "Selamat Sore" : "Selamat Malam";
       document.getElementById("salamWaktu").textContent = `${salamText}, LKEI 2027`;
 
-      // 3. Slide Cuaca Kaltim
+      // 3. Slide Cuaca Kaltim (2 Kota per Slide -> Total 5 Slide)
       const weatherStack = document.getElementById("weatherStack");
       const weatherViewport = document.getElementById("weatherViewport");
       const weatherBatchBadge = document.getElementById("weatherBatchBadge");
       const weatherPauseBtn = document.getElementById("weatherPauseBtn");
       const weatherStatusNote = document.getElementById("weatherStatusNote");
-      const weatherDots = document.querySelectorAll(".w-dot");
+      const weatherDotsContainer = document.getElementById("weatherDotsContainer");
+
+      const ITEMS_PER_SLIDE = 2;
+      const TOTAL_SLIDES = Math.ceil(KALTIM_LIST.length / ITEMS_PER_SLIDE);
+
+      // Buat dots secara dinamis
+      weatherDotsContainer.innerHTML = "";
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `w-dot ${i === 0 ? "active" : ""}`;
+        dot.dataset.slide = i;
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        weatherDotsContainer.appendChild(dot);
+      }
+      const weatherDots = weatherDotsContainer.querySelectorAll(".w-dot");
 
       let currentWeatherSlide = 0;
       let isWeatherPaused = false;
@@ -771,8 +784,8 @@
         if (isAnimatingSlide) return;
         isAnimatingSlide = true;
 
-        const start = slideIndex * 5;
-        const items = KALTIM_LIST.slice(start, start + 5);
+        const start = slideIndex * ITEMS_PER_SLIDE;
+        const items = KALTIM_LIST.slice(start, start + ITEMS_PER_SLIDE);
 
         const mountNewItems = () => {
           weatherViewport.scrollTop = 0;
@@ -792,7 +805,7 @@
             </div>
           `).join("");
 
-          weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/2`;
+          weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/${TOTAL_SLIDES}`;
           weatherDots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
           currentWeatherSlide = slideIndex;
           setTimeout(() => { isAnimatingSlide = false; }, 650);
@@ -814,7 +827,7 @@
         clearInterval(weatherTimer);
         weatherTimer = setInterval(() => {
           if (!isWeatherPaused && !isUserInteracting) {
-            const next = (currentWeatherSlide + 1) % 2;
+            const next = (currentWeatherSlide + 1) % TOTAL_SLIDES;
             renderWeatherSlide(next, true);
           }
         }, 6000);
