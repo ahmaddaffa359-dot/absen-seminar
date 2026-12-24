@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+v<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -130,7 +130,7 @@
     textarea { min-height: 68px; resize: vertical; }
 
     .btn-primary { background: linear-gradient(135deg, #1ea32c 0%, var(--lkei-forest) 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.45); font-weight: 800; cursor: pointer; padding: 13px 16px; border-radius: 16px; }
-    .btn-secondary { background: rgba(220, 252, 231, 0.72); color: var(--lkei-forest); border: 1px solid rgba(255, 255, 255, 0.8); font-weight: 700; cursor: pointer; border-radius: 14px; }
+    .btn-secondary { background: rgba(220, 252, 231, 0.72); color: var(--lkei-forest); border: 1px solid rgba(255, 255, 255, 0.8); font-weight: 700; cursor: pointer; border-radius: 14px; padding: 12px 16px; width: 100%; }
     .btn-danger { background: linear-gradient(135deg, #ef4444, var(--danger)); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4); font-weight: 700; cursor: pointer; width: auto; padding: 10px 14px; border-radius: 14px; }
 
     .hidden { display: none !important; }
@@ -138,6 +138,11 @@
 
     @media (max-width: 820px) {
       .tile-hero, .tile-nav, .span-6 { grid-column: span 12; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .liquid-orb, .dynamic-island, .tile-nav, .no-print { display: none !important; }
+      .tile { box-shadow: none; border: 1px solid #cbd5e1; background: #ffffff; }
     }
   </style>
 </head>
@@ -160,13 +165,13 @@
         <h1 class="hero-title" id="judulKegiatan">Sistem Absensi Terpadu</h1>
         <p class="hero-sub" id="heroSubtitle">Pilih menu navigasi di samping untuk mengakses absensi Peserta, Panitia, atau Admin.</p>
       </div>
-      <div style="font-size:12px; opacity:0.9;">
+      <div style="font-size:12px; opacity:0.9;" class="no-print">
         Parameter URL: <code>?kegiatan=Nama_Kegiatan&amp;peran=Peserta|Panitia</code>
       </div>
     </section>
 
     <!-- NAVIGASI TAB UTAMA -->
-    <aside class="tile tile-nav">
+    <aside class="tile tile-nav no-print">
       <div class="status-row">
         <span>Status Sesi</span>
         <span id="sesiBadge" class="badge">MEMUAT...</span>
@@ -264,9 +269,15 @@
           <input type="text" id="a_pin" placeholder="Kosongkan jika tidak pakai PIN">
           <button type="button" class="btn-primary" style="margin-top:14px;" onclick="simpanKonfigurasiAdmin()">Simpan Pengaturan</button>
         </div>
+
         <div class="tile span-6">
-          <h2 class="tile-title">Hapus Data Salah</h2>
-          <label>No. Referensi (Ref ID)</label>
+          <h2 class="tile-title">Export Data &amp; Koreksi</h2>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn-secondary" onclick="exportCSV('Peserta')">📥 Download CSV Rekap Peserta</button>
+            <button type="button" class="btn-secondary" onclick="exportCSV('Panitia')">📥 Download CSV Rekap Panitia</button>
+            <button type="button" class="btn-secondary" onclick="window.print()">🖨️ Cetak Laporan / PDF</button>
+          </div>
+          <label style="margin-top:14px;">Hapus Data Salah (No. Referensi)</label>
           <div style="display:flex; gap:8px; margin-top:6px;">
             <input type="text" id="a_delRef" placeholder="Contoh: ABS-261224-XXXX" style="margin-top:0;">
             <button type="button" class="btn-danger" onclick="hapusEntriAdmin()">Hapus</button>
@@ -281,9 +292,9 @@
     // =========================================================================
     // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
     // =========================================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
+    const SCRIPT_URL = "vhttps://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
 
-    let islandTimer = null, islandHideTimer = null;
+    let islandTimer = null, islandHideTimer = null, allRecordsData = [];
 
     function showIsland(message, isError = false) {
       const island = document.getElementById("dynamicIsland");
@@ -317,7 +328,10 @@
       const sub = document.getElementById("heroSubtitle");
       if(view === "peserta") sub.textContent = "Formulir absensi khusus peserta kegiatan.";
       else if(view === "panitia") sub.textContent = "Formulir absensi khusus panitia dan petugas lapangan.";
-      else sub.textContent = "Panel administrator untuk kontrol sesi dan pengelolaan data.";
+      else {
+        sub.textContent = "Panel administrator untuk kontrol sesi, export data, dan pengelolaan.";
+        muatDataBackend();
+      }
     }
 
     async function cekKonfigurasiSesi() {
@@ -405,6 +419,34 @@
       } finally {
         btn.disabled = false; btn.textContent = `Kirim Absensi ${dataObj.peran}`;
       }
+    }
+
+    async function muatDataBackend() {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=rekap&kegiatan=${encodeURIComponent(currentActivity)}`);
+        const json = await res.json();
+        allRecordsData = json.data || [];
+      } catch (e) {
+        allRecordsData = [];
+      }
+    }
+
+    function exportCSV(targetPeran) {
+      muatDataBackend().then(() => {
+        const filtered = allRecordsData.filter(r => String(r.peran || "").toLowerCase() === targetPeran.toLowerCase());
+        if (!filtered.length) {
+          alert(`Belum ada data untuk kategori ${targetPeran}.`);
+          return;
+        }
+        const rows = [["Ref ID", "Waktu (WITA)", "Peran", "Nama", "Status"]];
+        filtered.forEach(r => rows.push([r.refId, r.timestamp, r.peran, r.nama, r.status]));
+        const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = `Rekap_${targetPeran}_${currentActivity}.csv`;
+        a.click();
+        showIsland(`CSV ${targetPeran} berhasil diunduh`);
+      });
     }
 
     async function simpanKonfigurasiAdmin() {
