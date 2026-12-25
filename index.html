@@ -13,33 +13,32 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(180deg, #dcf0e3 0%, #f4f9f6 40%, #ffffff 100%);
-      --card-bg: rgba(255, 255, 255, 0.75);
+      --card-bg: #ffffff;
       --text-dark: #1e3325;
       --text-muted: #6b8272;
       --accent-green: #11532f;
       --accent-gold: #c2a11b;
-      --gradient-banner: linear-gradient(135deg, rgba(14, 68, 38, 0.88) 0%, rgba(23, 101, 57, 0.88) 45%, rgba(178, 151, 27, 0.88) 100%);
-      --border-color: rgba(255, 255, 255, 0.6);
-      --input-bg: rgba(248, 251, 249, 0.8);
-      --chip-bg: rgba(245, 248, 246, 0.8);
+      --gradient-banner: linear-gradient(135deg, rgba(14, 68, 38, 0.95) 0%, rgba(23, 101, 57, 0.95) 45%, rgba(178, 151, 27, 0.95) 100%);
+      --border-color: #d1e7d9;
+      --input-bg: #f8fbf9;
+      --chip-bg: #f0f5f2;
       --danger: #b91c1c;
       --success: #15803d;
-      --glass-shadow: 0 8px 32px 0 rgba(17, 83, 47, 0.12);
-      --glass-blur: blur(14px);
+      --shadow: 0 4px 16px rgba(17, 83, 47, 0.08);
     }
 
     body.dark {
       --bg-gradient: linear-gradient(180deg, #0b1c13 0%, #11241a 50%, #0d1712 100%);
-      --card-bg: rgba(23, 39, 30, 0.75);
+      --card-bg: #17271e;
       --text-dark: #eaf4ee;
       --text-muted: #9db3a5;
       --accent-green: #38b36d;
       --accent-gold: #e0bd2d;
-      --gradient-banner: linear-gradient(135deg, rgba(9, 46, 26, 0.88) 0%, rgba(18, 77, 44, 0.88) 48%, rgba(143, 119, 18, 0.88) 100%);
-      --border-color: rgba(40, 64, 51, 0.6);
-      --input-bg: rgba(17, 31, 23, 0.8);
-      --chip-bg: rgba(29, 49, 38, 0.8);
-      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+      --gradient-banner: linear-gradient(135deg, rgba(9, 46, 26, 0.95) 0%, rgba(18, 77, 44, 0.95) 48%, rgba(143, 119, 18, 0.95) 100%);
+      --border-color: #284033;
+      --input-bg: #111f17;
+      --chip-bg: #1d3126;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
     * { box-sizing: border-box; font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -55,23 +54,22 @@
     }
 
     .container { max-width: 500px; margin: 0 auto; position: relative; }
+    
+    /* Halaman / View dengan transisi slide */
     .page-view { display: none; }
-    .page-view.active { display: block; animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .page-view.active { display: block; animation: slideFromLeft 0.3s ease-out forwards; }
 
-    @keyframes slideUpFade {
-      0% { opacity: 0; transform: translateY(24px) scale(0.98); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes slideFromLeft {
+      0% { opacity: 0; transform: translateX(-25px); }
+      100% { opacity: 1; transform: translateX(0); }
     }
 
     .header-card, .banner-card, .status-card, .info-card, .content-card {
       background: var(--card-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border-color);
-      border-radius: 24px;
+      border-radius: 20px;
       margin-bottom: 12px;
-      box-shadow: var(--glass-shadow);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
     }
 
     /* HEADER */
@@ -145,13 +143,8 @@
     .weather-stack { display: flex; flex-direction: column; gap: 8px; }
     .weather-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--chip-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 13px;
-      opacity: 0; transform: translateY(-16px) scale(0.985); transition: transform 0.2s ease;
+      background: var(--chip-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 13px;
     }
-    .weather-item.enter { animation: weatherStackIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .weather-item.exit { animation: weatherStackOut 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
-    @keyframes weatherStackIn { 0% { opacity: 0; transform: translateY(-18px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes weatherStackOut { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(14px) scale(0.98); } }
     .w-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .w-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
     .w-city { font-size: 0.82rem; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -170,7 +163,7 @@
     .prayer-name { font-size: 0.64rem; color: var(--text-muted); font-weight: 500; }
     .prayer-time { font-size: 0.78rem; font-weight: 700; margin-top: 2px; color: var(--text-dark); }
 
-    /* FORM & CONTENT TAB DENGAN TRANSISI SLIDE HORIZONTAL (KANAN KE KIRI) */
+    /* FORM & REKAP STYLES */
     .section-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent-green); margin: 0 0 16px; border-bottom: 2px solid var(--border-color); padding-bottom: 6px; }
     .field-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.78rem; font-weight: 500; margin-bottom: 6px; }
@@ -191,14 +184,6 @@
       color: #ffffff; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; box-shadow: 0 4px 14px rgba(17, 83, 47, 0.25);
     }
     .btn-submit:active { transform: scale(0.98); }
-    
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: slideFromRight 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
-
-    @keyframes slideFromRight {
-      0% { opacity: 0; transform: translateX(35px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
 
     .rekap-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .btn-refresh { background: var(--chip-bg); border: 1px solid var(--border-color); color: var(--accent-green); padding: 6px 12px; border-radius: 10px; font-size: 0.75rem; font-weight: 500; cursor: pointer; }
@@ -218,38 +203,76 @@
     .alert-success { background: #e6f6ee; border: 1px solid #a3e6be; color: #155724; }
     .alert-error { background: #fef2f2; border: 1px solid #fca5a5; color: #721c24; }
 
-    /* DOCK & FLOATING MENU DENGAN IKON MODERN BERWARNA */
+    /* DOCK & FLOATING MENU (OVAL INDIVIDUAL BOXES TANPA LIQUID GLASS) */
     .dock-container { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 472px; z-index: 1000; }
+    
     .floating-menu-box {
-      background: var(--card-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-      border-radius: 20px; box-shadow: 0 10px 32px rgba(17, 68, 38, 0.22); border: 1px solid var(--border-color);
-      padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
-      opacity: 0; transform: translateY(14px) scale(0.96); pointer-events: none; transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      pointer-events: none;
+      transition: all 0.22s ease-out;
     }
     .floating-menu-box.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
     
+    /* Tombol/Item di Gridbox berbentuk Oval solid masing-masing sesuai panjang kata */
     .floating-item {
-      display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; cursor: pointer; color: var(--text-dark); transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 50px; /* Bentuk Oval Sempurna */
+      background: var(--chip-bg);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      color: var(--text-dark);
+      width: fit-content; /* Menyesuaikan panjang teks secara otomatis */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: background 0.18s, transform 0.15s, border-color 0.18s;
     }
-    .floating-item:hover { background: var(--chip-bg); transform: translateX(3px); }
-    
-    /* Styling Ikon Modern Berwarna pada Gridbox */
-    .icon-box {
-      width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    .floating-item:hover { 
+      background: var(--accent-green); 
+      color: #ffffff; 
+      border-color: var(--accent-green);
+      transform: translateX(3px); 
     }
-    .icon-box.form-icon { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
-    .icon-box.rekap-icon { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; }
-    .icon-box.admin-icon { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; }
-    .icon-box.refresh-icon { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: #fff; }
+    .floating-item:hover .icon-box { background: rgba(255,255,255,0.2); color: #fff; }
+    .floating-item:hover svg { fill: #fff; }
 
-    .floating-item svg { width: 18px; height: 18px; fill: currentColor; }
-    .floating-item span { font-size: 0.84rem; font-weight: 600; }
+    /* Ikon Oval Kecil di dalam Menu */
+    .icon-box {
+      width: 28px; height: 28px; border-radius: 50px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .icon-box.form-icon { background: #d1fae5; color: #059669; }
+    .icon-box.rekap-icon { background: #dbeafe; color: #1d4ed8; }
+    .icon-box.admin-icon { background: #fef3c7; color: #d97706; }
+    .icon-box.refresh-icon { background: #ede9fe; color: #6d28d9; }
+
+    body.dark .icon-box.form-icon { background: #064e3b; color: #34d399; }
+    body.dark .icon-box.rekap-icon { background: #1e3a8a; color: #60a5fa; }
+    body.dark .icon-box.admin-icon { background: #78350f; color: #fbbf24; }
+    body.dark .icon-box.refresh-icon { background: #4c1d95; color: #a78bfa; }
+
+    .floating-item svg { width: 16px; height: 16px; fill: currentColor; }
+    .floating-item span { font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
 
     .dock {
-      background: var(--card-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-      border-radius: 30px; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 6px 6px;
-      box-shadow: 0 8px 30px rgba(17, 68, 38, 0.16); border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px 6px 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--border-color);
     }
     .dock-item-wrapper { display: flex; flex: 1; gap: 4px; }
     .dock-btn {
@@ -263,6 +286,7 @@
 
     .dock-menu-btn {
       width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--chip-bg);
+      border: 1px solid var(--border-color);
       color: var(--accent-green); display: flex; align-items: center; justify-content: center; cursor: pointer; margin-left: 6px;
     }
     .dock-menu-btn svg { width: 22px; height: 22px; fill: currentColor; transition: transform 0.25s; }
@@ -272,8 +296,9 @@
 </head>
 <body>
   <div class="container">
-    <!-- ================= VIEW 1: HALAMAN UTAMA (PESERTA) ================= -->
-    <div id="viewMain" class="page-view active">
+    
+    <!-- ================= VIEW 1: HALAMAN FORM (ABSENSI) ================= -->
+    <div id="viewForm" class="page-view active">
       <header class="header-card">
         <div class="header-left">
           <img class="header-logo" src="logo-lkei.png" alt="Logo LKEI" onerror="this.src='https://placehold.co/100x100?text=LKEI'" />
@@ -352,8 +377,8 @@
         </div>
       </section>
 
-      <!-- TAB FORM -->
-      <section id="tab-form" class="content-card tab-panel active">
+      <!-- FORM UTAMA -->
+      <section class="content-card">
         <h3 class="section-title">Identitas Kehadiran</h3>
         <form id="absenForm">
           <div class="field-group">
@@ -392,30 +417,39 @@
           <div id="statusAlert" class="alert"></div>
         </form>
       </section>
+    </div>
 
-      <!-- TAB REKAP -->
-      <section id="tab-rekap" class="content-card tab-panel">
+    <!-- ================= VIEW 2: HALAMAN REKAP KHUSUS (TERPISAH) ================= -->
+    <div id="viewRekap" class="page-view">
+      <header class="header-card" style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+          <h2 style="margin:0; font-size:0.95rem; font-weight:700;">Rekap Kehadiran LKEI 2027</h2>
+          <button type="button" class="btn-refresh" id="btnRefreshRekap">Segarkan Data</button>
+        </div>
+      </header>
+
+      <section class="content-card">
         <div class="rekap-header">
-          <h3 class="section-title" style="margin:0;">Rekap Kehadiran</h3>
-          <button type="button" class="btn-refresh" id="btnRefreshRekap">Segarkan</button>
+          <h3 class="section-title" style="margin:0; border:none; padding:0;">Daftar Peserta Hadir</h3>
+          <span id="rekapKegiatanBadge" class="header-event-pill" style="margin:0;">Absensi Umum</span>
         </div>
         <div class="table-container">
           <table>
             <thead><tr><th>Waktu</th><th>Nama</th><th>Peran</th><th>Foto</th><th>Ref ID</th></tr></thead>
-            <tbody id="rekapTableBody"><tr><td colspan="5" style="text-align:center;">Belum ada data dimuat.</td></tr></tbody>
+            <tbody id="rekapTableBody"><tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr></tbody>
           </table>
         </div>
       </section>
     </div>
 
-    <!-- ================= VIEW 2: HALAMAN ADMIN TERPISAH ================= -->
+    <!-- ================= VIEW 3: HALAMAN ADMIN TERPISAH ================= -->
     <div id="viewAdmin" class="page-view">
-      <div class="header-card" style="margin-bottom:12px;">
+      <header class="header-card" style="margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
           <button type="button" class="btn-refresh" id="btnBackToMain">← Kembali ke Absensi</button>
           <h2 style="margin:0; font-size:0.95rem; font-weight:700;">Admin Panel LKEI 2027</h2>
         </div>
-      </div>
+      </header>
 
       <!-- Admin Gate / Login -->
       <section id="adminGate" class="content-card">
@@ -484,20 +518,20 @@
       </section>
     </div>
 
-    <!-- DOCK & FLOATING MENU DENGAN IKON IKON MODERN BERWARNA -->
+    <!-- DOCK & FLOATING MENU (OVAL INDIVIDUAL BOXES) -->
     <div class="dock-container" id="dockContainer">
       <div class="floating-menu-box" id="floatingMenu">
-        <div class="floating-item" data-action="quick-form">
+        <div class="floating-item" data-page="form">
           <div class="icon-box form-icon">
             <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
           </div>
-          <span>Isi Absensi</span>
+          <span>Isi Absensi (Form)</span>
         </div>
-        <div class="floating-item" data-action="quick-rekap">
+        <div class="floating-item" data-page="rekap">
           <div class="icon-box rekap-icon">
             <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
           </div>
-          <span>Lihat Rekap</span>
+          <span>Lihat Rekap Saja</span>
         </div>
         <!-- Tombol Pintu Masuk Dashboard Admin -->
         <div class="floating-item" id="goToAdminBtn">
@@ -510,17 +544,17 @@
           <div class="icon-box refresh-icon">
             <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
           </div>
-          <span>Muat Ulang</span>
+          <span>Muat Ulang Halaman</span>
         </div>
       </div>
 
       <nav class="dock" aria-label="Menu Utama">
         <div class="dock-item-wrapper">
-          <button type="button" class="dock-btn active" data-tab="form">
+          <button type="button" class="dock-btn active" data-page="form">
             <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
             <span>Form</span>
           </button>
-          <button type="button" class="dock-btn" data-tab="rekap">
+          <button type="button" class="dock-btn" data-page="rekap">
             <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
             <span>Rekap</span>
           </button>
@@ -578,36 +612,50 @@
       const salamText = witaHour < 11 ? "Selamat Pagi" : witaHour < 15 ? "Selamat Siang" : witaHour < 18 ? "Selamat Sore" : "Selamat Malam";
       document.getElementById("salamWaktu").textContent = `${salamText}, LKEI 2027`;
 
-      // Routing Tampilan Single File (Main vs Admin)
-      const viewMain = document.getElementById("viewMain");
+      // Routing Halaman
+      const viewForm = document.getElementById("viewForm");
+      const viewRekap = document.getElementById("viewRekap");
       const viewAdmin = document.getElementById("viewAdmin");
       const dockContainer = document.getElementById("dockContainer");
+      const dockButtons = document.querySelectorAll(".dock-btn");
 
-      function switchView(viewName) {
-        if (viewName === "admin") {
-          viewMain.classList.remove("active");
-          viewAdmin.classList.remove("active");
-          void viewAdmin.offsetWidth; 
+      function switchPage(pageName) {
+        [viewForm, viewRekap, viewAdmin].forEach(el => el.classList.remove("active"));
+        
+        if (pageName === "form") {
+          void viewForm.offsetWidth;
+          viewForm.classList.add("active");
+          dockContainer.style.display = "block";
+        } else if (pageName === "rekap") {
+          void viewRekap.offsetWidth;
+          viewRekap.classList.add("active");
+          dockContainer.style.display = "block";
+          muatRekap();
+        } else if (pageName === "admin") {
+          void viewAdmin.offsetWidth;
           viewAdmin.classList.add("active");
           dockContainer.style.display = "none";
-          window.scrollTo(0, 0);
           renderAdminState();
-        } else {
-          viewAdmin.classList.remove("active");
-          viewMain.classList.remove("active");
-          void viewMain.offsetWidth; 
-          viewMain.classList.add("active");
-          dockContainer.style.display = "block";
-          window.scrollTo(0, 0);
         }
+        
+        dockButtons.forEach(b => b.classList.toggle("active", b.dataset.page === pageName));
+        window.scrollTo(0, 0);
       }
+
+      document.querySelectorAll("[data-page]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          menuToggleBtn.classList.remove("open");
+          floatingMenu.classList.remove("open");
+          switchPage(btn.dataset.page);
+        });
+      });
 
       document.getElementById("goToAdminBtn").addEventListener("click", () => {
         document.getElementById("menuToggleBtn").classList.remove("open");
         document.getElementById("floatingMenu").classList.remove("open");
-        switchView("admin");
+        switchPage("admin");
       });
-      document.getElementById("btnBackToMain").addEventListener("click", () => switchView("main"));
+      document.getElementById("btnBackToMain").addEventListener("click", () => switchPage("form"));
 
       // Slider Cuaca
       const weatherStack = document.getElementById("weatherStack");
@@ -632,57 +680,43 @@
 
       let currentWeatherSlide = 0;
       let isWeatherPaused = false;
-      let isUserInteracting = false;
       let weatherTimer = null;
       let isAnimatingSlide = false;
 
-      function renderWeatherSlide(slideIndex, animateExit = false) {
+      function renderWeatherSlide(slideIndex) {
         if (isAnimatingSlide) return;
         isAnimatingSlide = true;
         const start = slideIndex * ITEMS_PER_SLIDE;
         const items = KALTIM_LIST.slice(start, start + ITEMS_PER_SLIDE);
 
-        const mountNewItems = () => {
-          weatherViewport.scrollTop = 0;
-          weatherStack.innerHTML = items.map((c, idx) => `
-            <div class="weather-item enter" style="animation-delay: ${idx * 110}ms;">
-              <div class="w-left">
-                <div class="w-icon">${escapeHtml(c.icon)}</div>
-                <div style="min-width:0;">
-                  <div class="w-city">${escapeHtml(c.label)}</div>
-                  <div class="w-desc">${escapeHtml(c.desc)}</div>
-                </div>
-              </div>
-              <div class="w-right">
-                <div class="w-temp">${escapeHtml(c.temp)}°C</div>
-                <div class="w-hum">Lembap ${escapeHtml(c.hum)}%</div>
+        weatherViewport.scrollTop = 0;
+        weatherStack.innerHTML = items.map((c) => `
+          <div class="weather-item">
+            <div class="w-left">
+              <div class="w-icon">${escapeHtml(c.icon)}</div>
+              <div style="min-width:0;">
+                <div class="w-city">${escapeHtml(c.label)}</div>
+                <div class="w-desc">${escapeHtml(c.desc)}</div>
               </div>
             </div>
-          `).join("");
-          weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/${TOTAL_SLIDES}`;
-          weatherDots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
-          currentWeatherSlide = slideIndex;
-          setTimeout(() => { isAnimatingSlide = false; }, 650);
-        };
-
-        if (animateExit && weatherStack.children.length > 0) {
-          Array.from(weatherStack.children).forEach((el, idx) => {
-            el.classList.remove("enter");
-            el.style.animationDelay = `${idx * 45}ms`;
-            el.classList.add("exit");
-          });
-          setTimeout(mountNewItems, 420);
-        } else {
-          mountNewItems();
-        }
+            <div class="w-right">
+              <div class="w-temp">${escapeHtml(c.temp)}°C</div>
+              <div class="w-hum">Lembap ${escapeHtml(c.hum)}%</div>
+            </div>
+          </div>
+        `).join("");
+        weatherBatchBadge.textContent = `Slide ${slideIndex + 1}/${TOTAL_SLIDES}`;
+        weatherDots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
+        currentWeatherSlide = slideIndex;
+        setTimeout(() => { isAnimatingSlide = false; }, 300);
       }
 
       function startWeatherAutoSlide() {
         clearInterval(weatherTimer);
         weatherTimer = setInterval(() => {
-          if (!isWeatherPaused && !isUserInteracting) {
+          if (!isWeatherPaused) {
             const next = (currentWeatherSlide + 1) % TOTAL_SLIDES;
-            renderWeatherSlide(next, true);
+            renderWeatherSlide(next);
           }
         }, 6000);
       }
@@ -697,7 +731,7 @@
         dot.addEventListener("click", () => {
           const idx = Number(dot.dataset.slide);
           if (idx !== currentWeatherSlide) {
-            renderWeatherSlide(idx, true);
+            renderWeatherSlide(idx);
             startWeatherAutoSlide();
           }
         });
@@ -721,7 +755,7 @@
               KALTIM_LIST[i].icon = mapped[1];
             }
           });
-          renderWeatherSlide(currentWeatherSlide, false);
+          renderWeatherSlide(currentWeatherSlide);
         } catch {}
       }
 
@@ -742,7 +776,7 @@
         } catch {}
       }
 
-      // Navigasi Dock
+      // Navigasi Dock Floating Menu Toggle
       const menuToggleBtn = document.getElementById("menuToggleBtn");
       const floatingMenu = document.getElementById("floatingMenu");
       menuToggleBtn.addEventListener("click", (e) => {
@@ -757,28 +791,12 @@
         }
       });
 
-      const dockButtons = document.querySelectorAll(".dock-btn");
-      const panels = { form: document.getElementById("tab-form"), rekap: document.getElementById("tab-rekap") };
-      function switchTab(tabName) {
-        Object.entries(panels).forEach(([k, el]) => {
-          el.classList.remove("active");
-          if (k === tabName) { 
-            void el.offsetWidth; // Trigger reflow untuk memicu animasi slide dari kanan ke kiri
-            el.classList.add("active"); 
-          }
-        });
-        dockButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-        if (tabName === "rekap") muatRekap();
-      }
-      dockButtons.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
       document.querySelectorAll(".floating-item[data-action]").forEach((item) => {
         item.addEventListener("click", () => {
           const a = item.dataset.action;
           menuToggleBtn.classList.remove("open");
           floatingMenu.classList.remove("open");
-          if (a === "quick-form") switchTab("form");
-          else if (a === "quick-rekap") switchTab("rekap");
-          else if (a === "quick-refresh") window.location.reload();
+          if (a === "quick-refresh") window.location.reload();
         });
       });
 
@@ -803,6 +821,7 @@
       const bannerPeran = document.getElementById("bannerPeran");
       const posterDisplayBox = document.getElementById("posterDisplayBox");
       const posterDisplayImg = document.getElementById("posterDisplayImg");
+      const rekapKegiatanBadge = document.getElementById("rekapKegiatanBadge");
 
       function terapkanNamaKegiatan(nama) {
         const bersih = String(nama || "Absensi_Umum").trim();
@@ -810,6 +829,7 @@
         kegiatanSelect.value = bersih;
         headerKegiatanLabel.textContent = `Kegiatan: ${label}`;
         bannerJudul.textContent = `Daftar Hadir: ${label}`;
+        rekapKegiatanBadge.textContent = label;
       }
       terapkanNamaKegiatan(params.get("kegiatan") || localStorage.getItem(KEGIATAN_STORAGE_KEY) || "Absensi_Umum");
 
@@ -866,7 +886,7 @@
         }
       });
 
-      // Rekap Publik
+      // Rekap Publik Khusus Halaman Rekap
       const rekapBody = document.getElementById("rekapTableBody");
       document.getElementById("btnRefreshRekap").addEventListener("click", muatRekap);
       async function muatRekap() {
@@ -875,7 +895,7 @@
           const res = await fetch(`${SCRIPT_URL}?action=rekap&kegiatan=${encodeURIComponent(kegiatanSelect.value)}`);
           const data = await res.json();
           const rows = Array.isArray(data?.rows) ? data.rows : [];
-          if (!rows.length) { rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data.</td></tr>`; return; }
+          if (!rows.length) { rekapBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data kehadiran.</td></tr>`; return; }
           rekapBody.innerHTML = rows.map((r) => {
             const fotoCell = r.fotoUrl && r.fotoUrl !== "Gagal upload" ? `<a href="${escapeHtml(r.fotoUrl)}" target="_blank" rel="noopener noreferrer" class="link-foto">Lihat</a>` : "-";
             const waktu = r.waktu ? (r.waktu.includes(" ") ? r.waktu.split(" ")[1] : r.waktu) : "-";
@@ -1076,7 +1096,7 @@
       });
 
       // Inisialisasi awal
-      renderWeatherSlide(0, false);
+      renderWeatherSlide(0);
       startWeatherAutoSlide();
       muatCuacaSemuaKaltim();
       muatSholatSamarinda();
