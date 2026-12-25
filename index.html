@@ -28,7 +28,7 @@ body.dark .orb{opacity:.2}
 @keyframes cIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .bi:nth-child(1){animation-delay:20ms}.bi:nth-child(2){animation-delay:60ms}.bi:nth-child(3){animation-delay:100ms}.bi:nth-child(4){animation-delay:140ms}.bi:nth-child(5){animation-delay:180ms}.bi:nth-child(6){animation-delay:220ms}.bi:nth-child(7){animation-delay:260ms}
 #vForm .bg{grid-template-areas:"hd hd hd hd" "fm fm st kl" "fm fm cw cw" "fm fm sh bn"}
-.hd{grid-area:hd;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hd{grid-area:hd;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .fm{grid-area:fm;display:flex;flex-direction:column;padding:18px}
 .st{grid-area:st}.kl{grid-area:kl}.cw{grid-area:cw}.sh{grid-area:sh}
 .bn{grid-area:bn;background:var(--grad);color:#fff;padding:14px;display:flex;flex-direction:column}
@@ -36,17 +36,13 @@ body.dark .orb{opacity:.2}
 #vAdmin .bg{grid-template-areas:"hd hd hd hd" "gt gt gt gt"}
 #vAdmin.auth .bg{grid-template-areas:"hd hd hd hd" "kf kf sa sa" "tb tb tb tb"}
 .hdL{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.lw{position:relative;width:42px;height:42px;flex-shrink:0}
-.lw::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--green3),var(--gold2),var(--green3));opacity:.55;animation:sp 8s linear infinite}
-.lw img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--card);position:relative;z-index:1;background:var(--card)}
-@keyframes sp{to{transform:rotate(360deg)}}
 .hi{min-width:0;flex:1}
-.hi h2{font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.hi .sub{font-size:.62rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hdR{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.thm{width:32px;height:32px;border-radius:50%;background:var(--chip);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.88rem;flex-shrink:0}
-.sb{background:var(--chip);color:var(--green);font-size:.6rem;font-weight:800;padding:4px 9px;border-radius:20px;border:1px solid var(--bd);display:flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap}
-.sb::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pd 1.8s infinite}
+.hi h2{font-size:.92rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.hi .sub{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdR{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.thm{width:34px;height:34px;border-radius:50%;background:var(--chip);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.92rem;flex-shrink:0}
+.sb{background:var(--chip);color:var(--green);font-size:.64rem;font-weight:800;padding:5px 10px;border-radius:20px;border:1px solid var(--bd);display:flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap}
+.sb::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pd 1.8s infinite}
 .sb.cl{background:var(--dbg);color:var(--danger);border-color:#fecaca}
 .sb.cl::before{background:var(--danger);animation:none}
 @keyframes pd{50%{opacity:.4;box-shadow:0 0 0 4px rgba(56,179,109,.2)}}
@@ -161,12 +157,11 @@ body{padding:10px 8px 100px}
 #vRekap .bg{grid-template-areas:"hd" "s1" "s2" "s3" "s4" "ft" "tb"}
 #vAdmin .bg{grid-template-areas:"hd" "gt"}
 #vAdmin.auth .bg{grid-template-areas:"hd" "kf" "sa" "tb"}
-.bi{padding:12px;border-radius:16px}.fm{padding:14px}.hd{padding:10px 12px;gap:8px}
-.lw,.lw img{width:36px;height:36px}
-.hi h2{font-size:.72rem}
-.hi .sub{font-size:.58rem}
-.thm{width:28px;height:28px;font-size:.78rem}
-.sb{font-size:.55rem;padding:3px 7px}
+.bi{padding:12px;border-radius:16px}.fm{padding:14px}.hd{padding:12px 14px;gap:8px}
+.hi h2{font-size:.82rem}
+.hi .sub{font-size:.62rem}
+.thm{width:30px;height:30px;font-size:.82rem}
+.sb{font-size:.58rem;padding:4px 8px}
 .wmc{min-height:76px}.wic{font-size:.92rem}.wct{font-size:.5rem}.wtp{font-size:.72rem}
 .pi{padding:6px 2px}.pn{font-size:.46rem}.pt{font-size:.62rem}.sv{font-size:1.05rem}
 }
@@ -183,7 +178,7 @@ body{padding:10px 8px 100px}
 
 <!-- FORM VIEW -->
 <div id="vForm" class="pv on"><div class="bg">
-<header class="bi hd"><div class="hdL"><div class="lw"><img src="logo-lkei.jpg" alt="Logo LKEI" onerror="this.onerror=null;this.src='https://placehold.co/100x100/11532f/ffffff?text=LKEI'"/></div><div class="hi"><h2>Lembaga Kajian Ekonomi Islam</h2><div class="sub">Sistem Absensi 2027</div></div></div><div class="hdR"><button class="thm" id="thm">🌙</button><div class="sb" id="sb">BUKA</div></div></header>
+<header class="bi hd"><div class="hdL"><div class="hi"><h2>Lembaga Kajian Ekonomi Islam</h2><div class="sub">Sistem Absensi 2027</div></div></div><div class="hdR"><button class="thm" id="thm">🌙</button><div class="sb" id="sb">BUKA</div></div></header>
 
 <section class="bi fm"><h3 class="sect">Identitas Kehadiran</h3><form id="fAbsen" novalidate>
 <div class="fg"><label>Pilih Kegiatan</label><select id="kSel"><option value="Absensi_Umum">Absensi Umum</option></select></div>
