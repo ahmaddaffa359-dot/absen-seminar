@@ -40,12 +40,13 @@ body.dark .orb{opacity:.2}
 .lw::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--green3),var(--gold2),var(--green3));opacity:.55;animation:sp 8s linear infinite}
 .lw img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--card);position:relative;z-index:1;background:var(--card)}
 @keyframes sp{to{transform:rotate(360deg)}}
-.hi h2{font-size:.86rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hi .sub{font-size:.66rem;color:var(--muted)}
-.hdR{display:flex;align-items:center;gap:6px}
-.thm{width:34px;height:34px;border-radius:50%;background:var(--chip);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem}
-.sb{background:var(--chip);color:var(--green);font-size:.66rem;font-weight:800;padding:5px 11px;border-radius:20px;border:1px solid var(--bd);display:flex;align-items:center;gap:5px}
-.sb::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pd 1.8s infinite}
+.hi{min-width:0;flex:1}
+.hi h2{font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.hi .sub{font-size:.62rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdR{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.thm{width:32px;height:32px;border-radius:50%;background:var(--chip);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.88rem;flex-shrink:0}
+.sb{background:var(--chip);color:var(--green);font-size:.6rem;font-weight:800;padding:4px 9px;border-radius:20px;border:1px solid var(--bd);display:flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap}
+.sb::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pd 1.8s infinite}
 .sb.cl{background:var(--dbg);color:var(--danger);border-color:#fecaca}
 .sb.cl::before{background:var(--danger);animation:none}
 @keyframes pd{50%{opacity:.4;box-shadow:0 0 0 4px rgba(56,179,109,.2)}}
@@ -160,7 +161,12 @@ body{padding:10px 8px 100px}
 #vRekap .bg{grid-template-areas:"hd" "s1" "s2" "s3" "s4" "ft" "tb"}
 #vAdmin .bg{grid-template-areas:"hd" "gt"}
 #vAdmin.auth .bg{grid-template-areas:"hd" "kf" "sa" "tb"}
-.bi{padding:12px;border-radius:16px}.fm{padding:14px}.hd{padding:10px 12px}
+.bi{padding:12px;border-radius:16px}.fm{padding:14px}.hd{padding:10px 12px;gap:8px}
+.lw,.lw img{width:36px;height:36px}
+.hi h2{font-size:.72rem}
+.hi .sub{font-size:.58rem}
+.thm{width:28px;height:28px;font-size:.78rem}
+.sb{font-size:.55rem;padding:3px 7px}
 .wmc{min-height:76px}.wic{font-size:.92rem}.wct{font-size:.5rem}.wtp{font-size:.72rem}
 .pi{padding:6px 2px}.pn{font-size:.46rem}.pt{font-size:.62rem}.sv{font-size:1.05rem}
 }
@@ -177,7 +183,7 @@ body{padding:10px 8px 100px}
 
 <!-- FORM VIEW -->
 <div id="vForm" class="pv on"><div class="bg">
-<header class="bi hd"><div class="hdL"><div class="lw"><img src="https://placehold.co/100x100/11532f/ffffff?text=LKEI" alt="LKEI"/></div><div class="hi"><h2>Lembaga Kajian Ekonomi Islam</h2><div class="sub">Sistem Absensi 2027</div></div></div><div class="hdR"><button class="thm" id="thm">🌙</button><div class="sb" id="sb">BUKA</div></div></header>
+<header class="bi hd"><div class="hdL"><div class="lw"><img src="logo-lkei.jpg" alt="Logo LKEI" onerror="this.onerror=null;this.src='https://placehold.co/100x100/11532f/ffffff?text=LKEI'"/></div><div class="hi"><h2>Lembaga Kajian Ekonomi Islam</h2><div class="sub">Sistem Absensi 2027</div></div></div><div class="hdR"><button class="thm" id="thm">🌙</button><div class="sb" id="sb">BUKA</div></div></header>
 
 <section class="bi fm"><h3 class="sect">Identitas Kehadiran</h3><form id="fAbsen" novalidate>
 <div class="fg"><label>Pilih Kegiatan</label><select id="kSel"><option value="Absensi_Umum">Absensi Umum</option></select></div>
@@ -229,7 +235,6 @@ body{padding:10px 8px 100px}
 </div></div>
 
 <div class="dk" id="dk"><nav><div class="dw"><button class="db act" data-p="form">📝 Form</button><button class="db" data-p="rekap">📊 Rekap</button></div><button class="dm" id="dmBtn" title="Admin">⋮</button></nav></div>
-
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
 const URL="https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
