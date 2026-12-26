@@ -1,17 +1,14 @@
-v<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi Terpusat - LKEI 2027</title>
+    <title>Absensi Terpusat - Lembaga Kajian Ekonomi Islam 2027</title>
     <style>
         :root {
-            --bg-color: #f4f4f0;
-            --card-bg: #ffffff;
+            --bg-color: #fcfcfc;
             --text-color: #111111;
-            --border-color: #111111;
             --accent-color: #000000;
-            --btn-text: #ffffff;
         }
 
         body {
@@ -35,8 +32,8 @@ v<!DOCTYPE html>
             width: 90%;
             max-width: 440px;
             padding: 14px 20px;
-            border: 3px solid var(--border-color);
-            box-shadow: 4px 4px 0px var(--border-color);
+            background: #111;
+            color: #fff;
             font-weight: bold;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -58,31 +55,24 @@ v<!DOCTYPE html>
         }
 
         .toast-success {
-            background-color: #00ffcc;
-            color: #000;
+            border-left: 6px solid #00ffcc;
         }
 
         .toast-error {
-            background-color: #ff5555;
-            color: #fff;
+            border-left: 6px solid #ff5555;
         }
 
         .container {
             width: 100%;
             max-width: 480px;
-            background: var(--card-bg);
-            border: 3px solid var(--border-color);
-            box-shadow: 6px 6px 0px var(--border-color);
-            padding: 24px;
+            padding: 20px;
             box-sizing: border-box;
         }
 
-        /* Branding Modern - Logo di Tengah (Centered Branding) dengan Gambar Asli */
+        /* Branding Bersih Tanpa Kotak Berlebihan */
         .brand-header {
             text-align: center;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 16px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .brand-logo-img {
@@ -100,16 +90,17 @@ v<!DOCTYPE html>
         }
 
         .brand-title-group h1 {
-            font-size: 1.2rem;
-            margin: 10px 0 2px 0;
+            font-size: 1rem;
+            margin: 12px 0 4px 0;
             text-transform: uppercase;
             letter-spacing: -0.5px;
+            line-height: 1.3;
         }
 
         .brand-title-group p {
             font-size: 0.75rem;
             margin: 0;
-            color: #555;
+            color: #666;
             text-transform: uppercase;
         }
 
@@ -121,45 +112,49 @@ v<!DOCTYPE html>
             display: block;
             font-weight: bold;
             margin-bottom: 6px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
+            color: #333;
         }
 
         input, select, button {
             width: 100%;
             padding: 12px;
-            border: 2px solid var(--border-color);
-            background: var(--bg-color);
+            border: 1px solid #ccc;
+            border-bottom: 2px solid #111;
+            background: #ffffff;
             font-family: monospace, sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             box-sizing: border-box;
             outline: none;
+            transition: border-color 0.2s;
         }
 
         input:focus, select:focus {
+            border-bottom-color: #000;
             background: #fff;
         }
 
         button {
             background-color: var(--accent-color);
-            color: var(--btn-text);
+            color: #ffffff;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
-            box-shadow: 3px 3px 0px var(--border-color);
-            transition: transform 0.1s, box-shadow 0.1s;
             margin-top: 10px;
+            border: none;
+            padding: 14px;
+            transition: opacity 0.1s;
         }
 
         button:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--border-color);
+            opacity: 0.8;
         }
 
         button:disabled {
-            background-color: #888;
+            background-color: #ddd;
+            color: #888;
             cursor: not-allowed;
-            box-shadow: none;
         }
 
         #loading {
@@ -168,34 +163,45 @@ v<!DOCTYPE html>
             font-weight: bold;
             margin-top: 10px;
             font-size: 0.9rem;
+            color: #555;
         }
 
-        /* Kotak Quotes Typewriter Harian */
+        /* Highlight Quotes Mutiara Islami dengan Nama Tokoh Saja (Tanpa Kotak) */
         .quote-box {
-            margin-top: 20px;
-            padding: 12px 14px;
-            background-color: var(--bg-color);
-            border: 2px solid var(--border-color);
-            font-size: 0.8rem;
-            box-sizing: border-box;
+            margin-top: 28px;
+            padding: 4px 0 4px 14px;
+            border-left: 3px solid #111;
+            font-size: 0.85rem;
+            line-height: 1.5;
         }
 
         .quote-title {
             font-weight: bold;
             text-transform: uppercase;
-            font-size: 0.7rem;
-            margin-bottom: 4px;
-            color: #555;
+            font-size: 0.65rem;
+            margin-bottom: 6px;
+            color: #444;
             display: block;
+            letter-spacing: 0.5px;
         }
 
         #quoteText {
             display: inline;
+            color: #222;
+        }
+
+        #quoteAuthor {
+            margin-top: 6px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            color: #333;
+            text-transform: uppercase;
+            display: none;
         }
 
         .cursor {
             display: inline-block;
-            width: 6px;
+            width: 5px;
             height: 12px;
             background-color: var(--text-color);
             margin-left: 2px;
@@ -207,23 +213,19 @@ v<!DOCTYPE html>
             51%, 100% { opacity: 0; }
         }
 
-        /* Panel Admin Tersembunyi (Hidden Drawer) */
+        /* Panel Admin Tersembunyi (Clean & Minimalist Drawer) */
         #adminPanel {
             display: none;
-            margin-top: 24px;
-            border-top: 3px dashed var(--border-color);
-            padding-top: 16px;
-            background-color: #fafafa;
-            padding: 15px;
-            border: 2px solid var(--border-color);
-            box-shadow: 4px 4px 0px var(--border-color);
+            margin-top: 28px;
+            border-top: 1px dashed #999;
+            padding-top: 20px;
         }
 
         .admin-header-title {
             font-weight: bold;
             text-transform: uppercase;
-            font-size: 0.9rem;
-            margin-bottom: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -233,53 +235,62 @@ v<!DOCTYPE html>
             cursor: pointer;
             background: #ff5555;
             color: #fff;
-            border: 1px solid var(--border-color);
-            padding: 2px 6px;
+            border: none;
+            padding: 4px 8px;
             font-size: 0.7rem;
+            font-family: monospace;
+            font-weight: bold;
         }
 
-        /* Styling Slider Verifikasi Anti-Bot */
+        /* Styling Slider Verifikasi Anti-Bot Ramah HP */
         .slider-container {
             position: relative;
             width: 100%;
-            height: 44px;
-            background-color: var(--bg-color);
-            border: 2px solid var(--border-color);
+            height: 48px;
+            background-color: #eee;
+            border: 1px solid #ccc;
             display: flex;
             align-items: center;
             justify-content: center;
             user-select: none;
             box-sizing: border-box;
             overflow: hidden;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            touch-action: none;
         }
 
         #sliderText {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: bold;
             text-transform: uppercase;
             color: #555;
             pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
         }
 
         #sliderThumb {
             position: absolute;
             left: 0;
             top: 0;
-            width: 44px;
+            width: 48px;
             height: 100%;
-            background-color: var(--border-color);
+            background-color: #111;
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             font-weight: bold;
+            font-size: 1.1rem;
             transition: background 0.2s;
         }
 
         .slider-container.verified {
             background-color: #00ffcc;
+            border-color: #00ffcc;
         }
 
         .slider-container.verified #sliderText {
@@ -288,8 +299,6 @@ v<!DOCTYPE html>
 
         .admin-sub-section {
             margin-top: 16px;
-            border-top: 1px solid #ccc;
-            padding-top: 12px;
             display: none;
         }
     </style>
@@ -303,13 +312,13 @@ v<!DOCTYPE html>
     </div>
 
     <div class="container">
-        <!-- Logo di Tengah & Nama Lembaga (Centered Branding dengan Gambar logo-lkei.png) -->
+        <!-- Logo di Tengah & Nama Panjang Lembaga Tanpa Kotak -->
         <div class="brand-header">
             <!-- Klik logo 3 kali untuk buka panel admin rahasia -->
-            <img src="logo-lkei.png" alt="Logo LKEI 2027" class="brand-logo-img" id="secretLogo" title="Sistem LKEI">
+            <img src="logo-lkei.png" alt="Logo Lembaga Kajian Ekonomi Islam" class="brand-logo-img" id="secretLogo" title="Sistem Lembaga Kajian Ekonomi Islam">
             <div class="brand-title-group">
-                <h1>LKEI 2027</h1>
-                <p>Entrepreneurship Division</p>
+                <h1>Lembaga Kajian Ekonomi Islam</h1>
+                <p>Divisi Kewirausahaan 2027</p>
             </div>
         </div>
         
@@ -331,7 +340,7 @@ v<!DOCTYPE html>
                     <option value="">-- Pilih Kegiatan --</option>
                     <option value="Rapat Pleno">Rapat Pleno</option>
                     <option value="Gathering Divisi">Gathering Divisi</option>
-                    <option value="Work Program LKEI">Work Program LKEI</option>
+                    <option value="Work Program Divisi">Work Program Divisi</option>
                 </select>
             </div>
 
@@ -363,10 +372,13 @@ v<!DOCTYPE html>
             <div id="loading">Menyimpan data...</div>
         </form>
 
-        <!-- Kotak Quotes Typewriter Harian -->
+        <!-- Kotak Quotes Typewriter Harian dengan Nama Tokoh -->
         <div class="quote-box">
-            <span class="quote-title">// Inspirasi Hari Ini</span>
-            <span id="quoteText"></span><span class="cursor"></span>
+            <span class="quote-title">// Inspirasi & Tokoh Ekonomi Islam</span>
+            <div>
+                <span id="quoteText"></span><span class="cursor"></span>
+            </div>
+            <div id="quoteAuthor"></div>
         </div>
 
         <!-- Panel Admin Rahasia -->
@@ -377,7 +389,7 @@ v<!DOCTYPE html>
             </div>
             
             <div id="loginFormArea">
-                <div class="form-group" style="margin-bottom: 12px;">
+                <div class="form-group" style="margin-bottom: 14px;">
                     <label for="adminPass">Password Admin</label>
                     <input type="password" id="adminPass" placeholder="Masukkan password admin...">
                 </div>
@@ -388,34 +400,52 @@ v<!DOCTYPE html>
                     <span id="sliderText">Geser ke kanan untuk verifikasi</span>
                 </div>
 
-                <button type="button" id="adminLoginBtn" style="background-color: #333;" disabled>Masuk Admin</button>
+                <button type="button" id="adminLoginBtn" style="background-color: #111;" disabled>Masuk Admin</button>
             </div>
 
             <!-- Dashboard Admin Setelah Login Berhasil -->
             <div class="admin-sub-section" id="adminDashboard">
                 <p style="font-size: 0.8rem; font-weight: bold; color: #008855; margin-top: 0;">✓ Login Admin Berhasil</p>
-                <p style="font-size: 0.8rem; color: #555;">Sistem terhubung dengan backend LKEI 2027.</p>
+                <p style="font-size: 0.8rem; color: #555;">Sistem terhubung dengan backend Lembaga Kajian Ekonomi Islam 2027.</p>
             </div>
         </div>
 
         <!-- Info Versi Tersembunyi (Footer) -->
-        <div style="margin-top: 20px; text-align: center; font-size: 10px; color: #777;">
-            System Core v18.2 (Integrated & Clean)
+        <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #888;">
+            Sistem Absensi Lembaga Kajian Ekonomi Islam v18.7
         </div>
     </div>
 
     <script>
-        console.log("%c [LKEI System] %c Version: v18.2 ", "background: #111; color: #00ffcc; padding: 3px;", "background: #333; color: #fff; padding: 3px;");
+        console.log("%c [Sistem Lembaga Kajian Ekonomi Islam] %c Version: v18.7 ", "background: #111; color: #00ffcc; padding: 3px;", "background: #333; color: #fff; padding: 3px;");
 
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
 
         const islamicQuotes = [
-            "\"Ilmu itu bukan yang dihafal, tapi yang memberi manfaat.\" — Imam Syafii",
-            "\"Kesabaran itu seperti namanya, pahit rasanya tapi buahnya lebih manis dari madu.\" — Ali bin Abi Thalib",
-            "\"Barang siapa yang bersungguh-sungguh, maka dia akan mendapatkan kesuksesan.\" — Peribahasa Arab",
-            "\"Hiduplah untuk memberi, bukan untuk menerima.\" — Buya Hamka",
-            "\"Orang berilmu tahu kebodohannya, sementara orang bodoh mengira dirinya berilmu.\" — Ibnu Sina",
-            "\"Mulailah dari diri sendiri, mulailah dari hal yang kecil, dan mulailah dari sekarang.\" — Abdullah Gymnastiar"
+            {
+                quote: "Ilmu itu bukan yang dihafal, tapi yang memberi manfaat.",
+                author: "Imam Syafii"
+            },
+            {
+                quote: "Kesabaran itu seperti namanya, pahit rasanya tapi buahnya lebih manis dari madu.",
+                author: "Ali bin Abi Thalib"
+            },
+            {
+                quote: "Barang siapa yang bersungguh-sungguh, maka dia akan mendapatkan kesuksesan.",
+                author: "Peribahasa Klasik Arab"
+            },
+            {
+                quote: "Hiduplah untuk memberi, bukan untuk menerima.",
+                author: "Buya Hamka"
+            },
+            {
+                quote: "Orang berilmu tahu kebodohannya, sementara orang bodoh mengira dirinya berilmu.",
+                author: "Ibnu Sina"
+            },
+            {
+                quote: "Mulailah dari diri sendiri, mulailah dari hal yang kecil, dan mulailah dari sekarang.",
+                author: "Abdullah Gymnastiar"
+            }
         ];
 
         function getDailyQuote() {
@@ -425,14 +455,19 @@ v<!DOCTYPE html>
         }
 
         let charIndex = 0;
-        const currentQuote = getDailyQuote();
+        const currentData = getDailyQuote();
+        const fullQuoteString = `"${currentData.quote}"`;
         const quoteElement = document.getElementById('quoteText');
+        const authorElement = document.getElementById('quoteAuthor');
 
         function typeWriter() {
-            if (charIndex < currentQuote.length) {
-                quoteElement.textContent += currentQuote.charAt(charIndex);
+            if (charIndex < fullQuoteString.length) {
+                quoteElement.textContent += fullQuoteString.charAt(charIndex);
                 charIndex++;
                 setTimeout(typeWriter, 35);
+            } else {
+                authorElement.textContent = `— ${currentData.author}`;
+                authorElement.style.display = 'block';
             }
         }
 
@@ -559,7 +594,7 @@ v<!DOCTYPE html>
             });
         });
 
-        // Slider Verifikasi Anti-Bot
+        // Slider Verifikasi Anti-Bot (Support Mouse & Touch HP)
         let isVerified = false;
         const sliderThumb = document.getElementById('sliderThumb');
         const sliderContainer = document.getElementById('sliderContainer');
@@ -569,15 +604,15 @@ v<!DOCTYPE html>
         let isDragging = false;
         let startX = 0;
 
-        sliderThumb.addEventListener('mousedown', (e) => {
+        function startDrag(clientX) {
             if (isVerified) return;
             isDragging = true;
-            startX = e.clientX - sliderThumb.offsetLeft;
-        });
+            startX = clientX - sliderThumb.offsetLeft;
+        }
 
-        window.addEventListener('mousemove', (e) => {
+        function onDrag(clientX) {
             if (!isDragging || isVerified) return;
-            let moveX = e.clientX - startX;
+            let moveX = clientX - startX;
             let maxMove = sliderContainer.clientWidth - sliderThumb.clientWidth;
 
             if (moveX < 0) moveX = 0;
@@ -594,14 +629,32 @@ v<!DOCTYPE html>
                 adminLoginBtn.removeAttribute('disabled');
                 playSound('success');
             }
-        });
+        }
 
-        window.addEventListener('mouseup', () => {
+        function endDrag() {
             if (!isVerified && isDragging) {
                 isDragging = false;
                 sliderThumb.style.left = '0px';
             }
-        });
+        }
+
+        // Event Listener untuk Mouse (Laptop/PC)
+        sliderThumb.addEventListener('mousedown', (e) => startDrag(e.clientX));
+        window.addEventListener('mousemove', (e) => onDrag(e.clientX));
+        window.addEventListener('mouseup', endDrag);
+
+        // Event Listener untuk Layar Sentuh (HP / Android / iOS)
+        sliderThumb.addEventListener('touchstart', (e) => {
+            startDrag(e.touches[0].clientX);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (isDragging) {
+                onDrag(e.touches[0].clientX);
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', endDrag);
 
         // Login Admin
         adminLoginBtn.addEventListener('click', function() {
