@@ -15,6 +15,16 @@ body.dark{--bg:#0e0e0e;--card:#181818;--text:#f2f0e9;--muted:#a0a09a;--green:#2e
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:14px 14px 104px;transition:background .2s,color .2s;background-image:radial-gradient(rgba(17,17,17,.08) 1px,transparent 1px);background-size:18px 18px}
 body.dark{background-image:radial-gradient(rgba(242,240,233,.07) 1px,transparent 1px)}
+
+/* Brand Logo Loader Overlay */
+#brandLoader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .35s ease,visibility .35s ease}
+#brandLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo-wrap{width:72px;height:72px;border-radius:50%;border:3px solid var(--bd);background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--sh2);animation:brandPulse 1.2s ease-in-out infinite alternate}
+.loader-logo-img{width:100%;height:100%;object-fit:cover}
+.loader-txt{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:800;text-transform:lowercase;letter-spacing:1px;color:var(--text);animation:blinkTxt 1s steps(2) infinite}
+@keyframes brandPulse{0%{transform:scale(0.92);box-shadow:2px 2px 0 var(--bd)}100%{transform:scale(1.08);box-shadow:6px 6px 0 var(--bd)}}
+@keyframes blinkTxt{50%{opacity:0.4}}
+
 .wrap{max-width:980px;margin:0 auto}
 .card{background:var(--card);border:2px solid var(--bd);border-radius:2px;padding:14px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
@@ -179,6 +189,8 @@ textarea{min-height:58px;resize:vertical}
   position: relative;
   overflow: hidden;
   box-shadow: var(--sh);
+  cursor: pointer;
+  user-select: none;
 }
 .lock-date {
   font-family: 'Space Grotesk', sans-serif;
@@ -243,7 +255,16 @@ td{padding:9px;border-top:1px solid var(--bd)}
 .msg.ok{display:block;background:var(--okbg);color:var(--green)}
 .msg.er{display:block;background:var(--redbg);color:var(--red)}
 
-/* Floating Dock dengan Navigasi Ikon SVG */
+/* Tic Tac Toe Easter Egg Modal */
+.ttt-card{background:var(--card);border:2px solid var(--bd);padding:14px;box-shadow:var(--sh);text-align:center;max-width:360px;margin:20px auto}
+.ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:220px;margin:10px auto}
+.ttt-cell{aspect-ratio:1;background:var(--inp);border:2px solid var(--bd);font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:2px 2px 0 var(--bd);transition:transform .1s}
+.ttt-cell:active{transform:translate(2px,2px);box-shadow:none}
+.ttt-cell.x{color:var(--green)}
+.ttt-cell.o{color:var(--red)}
+.ttt-info{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;margin-bottom:8px;text-transform:lowercase}
+
+/* Floating Dock Profesional */
 .dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:420px;background:var(--card);border:2px solid var(--bd);padding:6px;display:flex;gap:8px;box-shadow:var(--sh2);z-index:99;border-radius:6px}
 .db{flex:1;border:2px solid transparent;background:transparent;padding:8px 4px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:.65rem;text-transform:lowercase;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:4px;transition:transform .15s ease,background .15s ease}
 .db-icon{width:18px;height:18px;stroke:currentColor;transition:transform .2s ease}
@@ -251,9 +272,10 @@ td{padding:9px;border-top:1px solid var(--bd)}
 .db.act{background:var(--acid);color:#000;border-color:var(--bd);box-shadow:2px 2px 0 var(--bd)}
 .db.act .db-icon{stroke:#000}
 
-.mo{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:999}
-.mo.on{display:flex}
-.mc{background:var(--card);border:2px solid var(--bd);padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:var(--sh2)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:999;opacity:0;transition:opacity .25s ease}
+.mo.on{display:flex;opacity:1}
+.mc{background:var(--card);border:2px solid var(--bd);padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:var(--sh2);transform:scale(0.92);transition:transform .25s cubic-bezier(0.175, 0.885, 0.32, 1.275)}
+.mo.on .mc{transform:scale(1)}
 .mrf{display:inline-block;font-family:'JetBrains Mono',monospace;background:var(--acid);color:#000;border:2px solid #000;padding:6px 12px;font-weight:800;margin:10px 0 16px;letter-spacing:1px}
 .tcst{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;width:auto;max-width:90vw;pointer-events:none}
 .tst{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 10px;border-radius:999px;background:#111;color:#fff;border:1.5px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.28);font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:800;letter-spacing:.2px;white-space:nowrap;max-width:88vw;overflow:hidden;animation:islandIn .38s cubic-bezier(.22,1.3,.36,1) forwards;transition:opacity .24s ease,transform .24s ease}
@@ -270,6 +292,14 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
 </style>
 </head>
 <body>
+<!-- Brand Logo Loader Overlay -->
+<div id="brandLoader">
+  <div class="loader-logo-wrap">
+    <img src="logo-lkei.png" class="loader-logo-img" alt="logo lkei loader" onerror="this.style.display='none'">
+  </div>
+  <div class="loader-txt">memuat sistem...</div>
+</div>
+
 <div class="tcst" id="tcst"></div>
 <div class="wrap">
   <header class="card hd" style="margin-bottom:12px">
@@ -288,15 +318,15 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
 
   <div id="vForm" class="view on">
     <div class="grid">
-      <!-- Lockscreen Depth Clock Card -->
-      <section class="card span3 lock-clock-card">
+      <!-- Lockscreen Depth Clock Card (Easter Egg Trigger: Klik 5x cepat untuk buka minigame) -->
+      <section class="card span3 lock-clock-card" id="lockClockCard" title="klik cepat 5x...">
         <div class="lock-date" id="lockDateVal">tuesday, december 22</div>
         <div class="lock-time-row">
           <span id="lockTimeVal">13:41</span>
         </div>
       </section>
 
-      <!-- Collapsible Prayer Times Card with Dynamic Island Animation (Moved right below clock) -->
+      <!-- Collapsible Prayer Times Card with Dynamic Island Animation -->
       <section class="card span3 prayer-card" id="prayerCard">
         <div class="prayer-header" id="prayerHeader">
           <div class="prayer-title-wrap">
@@ -458,7 +488,7 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
   </div>
 </div>
 
-<!-- Floating Dock dengan Navigasi Ikon SVG -->
+<!-- Floating Dock Profesional -->
 <nav class="dock">
   <button class="db act" data-p="form">
     <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2z"/><polyline points="9 10 12 13 15 10"/><line x1="12" y1="3" x2="12" y2="13"/></svg>
@@ -473,6 +503,29 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
     <span>admin</span>
   </button>
 </nav>
+
+<!-- Modal Easter Egg: Tic Tac Toe Tersembunyi (Animasi Masuk & Keluar Mulus) -->
+<div class="mo" id="gameMo">
+  <div class="mc ttt-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 class="sect" style="margin:0;border:none;padding:0">🎮 secret mode // ttt</h3>
+      <button class="btn-sm" id="tttClose" style="padding:2px 6px">✕</button>
+    </div>
+    <div class="ttt-info" id="tttStatus">giliran: player x</div>
+    <div class="ttt-grid" id="tttGrid">
+      <div class="ttt-cell" data-idx="0"></div>
+      <div class="ttt-cell" data-idx="1"></div>
+      <div class="ttt-cell" data-idx="2"></div>
+      <div class="ttt-cell" data-idx="3"></div>
+      <div class="ttt-cell" data-idx="4"></div>
+      <div class="ttt-cell" data-idx="5"></div>
+      <div class="ttt-cell" data-idx="6"></div>
+      <div class="ttt-cell" data-idx="7"></div>
+      <div class="ttt-cell" data-idx="8"></div>
+    </div>
+    <button class="btn-sm" id="tttReset" style="margin-top:12px;width:100%">reset game</button>
+  </div>
+</div>
 
 <div class="mo" id="mo">
   <div class="mc">
@@ -499,6 +552,12 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
 
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
+  // Sembunyikan Brand Loader setelah halaman siap
+  setTimeout(()=>{
+    const loader=document.getElementById("brandLoader");
+    if(loader) loader.classList.add("hide");
+  }, 600);
+
 const apiUrl="https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
 const ASK="lkei_admin_v8",PMK="lkei_posters_map_v8",KSK="lkei_keg_v8",TSK="lkei_schedule_v8";
 const KALTIM=[
@@ -565,15 +624,85 @@ thm.onclick=()=>{const d=document.body.classList.toggle("dark");localStorage.set
 
 const vF=document.getElementById("vForm"),vR=document.getElementById("vRekap"),vA=document.getElementById("vAdmin");
 const dbs=document.querySelectorAll(".db");
+
 function go(p){
   [vF,vR,vA].forEach(v=>v.classList.remove("on"));
   if(p==="form")vF.classList.add("on");
   else if(p==="rekap"){vR.classList.add("on");loadRekap();}
-  else{vA.classList.add("on");renderAdmin();}
-  dbs.forEach(b=>b.classList.toggle("act",b.dataset.p===p));
+  else if(p==="admin"){vA.classList.add("on");renderAdmin();}
+  
+  dbs.forEach(b=>{
+    if(b.dataset.p===p){
+      b.classList.add("act");
+    }else{
+      b.classList.remove("act");
+    }
+  });
   window.scrollTo(0,0);
 }
 dbs.forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+// Easter Egg Trigger: Klik 5x cepat pada Jam Lockscreen untuk buka Tic Tac Toe
+let clockClicks=0, clockTimer=null;
+document.getElementById("lockClockCard").onclick=()=>{
+  clockClicks++;
+  if(clockTimer)clearTimeout(clockTimer);
+  if(clockClicks>=5){
+    clockClicks=0;
+    document.getElementById("gameMo").classList.add("on");
+    notify("🔓 secret mode unlocked!","up");
+  }else{
+    clockTimer=setTimeout(()=>{clockClicks=0;},1000);
+  }
+};
+
+// Tic Tac Toe Easter Egg Logic
+let tttBoard=Array(9).fill(""), tttTurn="X", tttActive=true;
+const tttCells=document.querySelectorAll(".ttt-cell"), tttStatus=document.getElementById("tttStatus");
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+function checkTTTWideWin(){
+  for(let w of wins){
+    const [a,b,c]=w;
+    if(tttBoard[a]&&tttBoard[a]===tttBoard[b]&&tttBoard[a]===tttBoard[c]){
+      tttActive=false;
+      tttStatus.textContent=`pemenang: player ${tttBoard[a]}! 🎉`;
+      return;
+    }
+  }
+  if(!tttBoard.includes("")){
+    tttActive=false;
+    tttStatus.textContent="seri / draw! 🤝";
+    return;
+  }
+}
+
+tttCells.forEach(cell=>{
+  cell.onclick=()=>{
+    const idx=cell.dataset.idx;
+    if(!tttActive||tttBoard[idx]!=="")return;
+    tttBoard[idx]=tttTurn;
+    cell.textContent=tttTurn;
+    cell.classList.add(tttTurn.toLowerCase());
+    checkTTTWideWin();
+    if(tttActive){
+      tttTurn=tttTurn==="X"?"O":"X";
+      tttStatus.textContent=`giliran: player ${tttTurn}`;
+    }
+  };
+});
+
+document.getElementById("tttReset").onclick=()=>{
+  tttBoard=Array(9).fill("");
+  tttTurn="X";
+  tttActive=true;
+  tttStatus.textContent="giliran: player x";
+  tttCells.forEach(c=>{
+    c.textContent="";
+    c.classList.remove("x","o");
+  });
+};
+document.getElementById("tttClose").onclick=()=>document.getElementById("gameMo").classList.remove("on");
 
 function getPosterMap(){try{return JSON.parse(localStorage.getItem(PMK)||"{}");}catch{return {};}}
 function savePosterFor(keg,dataUrl){
@@ -715,7 +844,6 @@ async function loadP(force){
 setInterval(updP,10000);
 setInterval(()=>{if(tWita()!==pDate)loadP(true);},300000);
 
-// Dynamic Island Minimize/Maximize Toggle for Prayer Card
 const prayerCard=document.getElementById("prayerCard");
 const prayerToggleBtn=document.getElementById("prayerToggleBtn");
 const prayerHeader=document.getElementById("prayerHeader");
@@ -731,7 +859,6 @@ if(localStorage.getItem("lkei_prayer_min")==="1"){
   prayerToggleBtn.textContent="expand";
 }
 
-// Update lockscreen depth clock & date (WITA)
 function updateLockClock(){
   const now = new Date();
   const timeOpts = { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false };
@@ -748,7 +875,6 @@ function updateLockClock(){
 setInterval(updateLockClock, 1000);
 updateLockClock();
 
-// Advanced Schedule & Multi-day countdown management
 function getScheduleMap(){
   try{return JSON.parse(localStorage.getItem(TSK)||"{}");}catch{return {};}
 }
