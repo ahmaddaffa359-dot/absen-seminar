@@ -23,7 +23,6 @@
             min-height: 100vh;
         }
 
-        /* Styling Banner Notifikasi Ala WhatsApp di Atas */
         #toast-notification {
             position: fixed;
             top: -100px;
@@ -69,7 +68,6 @@
             box-sizing: border-box;
         }
 
-        /* Branding Bersih Tanpa Kotak Berlebihan */
         .brand-header {
             text-align: center;
             margin-bottom: 24px;
@@ -166,13 +164,13 @@
             color: #555;
         }
 
-        /* Highlight Quotes Mutiara Islami dengan Nama Tokoh Saja (Tanpa Kotak) */
         .quote-box {
             margin-top: 28px;
             padding: 4px 0 4px 14px;
             border-left: 3px solid #111;
             font-size: 0.85rem;
             line-height: 1.5;
+            min-height: 70px;
         }
 
         .quote-title {
@@ -213,7 +211,6 @@
             51%, 100% { opacity: 0; }
         }
 
-        /* Panel Admin Tersembunyi (Clean & Minimalist Drawer) */
         #adminPanel {
             display: none;
             margin-top: 28px;
@@ -242,7 +239,6 @@
             font-weight: bold;
         }
 
-        /* Styling Slider Verifikasi Anti-Bot Ramah HP */
         .slider-container {
             position: relative;
             width: 100%;
@@ -301,20 +297,45 @@
             margin-top: 16px;
             display: none;
         }
+
+        .rekap-table-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        table.rekap-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            text-align: left;
+        }
+
+        table.rekap-table th, table.rekap-table td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table.rekap-table th {
+            background-color: #111;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
 
-    <!-- Elemen Notifikasi Banner -->
     <div id="toast-notification">
         <span id="toast-icon">✓</span>
         <span id="toast-message">Pesan notifikasi di sini...</span>
     </div>
 
     <div class="container">
-        <!-- Logo di Tengah & Nama Panjang Lembaga Tanpa Kotak -->
         <div class="brand-header">
-            <!-- Klik logo 3 kali untuk buka panel admin rahasia -->
             <img src="logo-lkei.png" alt="Logo Lembaga Kajian Ekonomi Islam" class="brand-logo-img" id="secretLogo" title="Sistem Lembaga Kajian Ekonomi Islam">
             <div class="brand-title-group">
                 <h1>Lembaga Kajian Ekonomi Islam</h1>
@@ -322,7 +343,6 @@
             </div>
         </div>
         
-        <!-- Form Absensi Peserta -->
         <form id="attendanceForm">
             <div class="form-group">
                 <label for="nama">Nama Lengkap</label>
@@ -358,7 +378,6 @@
                 <input type="text" id="telp" name="telp" placeholder="08xxxxxxxxxx" required>
             </div>
 
-            <!-- Keterangan Berupa Dropdown Praktis -->
             <div class="form-group">
                 <label for="keterangan">Keterangan Kehadiran</label>
                 <select id="keterangan" name="keterangan" required>
@@ -372,16 +391,14 @@
             <div id="loading">Menyimpan data...</div>
         </form>
 
-        <!-- Kotak Quotes Typewriter Harian dengan Nama Tokoh -->
         <div class="quote-box">
-            <span class="quote-title">// Inspirasi & Tokoh Ekonomi Islam</span>
+            <span class="quote-title" id="quoteCategory">// Ensiklopedia Intelektual Islam</span>
             <div>
                 <span id="quoteText"></span><span class="cursor"></span>
             </div>
             <div id="quoteAuthor"></div>
         </div>
 
-        <!-- Panel Admin Rahasia -->
         <div id="adminPanel">
             <div class="admin-header-title">
                 <span>🔒 Panel Kontrol Admin</span>
@@ -403,76 +420,182 @@
                 <button type="button" id="adminLoginBtn" style="background-color: #111;" disabled>Masuk Admin</button>
             </div>
 
-            <!-- Dashboard Admin Setelah Login Berhasil -->
             <div class="admin-sub-section" id="adminDashboard">
                 <p style="font-size: 0.8rem; font-weight: bold; color: #008855; margin-top: 0;">✓ Login Admin Berhasil</p>
-                <p style="font-size: 0.8rem; color: #555;">Sistem terhubung dengan backend Lembaga Kajian Ekonomi Islam 2027.</p>
+                <p style="font-size: 0.8rem; color: #555; margin-bottom: 10px;">Data rekapitulasi kehadiran peserta:</p>
+                
+                <button type="button" id="loadRekapBtn" style="background-color: #111; margin-top: 0; padding: 10px; font-size: 0.8rem;">Muat / Perbarui Rekap Absensi</button>
+                
+                <div class="rekap-table-container">
+                    <table class="rekap-table" id="rekapTable">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Nama</th>
+                                <th>NIM</th>
+                                <th>Kegiatan</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekapTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #777;">Klik tombol muat di atas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
-        <!-- Info Versi Tersembunyi (Footer) -->
         <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #888;">
-            Sistem Absensi Lembaga Kajian Ekonomi Islam v18.7
+            Sistem Absensi Lembaga Kajian Ekonomi Islam v21.0
         </div>
     </div>
 
     <script>
-        console.log("%c [Sistem Lembaga Kajian Ekonomi Islam] %c Version: v18.7 ", "background: #111; color: #00ffcc; padding: 3px;", "background: #333; color: #fff; padding: 3px;");
-
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
 
         const islamicQuotes = [
-            {
-                quote: "Ilmu itu bukan yang dihafal, tapi yang memberi manfaat.",
-                author: "Imam Syafii"
-            },
-            {
-                quote: "Kesabaran itu seperti namanya, pahit rasanya tapi buahnya lebih manis dari madu.",
-                author: "Ali bin Abi Thalib"
-            },
-            {
-                quote: "Barang siapa yang bersungguh-sungguh, maka dia akan mendapatkan kesuksesan.",
-                author: "Peribahasa Klasik Arab"
-            },
-            {
-                quote: "Hiduplah untuk memberi, bukan untuk menerima.",
-                author: "Buya Hamka"
-            },
-            {
-                quote: "Orang berilmu tahu kebodohannya, sementara orang bodoh mengira dirinya berilmu.",
-                author: "Ibnu Sina"
-            },
-            {
-                quote: "Mulailah dari diri sendiri, mulailah dari hal yang kecil, dan mulailah dari sekarang.",
-                author: "Abdullah Gymnastiar"
-            }
+            { quote: "Tidak boleh berniaga di pasar kami kecuali orang yang telah paham ilmu agama dan muamalah.", author: "Umar bin Khattab", category: "// Birokrasi & Kebijakan Publik" },
+            { quote: "Ilmu itu ada dua: ilmu agama untuk urusan akidah/ibadah, dan ilmu tentang badan untuk kesehatan.", author: "Imam Syafii", category: "// Kesehatan & Sains" },
+            { quote: "Pengaturan harta yang baik dan transparan adalah separuh dari penghidupan bermasyarakat.", author: "Ali bin Abi Thalib", category: "// Ekonomi & Keuangan" },
+            { quote: "Penyakit utama tubuh berasal dari pola makan yang salah, dan obat utamanya adalah pengaturan gizi.", author: "Ibnu Sina", category: "// Kesehatan & Kedokteran" },
+            { quote: "Keadilan sosial adalah pasak utama yang menegakkan kemakmuran serta stabilitas suatu bangsa.", author: "Al-Mawardi", category: "// Birokrasi & Tata Kelola" },
+            { quote: "Harta yang paling bernilai di dunia ini bukanlah emas, melainkan waktu dan ilmu yang bermanfaat.", author: "Ibnu Qayyim al-Jauziyyah", category: "// Pendidikan & Intelektual" },
+            { quote: "Pasar berfungsi secara adil ketika kejujuran dan keterbukaan harga ditegakkan tanpa manipulasi.", author: "Ibnu Khaldun", category: "// Ekonomi & Sosiologi" },
+            { quote: "Pencegahan adalah langkah medis terbaik sebelum mengobati berbagai penyakit fisik maupun mental.", author: "Ar-Razi (Rhazes)", category: "// Kesehatan & Preventif" },
+            { quote: "Sebaik-baik pemimpin adalah yang merasakan langsung denyut nadi, kesulitan, dan kesejahteraan rakyatnya.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Tuntutlah ilmu sepanjang hayat; ia adalah modal abadi peradaban yang tidak akan pernah merugi.", author: "Peribahasa Klasik Islam", category: "// Pendidikan & Pembelajaran" },
+            { quote: "Mata uang yang stabil dan berkeadilan mencegah eksploitasi masyarakat dalam transaksi perdagangan.", author: "Al-Maqrizi", category: "// Ekonomi Moneter" },
+            { quote: "Kesehatan jiwa dan raga saling memengaruhi; ketenangan batin adalah obat bagi fisik.", author: "Al-Ghazali", category: "// Kesehatan Mental & Jiwa" },
+            { quote: "Kebijakan publik yang baik harus berorientasi pada kemaslahatan umum di atas kepentingan golongan.", author: "Imam Al-Juwaini", category: "// Birokrasi & Hukum" },
+            { quote: "Matematika dan angka adalah bahasa universal untuk menghitung keadilan distributif dalam ekonomi.", author: "Al-Khwarizmi", category: "// Sains & Matematika" },
+            { quote: "Cinta kasih kepada sesama manusia diwujudkan melalui pelayanan kesehatan dan sosial yang merata.", author: "Ibnu Taimiyah", category: "// Sosial & Kemanusiaan" },
+            { quote: "Pendidikan anak sejak dini adalah fondasi utama bagi kekuatan moral suatu peradaban besar.", author: "Ibnu Sahnun", category: "// Pendidikan Anak" },
+            { quote: "Distribusi kekayaan yang merata mencegah jurang pemisah antara si kaya dan si miskin di masyarakat.", author: "Abu Ubaid al-Qasim", category: "// Ekonomi Publik" },
+            { quote: "Eksperimen empiris adalah kunci utama untuk membuktikan kebenaran ilmu kedokteran dan alam.", author: "Ibnu Al-Haytham", category: "// Sains & Eksperimen" },
+            { quote: "Amanah dalam jabatan birokrasi adalah ujian berat yang akan dimintai pertanggungjawaban mutlak.", author: "Hasan al-Bashri", category: "// Birokrasi & Etika" },
+            { quote: "Kebersihan lingkungan adalah cerminan dari iman serta pencegah utama timbulnya wabah penyakit.", author: "Jabir bin Hayyan", category: "// Kesehatan Lingkungan" },
+            { quote: "Kesabaran adalah kendaraan yang tidak akan pernah terperosok membawa pemiliknya menuju kemenangan.", author: "Umar bin Khattab", category: "// Motivasi & Karakter" },
+            { quote: "Barang siapa bersabar atas ujian kecil, ia akan diberi kekuatan menghadapi ujian yang lebih besar.", author: "Imam Al-Ghazali", category: "// Psikologi & Jiwa" },
+            { quote: "Kejujuran adalah bentuk perlindungan terbaik bagi reputasi seorang pedagang maupun pemimpin.", author: "Abu Bakar Ash-Shiddiq", category: "// Etika & Perdagangan" },
+            { quote: "Akal yang sehat terletak pada badan yang sehat melalui pola hidup yang teratur dan bersih.", author: "Ibnu Sina", category: "// Kesehatan & Kebugaran" },
+            { quote: "Kekayaan sejati bukanlah banyaknya harta, melainkan qanaah (rasa cukup) di dalam hati.", author: "Ali bin Abi Thalib", category: "// Keuangan & Mental" },
+            { quote: "Menunda pekerjaan hari ini demi esok adalah awal dari kerugian waktu yang teramat nyata.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
+            { quote: "Negara akan kuat jika birokrasinya bersih dari praktik korupsi dan kolusi yang merugikan rakyat.", author: "Nizam al-Mulk", category: "// Birokrasi & Pemerintahan" },
+            { quote: "Belajar di waktu kecil bagaikan mengukir di atas batu, kuat dan membekas selamanya.", author: "Peribahasa Arab", category: "// Pendidikan & Literasi" },
+            { quote: "Gunakanlah akalmu untuk merenungkan ciptaan Tuhan dan manfaatkan ilmu untuk kemaslahatan manusia.", author: "Al-Kindi", category: "// Filsafat & Sains" },
+            { quote: "Manajemen keuangan yang bijak memadukan antara ikhtiar maksimal dan kepedulian sosial melalui zakat.", author: "Al-Maqrizi", category: "// Ekonomi Islam" },
+            { quote: "Barang siapa yang tidak mau merasakan pahitnya menuntut ilmu sesaat, ia akan menelan hinanya kebodohan seumur hidup.", author: "Imam Syafii", category: "// Pendidikan & Akademik" },
+            { quote: "Hati menjadi bersih tatkala manusia mengurangi kecintaannya pada dunia yang fana.", author: "Ibrahim bin Adham", category: "// Spiritual & Jiwa" },
+            { quote: "Kebijaksanaan adalah barang yang hilang milik seorang mukmin, di pun ia temukan maka ia berhak mengambilnya.", author: "Ali bin Abi Thalib", category: "// Intelektual & Sains" },
+            { quote: "Pemerintahan yang zalim akan mempercepat kehancuran suatu peradaban, sekaya apa pun negara tersebut.", author: "Ibnu Khaldun", category: "// Birokrasi & Politik" },
+            { quote: "Obat terbaik untuk meredakan kemarahan adalah diam dan mengendalikan diri.", author: "Umar bin Khattab", category: "// Psikologi & Karakter" },
+            { quote: "Kehormatan seseorang terletak pada adabnya, bukan pada keturunan atau harta bendanya.", author: "Ali bin Abi Thalib", category: "// Etika & Sosial" },
+            { quote: "Janganlah engkau menghina seseorang karena kemiskinannya, karena roda kehidupan berputar setiap saat.", author: "Lukman al-Hakim", category: "// Sosial & Kemanusiaan" },
+            { quote: "Tanda-tanda matinya hati seseorang adalah ketika ia tidak lagi merasa menyesal atas dosa yang diperbuatnya.", author: "Ibnu Athaillah", category: "// Spiritual & Akhlak" },
+            { quote: "Rendah hati adalah pakaian para ulama dan perhiasan orang-orang yang berakal sehat.", author: "Imam Malik", category: "// Karakter & Pendidikan" },
+            { quote: "Sebaik-baik harta adalah yang dihasilkan dari jalan yang halal dan dibelanjakan untuk kebaikan.", author: "Nabi Muhammad SAW", category: "// Ekonomi & Syariah" },
+            { quote: "Kecerdasan sejati tidak diukur dari hafalan semata, kemanfaatan ilmu bagi sesama adalah ukuran utamanya.", author: "Imam Ahmad bin Hanbal", category: "// Pendidikan & Ilmu" },
+            { quote: "Keadilan dalam memimpin adalah fondasi yang membuat rakyat merasa aman di tanah airnya sendiri.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Kesederhanaan dalam hidup adalah bentuk kekayaan batin yang paling menenangkan.", author: "Abu Bakar Ash-Shiddiq", category: "// Gaya Hidup & Keuangan" },
+            { quote: "Jagalah lisanmu agar tidak mencaci maki orang lain, karena perkataan yang keluar tidak dapat ditarik kembali.", author: "Ali bin Abi Thalib", category: "// Komunikasi & Etika" },
+            { quote: "Ilmu kedokteran adalah seni menyelamatkan raga sekaligus memahami rahasia keajaiban penciptaan Tuhan.", author: "Ibnu Sina", category: "// Kesehatan & Kedokteran" },
+            { quote: "Keberanian bukanlah ketiadaan rasa takut, tetapi kemampuan untuk mengendalikannya demi kebenaran.", author: "Ali bin Abi Thalib", category: "// Kepemimpinan & Mental" },
+            { quote: "Belajar tanpa merenungkan maknanya bagaikan pohon tanpa buah yang tidak memberikan manfaat.", author: "Imam Al-Ghazali", category: "// Pendidikan & Refleksi" },
+            { quote: "Akal pikiran adalah pelita kehidupan; orang yang mengabaikannya akan berjalan dalam kegelapan abadi.", author: "Al-Farabi", category: "// Filsafat & Akal" },
+            { quote: "Kepedulian terhadap fakir miskin adalah ukuran kemajuan moral suatu masyarakat beradab.", author: "Abu Dzar Al-Ghifari", category: "// Ekonomi Sosial" },
+            { quote: "Sikap pemaaf adalah perhiasan terbaik bagi orang yang memiliki kekuasaan dan kekuatan.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Waktu berlalu begitu cepat bagaikan awan yang berjalan; manfaatkan ia untuk amal kebajikan.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
+            { quote: "Orang yang ikhlas dalam bekerja tidak akan mudah goyah oleh pujian maupun cacian manusia.", author: "Fudhalah bin ‘Ubaid", category: "// Profesionalisme & Etika" },
+            { quote: "Pikiran yang bersih akan melahirkan tindakan yang luhur dan membawa keberkahan dalam hidup.", author: "Ibnu Qayyim", category: "// Psikologi & Jiwa" },
+            { quote: "Keluasan wawasan seseorang diukur dari kerendahan hatinya saat berdiskusi dengan orang lain.", author: "Imam Syafii", category: "// Intelektual & Akademik" },
+            { quote: "Perekonomian yang sehat bertumpu pada sektor riil yang produktif, bukan pada spekulasi kosong.", author: "Ibnu Khaldun", category: "// Ekonomi & Pasar" },
+            { quote: "Kesehatan tubuh dijaga melalui keseimbangan antara asupan nutrisi, olahraga, dan istirahat yang cukup.", author: "Ar-Razi", category: "// Kesehatan & Kebugaran" },
+            { quote: "Amanah adalah beban terberat di dunia, namun ia adalah jalan kemuliaan di akhirat.", author: "Umar bin Khattab", category: "// Birokrasi & Integritas" },
+            { quote: "Sahabat sejati adalah mereka yang menegur kesalahanmu di kala sunyi, bukan yang memuji di hadapanmu.", author: "Imam Al-Ghazali", category: "// Sosial & Persahabatan" },
+            { quote: "Keberhasilan usaha dagang berakar pada kejujuran, ketepatan timbangan, dan ramah tamah.", author: "Umar bin Khattab", category: "// Kewirausahaan & Bisnis" },
+            { quote: "Pendidikan yang benar tidak hanya mencetak cerdas akalnya, tetapi juga luhur budi pekertinya.", author: "Buya Hamka", category: "// Pendidikan & Karakter" },
+            { quote: "Jangan pernah merasa malu untuk bertanya tentang hal yang belum kamu ketahui demi kemajuan ilmumu.", author: "Ibnu Abbas", category: "// Pendidikan & Belajar" },
+            { quote: "Kekuatan fisik tidak ada artinya tanpa keteguhan moral dan kebersihan hati nurani.", author: "Ali bin Abi Thalib", category: "// Karakter & Mental" },
+            { quote: "Pengelolaan anggaran negara harus transparan demi kemakmuran seluruh rakyat secara merata.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Keuangan" },
+            { quote: "Ketekunan dalam meneliti rahasia alam adalah bentuk ibadah intelektual kepada Sang Pencipta.", author: "Al-Biruni", category: "// Sains & Penelitian" },
+            { quote: "Roda perekonomian berputar karena adanya pertukaran yang adil dan perlindungan hak milik.", author: "Al-Maqrizi", category: "// Ekonomi & Perdagangan" },
+            { quote: "Ketenangan hati diperoleh dengan senantiasa bersyukur atas nikmat sekecil apa pun yang diterima.", author: "Imam Al-Hasan al-Basri", category: "// Spiritual & Mental" },
+            { quote: "Kerjasama dalam kebaikan adalah kunci utama untuk membangun peradaban yang kuat dan kokoh.", author: "Ibnu Taimiyah", category: "// Sosial & Organisasi" },
+            { quote: "Kebijaksanaan seorang pemimpin diuji saat ia harus mengambil keputusan sulit di tengah krisis.", author: "Ali bin Abi Thalib", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Harta yang diinfakkan di jalan kebaikan tidak akan pernah berkurang, malah melipatgandakan berkah.", author: "Nabi Muhammad SAW", category: "// Ekonomi & Filantropi" },
+            { quote: "Ilmu kedokteran berkembang pesat karena pengamatan teliti terhadap gejala klinis pada pasien.", author: "Ibnu Sina", category: "// Kesehatan & Sains" },
+            { quote: "Tingginya ilmu seseorang harus dibarengi dengan semakin luasnya rasa empati kepada sesama.", author: "Imam Syafii", category: "// Pendidikan & Sosial" },
+            { quote: "Disiplin diri adalah jembatan emas menuju tercapainya seluruh cita-cita dan target hidup.", author: "Hasan al-Bashri", category: "// Motivasi & Produktivitas" },
+            { quote: "Keindahan seni dan arsitektur lahir dari perpaduan akal kreatif dan kecintaan pada keharmonisan.", author: "Sinan Pasha", category: "// Seni & Sains" },
+            { quote: "Pemerintahan yang adil adalah pelindung bagi kaum lemah dari kesewenang-wenangan pihak yang kuat.", author: "Al-Mawardi", category: "// Birokrasi & Hukum" },
+            { quote: "Pikiran positif adalah obat penawar bagi berbagai keletihan mental di tengah kesibukan harian.", author: "Ibnu Qayyim", category: "// Psikologi & Kesehatan" },
+            { quote: "Kegagalan adalah guru terbaik bagi orang-orang yang mau bangkit mengevaluasi langkahnya.", author: "Ali bin Abi Thalib", category: "// Motivasi & Ketekunan" },
+            { quote: "Perdagangan internasional mempererat hubungan antar-bangsa melalui prinsip kejujuran dan kemaslahatan.", author: "Ibnu Khaldun", category: "// Ekonomi Global" },
+            { quote: "Membaca buku adalah cara terbaik berdialog dengan para pemikir besar lintas zaman.", author: "Al-Jahiz", category: "// Pendidikan & Literasi" },
+            { quote: "Keseimbangan hidup tercapai saat urusan dunia dan akhirat dijalankan dengan porsi yang proporsional.", author: "Imam Al-Ghazali", category: "// Kehidupan & Spiritual" },
+            { quote: "Ketulusan niat dalam bekerja bernilai ibadah dan mendatangkan keberkahan yang tak terduga.", author: "Umar bin Al-Khattab", category: "// Etika Kerja & Profesional" },
+            { quote: "Kesehatan pencegahan jauh lebih utama daripada mengobati penyakit yang sudah parah.", author: "Ar-Razi", category: "// Kesehatan & Preventif" },
+            { quote: "Keadilan distributif dalam anggaran memastikan tidak ada warga negara yang tertinggal dalam kemakmuran.", author: "Abu Ubaid", category: "// Ekonomi Publik" },
+            { quote: "Kehormatan sebuah lembaga dijaga oleh integritas dan kejujuran setiap anggotanya.", author: "Hasan al-Bashri", category: "// Organisasi & Birokrasi" },
+            { quote: "Semangat belajar yang tinggi tidak akan pernah padam oleh usia maupun keterbatasan keadaan.", author: "Imam Syafii", category: "// Pendidikan Sepanjang Hayat" },
+            { quote: "Kepedulian sosial adalah pilar yang merekatkan persaudaraan di dalam masyarakat majemuk.", author: "Ibnu Taimiyah", category: "// Sosial & Kemanusiaan" },
+            { quote: "Ketegasan dalam menegakkan aturan birokrasi harus dilandasi oleh rasa kasih sayang dan keadilan.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Inovasi dalam sains dan teknologi harus diarahkan untuk kemaslahatan umat manusia secara luas.", author: "Al-Jazari", category: "// Sains & Teknologi" },
+            { quote: "Pengelolaan keuangan yang cermat menyelamatkan seseorang dari kehinaan utang piutang.", author: "Ali bin Abi Thalib", category: "// Ekonomi & Keuangan Pribadi" },
+            { quote: "Senyum tulus di hadapan sesama manusia adalah bagian dari akhlak mulia dan sedekah termudah.", author: "Nabi Muhammad SAW", category: "// Etika & Sosial" },
+            { quote: "Ketenangan jiwa tercermin dari lisan yang terjaga dan hati yang bersih dari rasa dengki.", author: "Imam Al-Ghazali", category: "// Psikologi & Spiritual" },
+            { quote: "Kebebasan berpikir di dalam koridor etika melahirkan penemuan-penemuan ilmiah yang gemilang.", author: "Ibnu Al-Haytham", category: "// Sains & Intelektual" },
+            { quote: "Tanggung jawab moral seorang cendekiawan adalah membimbing masyarakat menuju kebaikan.", author: "Al-Kindi", category: "// Pendidikan & Intelektual" },
+            { quote: "Perencanaan yang matang sebelum bertindak menghindarkan seseorang dari kerugian besar.", author: "Umar bin Khattab", category: "// Strategi & Manajemen" },
+            { quote: "Kesejahteraan sosial tercapai tatkala kekayaan berputar di masyarakat, bukan hanya beredar di segelintir orang.", author: "Al-Maqrizi", category: "// Ekonomi & Keadilan" },
+            { quote: "Kedisiplinan waktu adalah cerminan dari penghargaan seseorang terhadap anugerah hidup.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
+            { quote: "Ketulusan dalam berorganisasi melahirkan kekompakan tim yang luar biasa tangguh.", author: "Ali bin Abi Thalib", category: "// Organisasi & Kerja Sama" },
+            { quote: "Kesehatan jasmani ditopang oleh makanan yang halal, bersih, dan bergizi seimbang.", author: "Ibnu Sina", category: "// Kesehatan & Gizi" },
+            { quote: "Keadilan hukum berlaku untuk semua kalangan tanpa pandang bulu, kaya maupun miskin.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Hukum" },
+            { quote: "Ilmu yang diamalkan ibarat pohon yang berbuah lebat, memberikan manfaat tiada henti bagi sesama.", author: "Imam Syafii", category: "// Pendidikan & Amal" }
         ];
 
-        function getDailyQuote() {
-            const today = new Date();
-            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
-            return islamicQuotes[dayOfYear % islamicQuotes.length];
-        }
+        let currentQuoteIndex = 0;
 
-        let charIndex = 0;
-        const currentData = getDailyQuote();
-        const fullQuoteString = `"${currentData.quote}"`;
-        const quoteElement = document.getElementById('quoteText');
-        const authorElement = document.getElementById('quoteAuthor');
+        function updateQuoteDisplay() {
+            const thirtySecondsInterval = Math.floor(Date.now() / 30000);
+            currentQuoteIndex = thirtySecondsInterval % islamicQuotes.length;
+            
+            const currentData = islamicQuotes[currentQuoteIndex];
+            const fullQuoteString = `"${currentData.quote}"`;
+            
+            document.getElementById('quoteCategory').textContent = currentData.category;
+            
+            const quoteElement = document.getElementById('quoteText');
+            const authorElement = document.getElementById('quoteAuthor');
+            
+            quoteElement.textContent = "";
+            authorElement.style.display = 'none';
+            authorElement.textContent = `— ${currentData.author}`;
 
-        function typeWriter() {
-            if (charIndex < fullQuoteString.length) {
-                quoteElement.textContent += fullQuoteString.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeWriter, 35);
-            } else {
-                authorElement.textContent = `— ${currentData.author}`;
-                authorElement.style.display = 'block';
+            let charIndex = 0;
+            function typeWriter() {
+                if (charIndex < fullQuoteString.length) {
+                    quoteElement.textContent += fullQuoteString.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, 20);
+                } else {
+                    authorElement.style.display = 'block';
+                }
             }
+            typeWriter();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            typeWriter();
+            updateQuoteDisplay();
+            setInterval(() => {
+                const newInterval = Math.floor(Date.now() / 30000);
+                if (newInterval % islamicQuotes.length !== currentQuoteIndex) {
+                    updateQuoteDisplay();
+                }
+            }, 3000);
         });
 
         function playSound(type) {
@@ -527,7 +650,6 @@
             setTimeout(() => { toast.classList.remove('show'); }, 3500);
         }
 
-        // Klik Logo 3x untuk buka Panel Admin
         let logoClicks = 0;
         let clickTimer = null;
         const secretLogo = document.getElementById('secretLogo');
@@ -551,7 +673,6 @@
             adminPanel.style.display = 'none';
         });
 
-        // Submit Form Absensi Peserta
         document.getElementById('attendanceForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -594,7 +715,6 @@
             });
         });
 
-        // Slider Verifikasi Anti-Bot (Support Mouse & Touch HP)
         let isVerified = false;
         const sliderThumb = document.getElementById('sliderThumb');
         const sliderContainer = document.getElementById('sliderContainer');
@@ -638,12 +758,10 @@
             }
         }
 
-        // Event Listener untuk Mouse (Laptop/PC)
         sliderThumb.addEventListener('mousedown', (e) => startDrag(e.clientX));
         window.addEventListener('mousemove', (e) => onDrag(e.clientX));
         window.addEventListener('mouseup', endDrag);
 
-        // Event Listener untuk Layar Sentuh (HP / Android / iOS)
         sliderThumb.addEventListener('touchstart', (e) => {
             startDrag(e.touches[0].clientX);
         }, { passive: true });
@@ -656,7 +774,6 @@
 
         window.addEventListener('touchend', endDrag);
 
-        // Login Admin
         adminLoginBtn.addEventListener('click', function() {
             const pass = document.getElementById('adminPass').value;
 
@@ -701,6 +818,46 @@
             })
             .catch(() => {
                 showNotification("Terjadi kesalahan koneksi!", "error");
+            });
+        });
+
+        document.getElementById('loadRekapBtn').addEventListener('click', function() {
+            const tbody = document.getElementById('rekapTableBody');
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #555;">Memuat data dari Google Sheets...</td></tr>`;
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: "getRekapAbsensi" })
+            })
+            .then(res => res.json())
+            .then(resData => {
+                if (resData.ok) {
+                    if (resData.data.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777;">Belum ada data absensi masuk.</td></tr>`;
+                        return;
+                    }
+
+                    let html = '';
+                    resData.data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.timestamp}</td>
+                            <td><strong>${item.nama}</strong><br><span style="font-size:10px; color:#555;">Telp: ${item.telp}</span></td>
+                            <td>${item.nim}</td>
+                            <td>${item.kegiatan}<br><span style="font-size:10px; color:#555;">Peran: ${item.peran}</span></td>
+                            <td><b>${item.keterangan}</b></td>
+                        </tr>`;
+                    });
+                    tbody.innerHTML = html;
+                    showNotification("Data rekap berhasil dimuat!", "success");
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ff5555;">Gagal memuat rekap.</td></tr>`;
+                    showNotification("Gagal memuat rekap data", "error");
+                }
+            })
+            .catch(err => {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ff5555;">Kesalahan jaringan.</td></tr>`;
+                showNotification("Kesalahan jaringan server", "error");
             });
         });
     </script>
