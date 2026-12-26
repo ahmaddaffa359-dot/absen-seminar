@@ -1,398 +1,655 @@
-<!DOCTYPE html>
+v<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=480, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-<title>absensi lkei 2027 // brutalist minimal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-<style>
-:root{--bg:#f2f0e9;--text:#0d0d0d;--muted:#52524e;--green:#11532f;--green2:#186e3f;--acid:#d4ff00;--gold:#e0bd2d;--bd:#111;--inp:#e8e5db;--red:#d90429;--redbg:#ffe5e5;--okbg:#e6ffed;}
-body.dark{--bg:#0e0e0e;--text:#f2f0e9;--muted:#a0a09a;--green:#2ee66b;--green2:#45ff80;--acid:#d4ff00;--gold:#f5d142;--bd:#f2f0e9;--inp:#1a1a1a;--red:#ff4d6d;--redbg:#2b0d12;--okbg:#0b2b16;}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:16px 16px 84px}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Terpusat - LKEI 2027</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f0;
+            --card-bg: #ffffff;
+            --text-color: #111111;
+            --border-color: #111111;
+            --accent-color: #000000;
+            --btn-text: #ffffff;
+        }
 
-#brandLoader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .3s ease}
-#brandLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loader-logo-wrap{width:60px;height:60px;border-radius:50%;border:2px solid var(--bd);background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.loader-logo-img{width:100%;height:100%;object-fit:cover}
-.loader-txt{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:800;text-transform:lowercase;letter-spacing:1px}
+        body {
+            font-family: monospace, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-.wrap{max-width:440px;margin:0 auto}
+        /* Styling Banner Notifikasi Ala WhatsApp di Atas */
+        #toast-notification {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 440px;
+            padding: 14px 20px;
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            z-index: 9999;
+            transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:2px solid var(--bd);margin-bottom:18px}
-.hd-brand{display:flex;align-items:center;gap:10px}
-.hd-logo{width:38px;height:38px;border-radius:50%;border:2px solid var(--bd);object-fit:cover;background:#000;flex-shrink:0}
-.hd h1{font-size:.84rem;font-weight:700;text-transform:lowercase;letter-spacing:-.3px;line-height:1.1}
-.hd p{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);text-transform:lowercase;margin-top:1px}
-.hd-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.btn-ic{width:32px;height:32px;border:2px solid var(--bd);border-radius:2px;background:var(--acid);color:#000;cursor:pointer;font-size:.85rem;font-family:'JetBrains Mono',monospace;font-weight:800}
+        #toast-notification.show {
+            top: 20px;
+        }
 
-.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:800;background:var(--acid);color:#000;border:2px solid var(--bd);text-transform:lowercase}
-.badge.closed{background:var(--red);color:#fff}
+        #toast-icon {
+            font-size: 1.2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
 
-.view{display:none}.view.on{display:block}
-.sect{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:800;text-transform:lowercase;letter-spacing:.3px;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:6px}
-.sect::before{content:'■';color:var(--green);font-size:.7rem}
+        .toast-success {
+            background-color: #00ffcc;
+            color: #000;
+        }
 
-.fg{margin-bottom:12px}
-label{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;text-transform:lowercase;margin-bottom:4px}
-.opt{color:var(--muted);font-weight:400;font-size:.58rem}
-input,select,textarea{width:100%;padding:10px 12px;border:none;border-bottom:2px solid var(--bd);background:var(--inp);color:var(--text);font-size:.84rem;font-family:'Space Grotesk',sans-serif;font-weight:500;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green)}
-textarea{min-height:50px;resize:vertical}
+        .toast-error {
+            background-color: #ff5555;
+            color: #fff;
+        }
 
-.btn{width:100%;padding:12px;border:2px solid var(--bd);border-radius:2px;background:var(--green);color:#fff;font-weight:800;font-size:.8rem;font-family:'JetBrains Mono',monospace;text-transform:lowercase;letter-spacing:.3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
-.btn-sm{padding:5px 8px;border:2px solid var(--bd);border-radius:2px;background:transparent;color:var(--text);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.62rem;text-transform:lowercase;cursor:pointer}
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 3px solid var(--border-color);
+            box-shadow: 6px 6px 0px var(--border-color);
+            padding: 24px;
+            box-sizing: border-box;
+        }
 
-.lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);font-weight:700;text-transform:lowercase;margin-bottom:2px}
-.val{font-size:.85rem;font-weight:800;color:var(--text)}
-.itop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
+        /* Branding Modern - Logo di Tengah (Centered Branding) dengan Gambar Asli */
+        .brand-header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
 
-.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--bg);border-top:2px solid var(--bd);padding:8px 12px;display:flex;gap:12px;z-index:99;backdrop-filter:blur(8px)}
-.db{flex:1;border:none;background:transparent;padding:6px 2px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.6rem;text-transform:lowercase;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;transition:color .2s ease}
-.db-icon{width:16px;height:16px;stroke:currentColor;transition:transform .2s ease}
-.db span{transition:transform .2s ease}
-.db::after{content:'';position:absolute;bottom:-8px;left:50%;width:0;height:3px;background:var(--text);transform:translateX(-50%);transition:width .25s cubic-bezier(0.4,0,0.2,1)}
-.db:hover{color:var(--text)}
-.db.act{color:var(--text);font-weight:800}
-.db.act::after{width:100%}
-.db.act .db-icon{transform:translateY(-1px)}
+        .brand-logo-img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
 
-.mo{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:14px;z-index:999;opacity:0;visibility:hidden;transition:opacity .2s}
-.mo.on{opacity:1;visibility:visible}
-.mc{background:var(--bg);border:2px solid var(--bd);padding:22px;max-width:320px;width:100%;text-align:center}
-.mrf{display:inline-block;font-family:'JetBrains Mono',monospace;background:var(--acid);color:#000;border:2px solid #000;padding:4px 10px;font-weight:800;margin:10px 0 14px;font-size:.8rem}
-.tcst{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999}
-.tst{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:#111;color:#fff;border:1.5px solid #fff;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:800}
+        .brand-logo-img:active {
+            transform: scale(0.95);
+        }
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;text-align:center;padding-bottom:12px;border-bottom:2px solid var(--bd)}
-.sv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:800;color:var(--green);margin-top:2px}
+        .brand-title-group h1 {
+            font-size: 1.2rem;
+            margin: 10px 0 2px 0;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
 
-table{width:100%;border-collapse:collapse;font-size:.72rem}
-th{background:var(--inp);padding:8px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:lowercase;border-bottom:2px solid var(--bd)}
-td{padding:8px;border-bottom:1px solid var(--bd)}
-.brf{font-family:'JetBrains Mono',monospace;background:var(--gold);color:#000;padding:2px 5px;font-size:.58rem;font-weight:800;border:1px solid #000}
-.bp{font-family:'JetBrains Mono',monospace;font-size:.56rem;font-weight:800;padding:2px 5px;text-transform:lowercase;border:1px solid var(--bd)}
-.bp.panitia{background:var(--acid);color:#000}
-.bp.peserta{background:var(--inp);color:var(--text)}
-.del{font-family:'JetBrains Mono',monospace;background:var(--red);color:#fff;border:2px solid var(--bd);padding:3px 6px;font-size:.58rem;font-weight:800;cursor:pointer}
-.empty{text-align:center;padding:20px;font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:.7rem}
-.msg{padding:8px 10px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:700;border:2px solid var(--bd);display:none}
-.msg.ok{display:block;background:var(--okbg);color:var(--green)}
-.msg.er{display:block;background:var(--redbg);color:var(--red)}
-</style>
+        .brand-title-group p {
+            font-size: 0.75rem;
+            margin: 0;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            font-family: monospace, sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            background: #fff;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.1s, box-shadow 0.1s;
+            margin-top: 10px;
+        }
+
+        button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        button:disabled {
+            background-color: #888;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        #loading {
+            display: none;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Kotak Quotes Typewriter Harian */
+        .quote-box {
+            margin-top: 20px;
+            padding: 12px 14px;
+            background-color: var(--bg-color);
+            border: 2px solid var(--border-color);
+            font-size: 0.8rem;
+            box-sizing: border-box;
+        }
+
+        .quote-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            margin-bottom: 4px;
+            color: #555;
+            display: block;
+        }
+
+        #quoteText {
+            display: inline;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 6px;
+            height: 12px;
+            background-color: var(--text-color);
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Panel Admin Tersembunyi (Hidden Drawer) */
+        #adminPanel {
+            display: none;
+            margin-top: 24px;
+            border-top: 3px dashed var(--border-color);
+            padding-top: 16px;
+            background-color: #fafafa;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+        }
+
+        .admin-header-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-admin {
+            cursor: pointer;
+            background: #ff5555;
+            color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 2px 6px;
+            font-size: 0.7rem;
+        }
+
+        /* Styling Slider Verifikasi Anti-Bot */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 44px;
+            background-color: var(--bg-color);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            box-sizing: border-box;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        #sliderText {
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #555;
+            pointer-events: none;
+        }
+
+        #sliderThumb {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 44px;
+            height: 100%;
+            background-color: var(--border-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .slider-container.verified {
+            background-color: #00ffcc;
+        }
+
+        .slider-container.verified #sliderText {
+            color: #000;
+        }
+
+        .admin-sub-section {
+            margin-top: 16px;
+            border-top: 1px solid #ccc;
+            padding-top: 12px;
+            display: none;
+        }
+    </style>
 </head>
 <body>
-<div id="brandLoader">
-  <div class="loader-logo-wrap">
-    <img src="logo-lkei.png" class="loader-logo-img" alt="logo lkei loader" onerror="this.style.display='none'">
-  </div>
-  <div class="loader-txt">memuat sistem...</div>
-</div>
 
-<div class="tcst" id="tcst"></div>
-<div class="wrap">
-  <header class="hd">
-    <div class="hd-brand">
-      <img src="logo-lkei.png" class="hd-logo" alt="logo lkei" onerror="this.style.display='none'">
-      <div>
-        <h1>lembaga kajian ekonomi islam</h1>
-        <p>sistem absensi 2027 // v10</p>
-      </div>
+    <!-- Elemen Notifikasi Banner -->
+    <div id="toast-notification">
+        <span id="toast-icon">✓</span>
+        <span id="toast-message">Pesan notifikasi di sini...</span>
     </div>
-    <div class="hd-r">
-      <button class="btn-ic" id="thm" title="ganti tema">◐</button>
-      <span class="badge" id="sb">buka</span>
-    </div>
-  </header>
 
-  <!-- VIEW FORM -->
-  <div id="vForm" class="view on">
-    <h3 class="sect">identitas kehadiran</h3>
-    <form id="fAbsen" novalidate>
-      <div class="fg">
-        <label>pilih kegiatan <span class="opt">(sesuai pilihan aktif)</span></label>
-        <select id="kegSelect" required>
-          <option value="">memuat daftar kegiatan...</option>
-        </select>
-      </div>
-      <div class="fg"><label>peran</label><select id="pSel"><option value="Peserta">peserta</option><option value="Panitia">panitia</option></select></div>
-      <div class="fg"><label>nama lengkap</label><input id="nIn" type="text" placeholder="contoh: budi santoso" required></div>
-      <div class="fg"><label>nim / id <span class="opt">(opsional)</span></label><input id="nimIn" type="text" placeholder="202101001"></div>
-      <div class="fg"><label>telepon / wa <span class="opt">(opsional)</span></label><input id="tIn" type="tel" placeholder="08123456789"></div>
-      <div class="fg"><label>keterangan <span class="opt">(opsional)</span></label><textarea id="kIn" rows="2" placeholder="hadir / izin / sakit..."></textarea></div>
-      <button type="submit" class="btn" id="sBtn"><span>kirim absensi</span></button>
-      <div id="aBox" class="msg"></div>
-    </form>
-  </div>
-
-  <!-- VIEW REKAP -->
-  <div id="vRekap" class="view">
-    <div class="fg" style="margin-bottom:14px">
-      <label>pilih kegiatan untuk rekap</label>
-      <select id="rKegSelect" style="width:100%;padding:10px 12px;border:none;border-bottom:2px solid var(--bd);background:var(--inp);color:var(--text);font-size:.84rem">
-        <option value="">pilih kegiatan...</option>
-      </select>
-    </div>
-    <div class="stats">
-      <div><div class="lbl">total</div><div class="sv" id="stTot">0</div></div>
-      <div><div class="lbl">peserta</div><div class="sv" id="stPes">0</div></div>
-      <div><div class="lbl">panitia</div><div class="sv" id="stPan">0</div></div>
-    </div>
-    <div class="itop" style="margin-top:14px">
-      <h3 class="sect" style="margin:0">daftar hadir</h3>
-      <button class="btn-sm" id="rRef">↻ muat ulang</button>
-    </div>
-    <table>
-      <thead><tr><th>waktu</th><th>nama</th><th>peran</th><th>ref id</th></tr></thead>
-      <tbody id="rBody"></tbody>
-    </table>
-  </div>
-
-  <!-- VIEW ADMIN -->
-  <div id="vAdmin" class="view">
-    <section id="aGate">
-      <h3 class="sect">login administrator</h3>
-      <form id="aLForm">
-        <div class="fg"><label>username</label><input id="aU" type="text" required></div>
-        <div class="fg"><label>password</label><input id="aP" type="password" required></div>
-        <button type="submit" class="btn"><span>masuk dashboard</span></button>
-        <div id="aErr" class="msg"></div>
-      </form>
-    </section>
-
-    <div id="aPanel" style="display:none">
-      <div class="itop">
-        <h3 class="sect" style="margin:0">panel kontrol & status</h3>
-        <button class="btn-sm" id="aOut" style="background:var(--redbg);color:var(--red)">keluar</button>
-      </div>
-      
-      <!-- PENGATURAN PILIHAN KEGIATAN AKTIF OLEH ADMIN -->
-      <div style="background:var(--inp);padding:12px;border:2px solid var(--bd);margin-bottom:16px">
-        <label style="margin-bottom:6px">daftar kegiatan aktif (pisahkan dengan koma jika banyak)</label>
-        <div style="display:flex;gap:6px">
-          <input id="adminKegInput" type="text" placeholder="SEMINAR-ISLAM, RAPAT-KERJA" style="background:var(--bg)">
-          <button class="btn-sm" id="saveKegBtn" style="background:var(--green);color:#fff;flex-shrink:0">simpan</button>
+    <div class="container">
+        <!-- Logo di Tengah & Nama Lembaga (Centered Branding dengan Gambar logo-lkei.png) -->
+        <div class="brand-header">
+            <!-- Klik logo 3 kali untuk buka panel admin rahasia -->
+            <img src="logo-lkei.png" alt="Logo LKEI 2027" class="brand-logo-img" id="secretLogo" title="Sistem LKEI">
+            <div class="brand-title-group">
+                <h1>LKEI 2027</h1>
+                <p>Entrepreneurship Division</p>
+            </div>
         </div>
-      </div>
+        
+        <!-- Form Absensi Peserta -->
+        <form id="attendanceForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" required placeholder="Masukkan nama...">
+            </div>
 
-      <div class="fg" style="margin-bottom:12px">
-        <label>pilih kegiatan yang ingin dilihat datanya</label>
-        <select id="adminViewKegSelect" style="width:100%;padding:10px 12px;border:none;border-bottom:2px solid var(--bd);background:var(--inp);color:var(--text);font-size:.84rem">
-          <option value="">pilih kegiatan...</option>
-        </select>
-      </div>
+            <div class="form-group">
+                <label for="nim">NIM / ID Anggota</label>
+                <input type="text" id="nim" name="nim" required placeholder="Masukkan NIM...">
+            </div>
 
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.68rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--bd)">
-        status sesi: <strong id="sTxt" style="color:var(--green)">aktif menerima</strong>
-      </div>
-      <div class="itop">
-        <h3 class="sect" style="margin:0">data kehadiran</h3>
-        <button class="btn-sm" id="bRef">↻ muat</button>
-      </div>
-      <table>
-        <thead><tr><th>nama</th><th>peran</th><th>ref id</th><th>aksi</th></tr></thead>
-        <tbody id="aBody"></tbody>
-      </table>
+            <div class="form-group">
+                <label for="kegiatan">Pilih Kegiatan</label>
+                <select id="kegiatan" name="kegiatan" required>
+                    <option value="">-- Pilih Kegiatan --</option>
+                    <option value="Rapat Pleno">Rapat Pleno</option>
+                    <option value="Gathering Divisi">Gathering Divisi</option>
+                    <option value="Work Program LKEI">Work Program LKEI</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="peran">Peran</label>
+                <select id="peran" name="peran" required>
+                    <option value="Peserta">Peserta</option>
+                    <option value="Panitia">Panitia</option>
+                    <option value="Pengurus Inti">Pengurus Inti</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="telp">No. Telepon / WhatsApp</label>
+                <input type="text" id="telp" name="telp" placeholder="08xxxxxxxxxx" required>
+            </div>
+
+            <!-- Keterangan Berupa Dropdown Praktis -->
+            <div class="form-group">
+                <label for="keterangan">Keterangan Kehadiran</label>
+                <select id="keterangan" name="keterangan" required>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitBtn">Kirim Kehadiran</button>
+            <div id="loading">Menyimpan data...</div>
+        </form>
+
+        <!-- Kotak Quotes Typewriter Harian -->
+        <div class="quote-box">
+            <span class="quote-title">// Inspirasi Hari Ini</span>
+            <span id="quoteText"></span><span class="cursor"></span>
+        </div>
+
+        <!-- Panel Admin Rahasia -->
+        <div id="adminPanel">
+            <div class="admin-header-title">
+                <span>🔒 Panel Kontrol Admin</span>
+                <button type="button" class="close-admin" id="closeAdminBtn">Tutup</button>
+            </div>
+            
+            <div id="loginFormArea">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label for="adminPass">Password Admin</label>
+                    <input type="password" id="adminPass" placeholder="Masukkan password admin...">
+                </div>
+
+                <label>Verifikasi Keamanan</label>
+                <div class="slider-container" id="sliderContainer">
+                    <div id="sliderThumb">➔</div>
+                    <span id="sliderText">Geser ke kanan untuk verifikasi</span>
+                </div>
+
+                <button type="button" id="adminLoginBtn" style="background-color: #333;" disabled>Masuk Admin</button>
+            </div>
+
+            <!-- Dashboard Admin Setelah Login Berhasil -->
+            <div class="admin-sub-section" id="adminDashboard">
+                <p style="font-size: 0.8rem; font-weight: bold; color: #008855; margin-top: 0;">✓ Login Admin Berhasil</p>
+                <p style="font-size: 0.8rem; color: #555;">Sistem terhubung dengan backend LKEI 2027.</p>
+            </div>
+        </div>
+
+        <!-- Info Versi Tersembunyi (Footer) -->
+        <div style="margin-top: 20px; text-align: center; font-size: 10px; color: #777;">
+            System Core v18.2 (Integrated & Clean)
+        </div>
     </div>
-  </div>
-</div>
 
-<nav class="dock">
-  <button class="db act" data-p="form">
-    <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2z"/><polyline points="9 10 12 13 15 10"/><line x1="12" y1="3" x2="12" y2="13"/></svg>
-    <span>form</span>
-  </button>
-  <button class="db" data-p="rekap">
-    <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-    <span>rekap</span>
-  </button>
-  <button class="db" data-p="admin">
-    <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    <span>admin</span>
-  </button>
-</nav>
+    <script>
+        console.log("%c [LKEI System] %c Version: v18.2 ", "background: #111; color: #00ffcc; padding: 3px;", "background: #333; color: #fff; padding: 3px;");
 
-<div class="mo" id="mo">
-  <div class="mc">
-    <div style="font-size:1.8rem">✅</div>
-    <div style="font-weight:700;font-size:.9rem;margin-top:4px;text-transform:uppercase">presensi berhasil!</div>
-    <div class="mrf" id="mR">LKEI-XXXX</div><br>
-    <button class="btn" id="mC"><span>tutup</span></button>
-  </div>
-</div>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
 
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
-  setTimeout(()=>{document.getElementById("brandLoader").classList.add("hide");}, 400);
+        const islamicQuotes = [
+            "\"Ilmu itu bukan yang dihafal, tapi yang memberi manfaat.\" — Imam Syafii",
+            "\"Kesabaran itu seperti namanya, pahit rasanya tapi buahnya lebih manis dari madu.\" — Ali bin Abi Thalib",
+            "\"Barang siapa yang bersungguh-sungguh, maka dia akan mendapatkan kesuksesan.\" — Peribahasa Arab",
+            "\"Hiduplah untuk memberi, bukan untuk menerima.\" — Buya Hamka",
+            "\"Orang berilmu tahu kebodohannya, sementara orang bodoh mengira dirinya berilmu.\" — Ibnu Sina",
+            "\"Mulailah dari diri sendiri, mulailah dari hal yang kecil, dan mulailah dari sekarang.\" — Abdullah Gymnastiar"
+        ];
 
-  // Link Web App Google Apps Script terbaru yang terintegrasi
-  const apiUrl="https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
-  const ASK="lkei_admin_v8";
-  const KEY_ACTIVE_KEG="lkei_active_kegiatan_list";
+        function getDailyQuote() {
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+            return islamicQuotes[dayOfYear % islamicQuotes.length];
+        }
 
-  function getDefaultKegiatan(){
-    return "SEMINAR-ISLAM, RAPAT-KERJA-2027";
-  }
+        let charIndex = 0;
+        const currentQuote = getDailyQuote();
+        const quoteElement = document.getElementById('quoteText');
 
-  function getKegiatanList(){
-    const raw = localStorage.getItem(KEY_ACTIVE_KEG) || getDefaultKegiatan();
-    return raw.split(",").map(s=>s.trim()).filter(Boolean);
-  }
+        function typeWriter() {
+            if (charIndex < currentQuote.length) {
+                quoteElement.textContent += currentQuote.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 35);
+            }
+        }
 
-  function populateDropdowns(){
-    const list = getKegiatanList();
-    const opts = list.map(k=>`<option value="${k}">${k}</option>`).join("");
-    
-    document.getElementById("kegSelect").innerHTML = opts || `<option value="">belum ada kegiatan</option>`;
-    document.getElementById("rKegSelect").innerHTML = `<option value="">pilih kegiatan...</option>` + opts;
-    document.getElementById("adminViewKegSelect").innerHTML = `<option value="">pilih kegiatan...</option>` + opts;
-    
-    const adminInput = document.getElementById("adminKegInput");
-    if(adminInput && document.activeElement !== adminInput) {
-      adminInput.value = localStorage.getItem(KEY_ACTIVE_KEG) || getDefaultKegiatan();
-    }
-  }
-  populateDropdowns();
+        window.addEventListener('DOMContentLoaded', () => {
+            typeWriter();
+        });
 
-  const thm=document.getElementById("thm");
-  if(localStorage.getItem("lkei_th")==="d"){document.body.classList.add("dark");thm.textContent="☀";}
-  thm.onclick=()=>{const d=document.body.classList.toggle("dark");localStorage.setItem("lkei_th",d?"d":"l");thm.textContent=d?"☀":"◐";};
+        function playSound(type) {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
 
-  const vF=document.getElementById("vForm"),vR=document.getElementById("vRekap"),vA=document.getElementById("vAdmin");
-  const dbs=document.querySelectorAll(".db");
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
 
-  function go(p){
-    [vF,vR,vA].forEach(v=>v.classList.remove("on"));
-    if(p==="form"){vF.classList.add("on");populateDropdowns();}
-    else if(p==="rekap"){vR.classList.add("on");populateDropdowns();}
-    else if(p==="admin"){vA.classList.add("on");renderAdmin();}
-    
-    dbs.forEach(b=>{
-      if(b.dataset.p===p) b.classList.add("act");
-      else b.classList.remove("act");
-    });
-    window.scrollTo(0,0);
-  }
+                if (type === 'success') {
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(440, audioCtx.currentTime); 
+                    oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08); 
+                    
+                    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                    
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 0.2);
+                } else {
+                    oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    oscillator.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
+                    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 0.35);
+                }
+            } catch (e) {}
+        }
 
-  dbs.forEach(b=>b.onclick=()=>go(b.dataset.p));
+        function showNotification(message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
 
-  function notify(msg){
-    const c=document.getElementById("tcst");
-    c.innerHTML=`<div class="tst">${msg}</div>`;
-    setTimeout(()=>c.innerHTML="",1800);
-  }
+            toastMsg.textContent = message;
+            toast.className = ''; 
 
-  document.getElementById("saveKegBtn").onclick=()=>{
-    const val=document.getElementById("adminKegInput").value.trim();
-    if(!val){notify("masukkan minimal satu kegiatan!");return;}
-    localStorage.setItem(KEY_ACTIVE_KEG, val);
-    populateDropdowns();
-    notify("daftar kegiatan disimpan!");
-    loadAdminData();
-  };
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.textContent = '✓';
+                playSound('success');
+            } else {
+                toast.classList.add('toast-error');
+                toastIcon.textContent = '✕';
+                playSound('error');
+            }
 
-  const fAb=document.getElementById("fAbsen");
-  fAb.onsubmit=async e=>{
-    e.preventDefault();
-    const keg=document.getElementById("kegSelect").value;
-    const nama=document.getElementById("nIn").value.trim();
-    if(!keg){notify("pilih kegiatan terlebih dahulu!");return;}
-    if(!nama){notify("isi nama lengkap dulu!");return;}
-    
-    try{
-      const r=await fetch(apiUrl,{method:"POST",body:JSON.stringify({
-        action:"submitAbsensi",kegiatan:keg,nama,peran:document.getElementById("pSel").value,
-        nim:document.getElementById("nimIn").value.trim(),telp:document.getElementById("tIn").value.trim(),
-        keterangan:document.getElementById("kIn").value.trim()
-      })});
-      const d=await r.json();
-      if(d.ok){
-        document.getElementById("mR").textContent=d.refId;
-        document.getElementById("mo").classList.add("on");
-        document.getElementById("nIn").value="";
-        document.getElementById("nimIn").value="";
-        document.getElementById("tIn").value="";
-        document.getElementById("kIn").value="";
-      }else{notify(d.message||"gagal");}
-    }catch(err){notify("kesalahan jaringan");console.error(err);}
-  };
-  document.getElementById("mC").onclick=()=>document.getElementById("mo").classList.remove("on");
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3500);
+        }
 
-  async function loadRekap(){
-    const keg=document.getElementById("rKegSelect").value;
-    const rBody=document.getElementById("rBody");
-    if(!keg){rBody.innerHTML=`<tr><td colspan="4" class="empty">pilih kegiatan terlebih dahulu.</td></tr>`;return;}
-    try{
-      const r=await fetch(`${apiUrl}?action=rekap&kegiatan=${encodeURIComponent(keg)}`);
-      const d=await r.json();
-      const rows=d.rows||[];
-      document.getElementById("stTot").textContent=rows.length;
-      document.getElementById("stPes").textContent=rows.filter(x=>x.peran!=="Panitia").length;
-      document.getElementById("stPan").textContent=rows.filter(x=>x.peran==="Panitia").length;
-      rBody.innerHTML=rows.length?rows.map(r=>`<tr><td>${r.waktu}</td><td><b>${r.nama}</b></td><td><span class="bp ${r.peran.toLowerCase()}">${r.peran}</span></td><td><span class="brf">${r.refId}</span></td></tr>`).join(""):`<tr><td colspan="4" class="empty">belum ada data untuk kegiatan ini.</td></tr>`;
-    }catch{rBody.innerHTML=`<tr><td colspan="4" class="empty">gagal memuat data.</td></tr>`;}
-  }
-  document.getElementById("rRef").onclick=loadRekap;
-  document.getElementById("rKegSelect").onchange=loadRekap;
+        // Klik Logo 3x untuk buka Panel Admin
+        let logoClicks = 0;
+        let clickTimer = null;
+        const secretLogo = document.getElementById('secretLogo');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdminBtn = document.getElementById('closeAdminBtn');
 
-  const aGate=document.getElementById("aGate"),aPanel=document.getElementById("aPanel"),aBody=document.getElementById("aBody");
-  const getCr=()=>{try{return JSON.parse(sessionStorage.getItem(ASK));}catch{return null;}};
-  
-  function renderAdmin(){
-    const c=getCr(),ok=!!(c?.username&&c?.password);
-    aGate.style.display=ok?"none":"block";
-    aPanel.style.display=ok?"block":"none";
-    if(ok){
-      populateDropdowns();
-      loadAdminData();
-    }
-  }
+        secretLogo.addEventListener('click', () => {
+            logoClicks++;
+            if (clickTimer) clearTimeout(clickTimer);
 
-  document.getElementById("aLForm").onsubmit=async e=>{
-    e.preventDefault();
-    const u=document.getElementById("aU").value.trim(),p=document.getElementById("aP").value;
-    try{
-      const r=await fetch(apiUrl,{method:"POST",body:JSON.stringify({action:"adminLogin",username:u,password:p})});
-      const d=await r.json();
-      if(d.ok){
-        sessionStorage.setItem(ASK,JSON.stringify({username:u,password:p}));
-        renderAdmin();
-        notify("login sukses");
-      }else{notify("login salah");}
-    }catch{notify("gagal koneksi");}
-  };
+            if (logoClicks >= 3) {
+                adminPanel.style.display = 'block';
+                showNotification("Mode Admin Dibuka", "success");
+                logoClicks = 0;
+            } else {
+                clickTimer = setTimeout(() => { logoClicks = 0; }, 600);
+            }
+        });
 
-  document.getElementById("aOut").onclick=()=>{sessionStorage.removeItem(ASK);renderAdmin();};
+        closeAdminBtn.addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+        });
 
-  async function loadAdminData(){
-    const c=getCr(),keg=document.getElementById("adminViewKegSelect").value;
-    if(!keg){aBody.innerHTML=`<tr><td colspan="4" class="empty">pilih kegiatan pada dropdown di atas.</td></tr>`;return;}
-    try{
-      const r=await fetch(apiUrl,{method:"POST",body:JSON.stringify({action:"adminRekap",username:c.username,password:c.password,kegiatan:keg})});
-      const d=await r.json();
-      const rows=d.rows||[];
-      aBody.innerHTML=rows.length?rows.map(r=>`<tr><td><b>${r.nama}</b></td><td><span class="bp ${r.peran.toLowerCase()}">${r.peran}</span></td><td><span class="brf">${r.refId}</span></td><td><button class="del" data-r="${r.refId}">hapus</button></td></tr>`).join(""):`<tr><td colspan="4" class="empty">kosong.</td></tr>`;
-    }catch{aBody.innerHTML=`<tr><td colspan="4" class="empty">gagal memuat.</td></tr>`;}
-  }
-  document.getElementById("bRef").onclick=loadAdminData;
-  document.getElementById("adminViewKegSelect").onchange=loadAdminData;
-  
-  aBody.onclick=async e=>{
-    const btn=e.target.closest("button[data-r]");if(!btn)return;
-    if(!confirm("hapus data?"))return;
-    const c=getCr(),keg=document.getElementById("adminViewKegSelect").value;
-    try{
-      await fetch(apiUrl,{method:"POST",body:JSON.stringify({action:"hapusEntri",username:c.username,password:c.password,kegiatan:keg,refId:btn.dataset.r})});
-      loadAdminData();
-      notify("terhapus");
-    }catch{notify("gagal hapus");}
-  };
-});
-</script>
+        // Submit Form Absensi Peserta
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            
+            submitBtn.style.display = 'none';
+            loading.style.display = 'block';
+
+            const payload = {
+                action: "submitAbsensi",
+                nama: document.getElementById('nama').value,
+                nim: document.getElementById('nim').value,
+                kegiatan: document.getElementById('kegiatan').value,
+                peran: document.getElementById('peran').value,
+                telp: document.getElementById('telp').value || "-",
+                keterangan: document.getElementById('keterangan').value || "Hadir"
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.ok) {
+                    showNotification("Kehadiran berhasil dicatat! Ref: " + data.refId, "success");
+                    document.getElementById('attendanceForm').reset();
+                } else {
+                    showNotification("Gagal: " + (data.message || "Kesalahan server"), "error");
+                }
+            })
+            .catch(error => {
+                showNotification("Gagal mengirim data ke server!", "error");
+            })
+            .finally(() => {
+                submitBtn.style.display = 'block';
+                loading.style.display = 'none';
+            });
+        });
+
+        // Slider Verifikasi Anti-Bot
+        let isVerified = false;
+        const sliderThumb = document.getElementById('sliderThumb');
+        const sliderContainer = document.getElementById('sliderContainer');
+        const sliderText = document.getElementById('sliderText');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+
+        let isDragging = false;
+        let startX = 0;
+
+        sliderThumb.addEventListener('mousedown', (e) => {
+            if (isVerified) return;
+            isDragging = true;
+            startX = e.clientX - sliderThumb.offsetLeft;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || isVerified) return;
+            let moveX = e.clientX - startX;
+            let maxMove = sliderContainer.clientWidth - sliderThumb.clientWidth;
+
+            if (moveX < 0) moveX = 0;
+            if (moveX > maxMove) moveX = maxMove;
+
+            sliderThumb.style.left = moveX + 'px';
+
+            if (moveX >= maxMove * 0.9) {
+                isVerified = true;
+                isDragging = false;
+                sliderThumb.style.left = maxMove + 'px';
+                sliderContainer.classList.add('verified');
+                sliderText.textContent = 'Verifikasi Berhasil ✓';
+                adminLoginBtn.removeAttribute('disabled');
+                playSound('success');
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isVerified && isDragging) {
+                isDragging = false;
+                sliderThumb.style.left = '0px';
+            }
+        });
+
+        // Login Admin
+        adminLoginBtn.addEventListener('click', function() {
+            const pass = document.getElementById('adminPass').value;
+
+            if (!isVerified) {
+                showNotification("Geser slider verifikasi terlebih dahulu!", "error");
+                return;
+            }
+
+            if (!pass) {
+                showNotification("Masukkan password admin!", "error");
+                return;
+            }
+
+            const loginPayload = {
+                action: "adminLogin",
+                username: "admin",
+                password: pass
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(loginPayload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.ok) {
+                    showNotification("Login Admin Berhasil!", "success");
+                    localStorage.setItem("isAdminLoggedIn", "true");
+                    
+                    document.getElementById('loginFormArea').style.display = 'none';
+                    document.getElementById('adminDashboard').style.display = 'block';
+                } else {
+                    showNotification("Password Admin Salah!", "error");
+                    isVerified = false;
+                    sliderContainer.classList.remove('verified');
+                    sliderThumb.style.left = '0px';
+                    sliderText.textContent = 'Geser ke kanan untuk verifikasi';
+                    adminLoginBtn.setAttribute('disabled', 'true');
+                    document.getElementById('adminPass').value = '';
+                }
+            })
+            .catch(() => {
+                showNotification("Terjadi kesalahan koneksi!", "error");
+            });
+        });
+    </script>
 </body>
 </html>
