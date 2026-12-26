@@ -54,11 +54,6 @@ textarea{min-height:58px;resize:vertical}
 .btn-sm:active{transform:translate(2px,2px);box-shadow:none}
 .lbl{font-family:'JetBrains Mono',monospace;font-size:.64rem;color:var(--muted);font-weight:700;text-transform:lowercase;margin-bottom:5px}
 .val{font-size:.92rem;font-weight:800;color:var(--text)}
-.cal{display:flex;gap:5px}
-.dc{flex:1;aspect-ratio:1;border:2px solid var(--bd);background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.52rem;color:var(--muted);font-weight:700}
-.dc span{font-size:.74rem;font-weight:800;color:var(--text);margin-top:1px}
-.dc.act{background:var(--acid);color:#000;border-color:var(--bd)}
-.dc.act span{background:#000;color:var(--acid);padding:1px 4px}
 .itop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
 .ititle{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:800;text-transform:lowercase;color:var(--text)}
 .wg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -83,13 +78,84 @@ textarea{min-height:58px;resize:vertical}
 .whm{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:var(--muted)}
 .w-badge-pulse{animation:bpulse .8s ease}
 @keyframes bpulse{0%,100%{transform:scale(1);background:transparent}50%{transform:scale(1.25);background:var(--acid);color:#000;padding:2px 6px;border-radius:2px}}
+
+/* Dynamic Island Prayer Times Card */
+.prayer-card {
+  background: var(--card);
+  border: 2px solid var(--bd);
+  padding: 12px 14px;
+  box-shadow: var(--sh);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.prayer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.prayer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prayer-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: lowercase;
+}
+.prayer-date-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  background: var(--chip);
+  padding: 2px 6px;
+  border: 1px solid var(--bd);
+  text-transform: lowercase;
+}
+.prayer-toggle-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--acid);
+  color: #000;
+  border: 2px solid var(--bd);
+  padding: 2px 8px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--bd);
+}
+.prayer-toggle-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.prayer-body {
+  margin-top: 10px;
+  max-height: 200px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin 0.3s ease;
+}
+.prayer-card.minimized .prayer-body {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+.prayer-card.minimized {
+  padding: 8px 14px;
+  background: var(--chip);
+  transform: scale(0.98);
+}
 .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .pi{background:var(--chip);border:2px solid var(--bd);padding:7px 2px;text-align:center;position:relative}
 .pn{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:var(--muted);font-weight:700;text-transform:lowercase}
 .pt{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:800;margin-top:2px}
 .pi.nr{background:var(--acid);color:#000}
 .pi.nr .pn,.pi.nr .pt{color:#000}
-.pcd{margin-top:10px;padding:8px;background:var(--chip);border:2px dashed var(--bd);font-family:'JetBrains Mono',monospace;font-size:.68rem;text-align:center;color:var(--text);font-weight:700}
+.pcd{margin-top:8px;padding:7px;background:var(--card);border:2px dashed var(--bd);font-family:'JetBrains Mono',monospace;font-size:.66rem;text-align:center;color:var(--text);font-weight:700}
+
 .banner-card{display:none;background:var(--grad);color:#fff;position:relative;overflow:hidden}
 .banner-card.show{display:block}
 .banner-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
@@ -131,9 +197,6 @@ textarea{min-height:58px;resize:vertical}
   color: var(--text);
   line-height: 1;
   text-transform: lowercase;
-}
-.lock-time-row span {
-  display: inline-block;
 }
 
 /* countdown timer card style */
@@ -180,7 +243,7 @@ td{padding:9px;border-top:1px solid var(--bd)}
 .msg.ok{display:block;background:var(--okbg);color:var(--green)}
 .msg.er{display:block;background:var(--redbg);color:var(--red)}
 
-/* Floating Dock dengan Ikon Interaktif */
+/* Floating Dock dengan Navigasi Ikon SVG */
 .dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:420px;background:var(--card);border:2px solid var(--bd);padding:6px;display:flex;gap:8px;box-shadow:var(--sh2);z-index:99;border-radius:6px}
 .db{flex:1;border:2px solid transparent;background:transparent;padding:8px 4px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:.65rem;text-transform:lowercase;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:4px;transition:transform .15s ease,background .15s ease}
 .db-icon{width:18px;height:18px;stroke:currentColor;transition:transform .2s ease}
@@ -233,10 +296,31 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
         </div>
       </section>
 
+      <!-- Collapsible Prayer Times Card with Dynamic Island Animation (Moved right below clock) -->
+      <section class="card span3 prayer-card" id="prayerCard">
+        <div class="prayer-header" id="prayerHeader">
+          <div class="prayer-title-wrap">
+            <span class="prayer-title">sholat samarinda</span>
+            <span class="prayer-date-badge" id="pDate">wita</span>
+          </div>
+          <button class="prayer-toggle-btn" id="prayerToggleBtn">minimize</button>
+        </div>
+        <div class="prayer-body" id="prayerBody">
+          <div class="pg" style="margin-top:8px">
+            <div class="pi" data-p="Subuh"><div class="pn">subuh</div><div class="pt" id="pSubuh">04:45</div></div>
+            <div class="pi" data-p="Dzuhur"><div class="pn">dzuhur</div><div class="pt" id="pDzuhur">12:15</div></div>
+            <div class="pi" data-p="Ashar"><div class="pn">ashar</div><div class="pt" id="pAshar">15:40</div></div>
+            <div class="pi" data-p="Maghrib"><div class="pn">maghrib</div><div class="pt" id="pMaghrib">18:19</div></div>
+            <div class="pi" data-p="Isya"><div class="pn">isya</div><div class="pt" id="pIsya">19:34</div></div>
+          </div>
+          <div class="pcd" id="pCd">⏳ memuat...</div>
+        </div>
+      </section>
+
       <section class="card span2">
         <h3 class="sect">identitas kehadiran</h3>
         <form id="fAbsen" novalidate>
-          <div class="fg"><label>pilih kegiatan</label><select id="kSel"><option value="Absensi_Umum">absensi umum</option></select></div>
+          <div class="fg"><label>pilih kegiatan</label><select id="kSel"><option value="">-- pilih kegiatan --</option></select></div>
           <div class="fg"><label>peran</label><select id="pSel"><option value="Peserta">peserta</option><option value="Panitia">panitia</option></select></div>
           <div class="fg"><label>nama lengkap</label><input id="nIn" type="text" placeholder="contoh: budi santoso" required></div>
           <div class="fg"><label>nim / id <span class="opt">(opsional)</span></label><input id="nimIn" type="text" placeholder="202101001"></div>
@@ -256,18 +340,7 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
         </div>
       </section>
 
-      <section class="card">
-        <div class="lbl">jadwal minggu ini</div>
-        <div class="cal">
-          <div class="dc">rab<span>23</span></div>
-          <div class="dc">kam<span>24</span></div>
-          <div class="dc act">jum<span>25</span></div>
-          <div class="dc">sab<span>26</span></div>
-          <div class="dc">min<span>27</span></div>
-        </div>
-      </section>
-
-      <section class="card span2">
+      <section class="card span3">
         <div class="itop">
           <div>
             <div class="ititle">cuaca kaltim</div>
@@ -280,21 +353,6 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
           <span id="wLive">live</span>
           <span id="wBadge">1/2</span>
         </div>
-      </section>
-
-      <section class="card">
-        <div class="itop">
-          <div class="ititle">sholat samarinda</div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)" id="pDate">wita</span>
-        </div>
-        <div class="pg">
-          <div class="pi" data-p="Subuh"><div class="pn">subuh</div><div class="pt" id="pSubuh">04:45</div></div>
-          <div class="pi" data-p="Dzuhur"><div class="pn">dzuhur</div><div class="pt" id="pDzuhur">12:15</div></div>
-          <div class="pi" data-p="Ashar"><div class="pn">ashar</div><div class="pt" id="pAshar">15:40</div></div>
-          <div class="pi" data-p="Maghrib"><div class="pn">maghrib</div><div class="pt" id="pMaghrib">18:19</div></div>
-          <div class="pi" data-p="Isya"><div class="pn">isya</div><div class="pt" id="pIsya">19:34</div></div>
-        </div>
-        <div class="pcd" id="pCd">⏳ memuat...</div>
       </section>
 
       <section class="card banner-card span3" id="bannerCard">
@@ -357,7 +415,7 @@ body.dark .tst{background:#f2f0e9;color:#111;border-color:#111;box-shadow:0 6px 
             <button class="btn-sm" id="aOut" style="background:var(--redbg);color:var(--red)">keluar</button>
           </div>
           <form id="aKForm">
-            <div class="fg"><label>nama kegiatan</label><input id="kKeg" type="text" value="Absensi_Umum" required></div>
+            <div class="fg"><label>nama kegiatan</label><input id="kKeg" type="text" placeholder="contoh: seminar_ekonomi_2027" required></div>
             <div class="fg"><label>status sesi manual</label><select id="kStat"><option value="BUKA">buka (aktif)</option><option value="TUTUP">tutup (selesai)</option></select></div>
             <div class="fg"><label>waktu buka otomatis <span class="opt">(opsional, jauh hari)</span></label><input id="kOpenAt" type="datetime-local"></div>
             <div class="fg"><label>waktu tutup otomatis <span class="opt">(opsional)</span></label><input id="kCloseAt" type="datetime-local"></div>
@@ -541,7 +599,14 @@ function setupCurtainObserver(){
   curtainObserver.observe(curtainWrap);
 }
 function renderBanner(keg){
-  const label=String(keg||"Absensi_Umum").replace(/_/g," ");
+  if(!keg){
+    bannerCard.classList.remove("show");
+    curtainWrap.classList.remove("in-view");
+    bImg.src="";
+    if(curtainObserver)curtainObserver.disconnect();
+    return;
+  }
+  const label=String(keg).replace(/_/g," ");
   bJudul.textContent="daftar hadir: "+label;
   const url=getPosterFor(keg);
   if(url){
@@ -650,6 +715,22 @@ async function loadP(force){
 setInterval(updP,10000);
 setInterval(()=>{if(tWita()!==pDate)loadP(true);},300000);
 
+// Dynamic Island Minimize/Maximize Toggle for Prayer Card
+const prayerCard=document.getElementById("prayerCard");
+const prayerToggleBtn=document.getElementById("prayerToggleBtn");
+const prayerHeader=document.getElementById("prayerHeader");
+function togglePrayerCard(){
+  const isMin=prayerCard.classList.toggle("minimized");
+  prayerToggleBtn.textContent=isMin?"expand":"minimize";
+  localStorage.setItem("lkei_prayer_min",isMin?"1":"0");
+}
+prayerToggleBtn.onclick=(e)=>{e.stopPropagation();togglePrayerCard();};
+prayerHeader.onclick=()=>togglePrayerCard();
+if(localStorage.getItem("lkei_prayer_min")==="1"){
+  prayerCard.classList.add("minimized");
+  prayerToggleBtn.textContent="expand";
+}
+
 // Update lockscreen depth clock & date (WITA)
 function updateLockClock(){
   const now = new Date();
@@ -673,29 +754,50 @@ function getScheduleMap(){
 }
 function saveScheduleFor(keg, openAt, closeAt){
   const m=getScheduleMap();
+  if(!keg) return;
   m[keg]={openAt: openAt||"", closeAt: closeAt||""};
   localStorage.setItem(TSK, JSON.stringify(m));
 }
 function getScheduleFor(keg){
+  if(!keg) return {openAt:"", closeAt:""};
   return getScheduleMap()[keg]||{openAt:"", closeAt:""};
 }
 
 const kSel=document.getElementById("kSel"),pSel=document.getElementById("pSel");
 const qp=new URLSearchParams(location.search);
+
 function setKeg(n){
-  const b=String(n||"Absensi_Umum").trim(),lb=b.replace(/_/g," ").toLowerCase();
+  const b=String(n||"").trim();
+  if(!b){
+    kSel.innerHTML=`<option value="">-- pilih kegiatan --</option>`;
+    kSel.value="";
+    renderBanner("");
+    checkScheduleAndCountdown("");
+    return;
+  }
+  const lb=b.replace(/_/g," ").toLowerCase();
   kSel.innerHTML=`<option value="${esc(b)}">${esc(lb)}</option>`;
   kSel.value=b;
   renderBanner(b);
   checkScheduleAndCountdown(b);
 }
-setKeg(qp.get("kegiatan")||localStorage.getItem(KSK)||"Absensi_Umum");
+
+const initialKeg=qp.get("kegiatan")||localStorage.getItem(KSK)||"";
+setKeg(initialKeg);
 if(qp.get("peran"))pSel.value=qp.get("peran");
 
 const sb=document.getElementById("sb"),sTxt=document.getElementById("sTxt"),sBtn=document.getElementById("sBtn");
 const countdownBox=document.getElementById("countdownBox"),cdTitle=document.getElementById("cdTitle"),cdVal=document.getElementById("cdVal");
 
 function checkScheduleAndCountdown(keg){
+  if(!keg){
+    sb.textContent="kosong"; sb.classList.add("closed");
+    sTxt.textContent="pilih kegiatan dulu";
+    sBtn.disabled=true; sBtn.querySelector("span:last-child").textContent="pilih kegiatan";
+    countdownBox.style.display="none";
+    return;
+  }
+
   const sch=getScheduleFor(keg);
   const now=new Date().getTime();
   const openTime=sch.openAt?new Date(sch.openAt).getTime():0;
@@ -748,6 +850,7 @@ function checkScheduleAndCountdown(keg){
 }
 
 async function cekSt(){
+  if(!kSel.value) return;
   try{
     const r=await fetch(`${apiUrl}?action=status&t=${Date.now()}`);
     const d=await r.json();if(!d.ok)return;
@@ -758,17 +861,19 @@ async function cekSt(){
     const ok=s==="buka";sBtn.disabled=!ok;sBtn.querySelector("span:last-child").textContent=ok?"kirim absensi":"sesi ditutup";
   }catch{}
 }
-setInterval(()=>{checkScheduleAndCountdown(kSel.value);},1000);
+setInterval(()=>{if(kSel.value) checkScheduleAndCountdown(kSel.value);},1000);
 
 const fAb=document.getElementById("fAbsen"),aBox=document.getElementById("aBox");
 fAb.onsubmit=async e=>{
   e.preventDefault();
+  const kegVal=kSel.value.trim();
+  if(!kegVal){notify("pilih atau masukkan nama kegiatan terlebih dahulu!","er");kSel.focus();return;}
   const nama=document.getElementById("nIn").value.trim();
   if(!nama){notify("nama lengkap wajib diisi!","er");document.getElementById("nIn").focus();return;}
   sBtn.disabled=true;sBtn.classList.add("load");sBtn.querySelector("span:last-child").textContent="mengirim...";aBox.className="msg";
   try{
     const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
-      action:"submitAbsensi",kegiatan:kSel.value,nama,peran:pSel.value,
+      action:"submitAbsensi",kegiatan:kegVal,nama,peran:pSel.value,
       nim:document.getElementById("nimIn").value.trim(),
       telp:document.getElementById("tIn").value.trim(),
       keterangan:document.getElementById("kIn").value.trim(),fotoBase64:""
@@ -778,7 +883,7 @@ fAb.onsubmit=async e=>{
       notify("absensi terkirim • "+d.refId,"ok");
       document.getElementById("mR").textContent=d.refId;
       document.getElementById("mo").classList.add("on");
-      fAb.reset();setKeg(kSel.value);pSel.value="Peserta";
+      fAb.reset();setKeg(kegVal);pSel.value="Peserta";
     }else{
       notify(d.message||"gagal mengirim absensi","er");
       aBox.className="msg er";aBox.textContent=d.message||"gagal.";
@@ -819,6 +924,11 @@ function updS(rows){
   const n=new Date();document.getElementById("stUpd").textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
 }
 async function loadRekap(){
+  if(!kSel.value){
+    rBody.innerHTML=`<tr><td colspan="4" class="empty">pilih kegiatan terlebih dahulu di menu form.</td></tr>`;
+    updShEmpty();
+    return;
+  }
   rBody.innerHTML=`<tr><td colspan="4" class="empty">memuat...</td></tr>`;
   try{
     const r=await fetch(`${apiUrl}?action=rekap&kegiatan=${encodeURIComponent(kSel.value)}&t=${Date.now()}`);
@@ -826,6 +936,12 @@ async function loadRekap(){
     rowsR=Array.isArray(d.rows)?d.rows:[];
     updS(rowsR);drawR(rowsR);
   }catch{rBody.innerHTML=`<tr><td colspan="4" class="empty">gagal memuat.</td></tr>`;}
+}
+function updShEmpty(){
+  document.getElementById("stTot").textContent="0";
+  document.getElementById("stPes").textContent="0";
+  document.getElementById("stPan").textContent="0";
+  document.getElementById("stUpd").textContent="--:--";
 }
 document.getElementById("rRef").onclick=()=>{loadRekap();notify("rekap diperbarui","up");};
 document.querySelectorAll(".btn-sm[data-f]").forEach(b=>b.onclick=()=>{
@@ -845,11 +961,18 @@ function renderAdmin(){
   aGate.style.display=ok?"none":"block";
   aPanel.style.display=ok?"block":"none";
   if(ok){
-    kKeg.value=localStorage.getItem(KSK)||"Absensi_Umum";
-    const sch=getScheduleFor(kKeg.value);
+    const currentActiveKeg=localStorage.getItem(KSK)||"";
+    kKeg.value=currentActiveKeg;
+    const sch=getScheduleFor(currentActiveKeg);
     kOpenAt.value=sch.openAt;
     kCloseAt.value=sch.closeAt;
-    loadAdmin();
+    if(currentActiveKeg) loadAdmin();
+    else{
+      aBody.innerHTML=`<tr><td colspan="4" class="empty">masukkan nama kegiatan terlebih dahulu.</td></tr>`;
+      document.getElementById("aTot").textContent="0";
+      document.getElementById("aPes").textContent="0";
+      document.getElementById("aPan").textContent="0";
+    }
   }
 }
 document.getElementById("aLForm").onsubmit=async e=>{
@@ -873,7 +996,8 @@ document.getElementById("aOut").onclick=()=>{sessionStorage.removeItem(ASK);rend
 
 document.getElementById("pIn").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
-  const kg=kKeg.value.trim()||"Absensi_Umum";
+  const kg=kKeg.value.trim();
+  if(!kg){notify("isi nama kegiatan terlebih dahulu!","er");kKeg.focus();return;}
   const rd=new FileReader();
   rd.onload=ev=>{
     try{
@@ -887,7 +1011,8 @@ document.getElementById("pIn").onchange=e=>{
   rd.readAsDataURL(f);
 };
 document.getElementById("pDel").onclick=()=>{
-  const kg=kKeg.value.trim()||"Absensi_Umum";
+  const kg=kKeg.value.trim();
+  if(!kg)return;
   savePosterFor(kg,"");
   renderBanner(kSel.value);
   notify("poster "+kg.replace(/_/g," ").toLowerCase()+" dihapus","up");
@@ -895,9 +1020,13 @@ document.getElementById("pDel").onclick=()=>{
 
 document.getElementById("aKForm").onsubmit=async e=>{
   e.preventDefault();const c=getCr();if(!c)return;
-  const kg=kKeg.value.trim()||"Absensi_Umum",st=kStat.value,bx=document.getElementById("kAlt");
+  const kg=kKeg.value.trim();
+  if(!kg){notify("nama kegiatan tidak boleh kosong!","er");kKeg.focus();return;}
+  const st=kStat.value,bx=document.getElementById("kAlt");
+  
   localStorage.setItem(KSK,kg);
   saveScheduleFor(kg, kOpenAt.value, kCloseAt.value);
+  setKeg(kg);
 
   try{
     const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"simpanKonfigurasi",username:c.username,password:c.password,kegiatan:kg,status:st})});
@@ -905,7 +1034,7 @@ document.getElementById("aKForm").onsubmit=async e=>{
     if(d.ok){
       notify("konfigurasi & jadwal disimpan","ok");
       bx.className="msg ok";bx.textContent="tersimpan dengan sukses.";
-      setKeg(kg);loadAdmin();
+      loadAdmin();
     }else{
       notify(d.message||"gagal menyimpan","er");
       bx.className="msg er";bx.textContent=d.message||"gagal.";
@@ -921,9 +1050,14 @@ kKeg.onchange=()=>{
 
 async function loadAdmin(){
   const c=getCr();if(!c)return;
+  const kg=kKeg.value.trim();
+  if(!kg){
+    aBody.innerHTML=`<tr><td colspan="4" class="empty">masukkan nama kegiatan terlebih dahulu.</td></tr>`;
+    return;
+  }
   aBody.innerHTML=`<tr><td colspan="4" class="empty">memuat...</td></tr>`;
   try{
-    const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"adminRekap",username:c.username,password:c.password,kegiatan:kKeg.value})});
+    const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"adminRekap",username:c.username,password:c.password,kegiatan:kg})});
     const d=await r.json(),rows=d.rows||[],tot=rows.length,pes=rows.filter(x=>String(x.peran||"").toLowerCase()!=="panitia").length;
     document.getElementById("aTot").textContent=tot;
     document.getElementById("aPes").textContent=pes;
@@ -948,8 +1082,10 @@ aBody.onclick=async e=>{
 };
 document.getElementById("bCsv").onclick=async()=>{
   const c=getCr();if(!c)return;
+  const kg=kKeg.value.trim();
+  if(!kg){notify("pilih kegiatan terlebih dahulu","er");return;}
   try{
-    const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"adminRekap",username:c.username,password:c.password,kegiatan:kKeg.value})});
+    const r=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"adminRekap",username:c.username,password:c.password,kegiatan:kg})});
     const d=await r.json();
     if(!d.rows?.length){notify("tidak ada data untuk diexport","er");return;}
     const csv="\uFEFF"+["waktu,nama,peran,ref id",...d.rows.map(x=>[x.waktu,x.nama,x.peran,x.refId].map(v=>`"${String(v||"-").replace(/"/g,'""')}"`).join(","))].join("\n");
@@ -957,14 +1093,15 @@ document.getElementById("bCsv").onclick=async()=>{
     const blobUrl=window.URL.createObjectURL(blob);
     const a=document.createElement("a");
     a.href=blobUrl;
-    a.download="lkei_"+kKeg.value+".csv";
+    a.download="lkei_"+kg+".csv";
     a.click();
     window.URL.revokeObjectURL(blobUrl);
     notify("csv berhasil diunduh","up");
   }catch{notify("gagal export csv","er");}
 };
 document.getElementById("bQr").onclick=()=>{
-  const kg=kKeg.value.trim()||"Absensi_Umum";
+  const kg=kKeg.value.trim();
+  if(!kg){notify("masukkan nama kegiatan terlebih dahulu di panel admin!","er");return;}
   const base=(location.protocol==="file:"||!location.origin)?apiUrl:(location.origin+location.pathname);
   const url=`${base}?kegiatan=${encodeURIComponent(kg)}&peran=Peserta`;
   try{const q=qrcode(0,"M");q.addData(url);q.make();document.getElementById("qi").src=q.createDataURL(8,0);}
