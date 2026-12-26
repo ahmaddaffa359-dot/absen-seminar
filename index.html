@@ -3,7 +3,7 @@ v<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi Terpusat - Lembaga Kajian Ekonomi Islam 2027</title>
+    <title>Absensi Terpusat - Lembaga Kajian Ekonomi Islam</title>
     <style>
         :root {
             --bg-color: #fcfcfc;
@@ -165,6 +165,7 @@ v<!DOCTYPE html>
             color: #555;
         }
 
+        /* Quote Box dengan Efek Tirai Terbuka ke Atas */
         .quote-box {
             margin-top: 28px;
             padding: 4px 0 4px 14px;
@@ -172,6 +173,24 @@ v<!DOCTYPE html>
             font-size: 0.85rem;
             line-height: 1.5;
             min-height: 70px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .quote-content-wrapper {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .quote-content-wrapper.slide-down {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .quote-content-wrapper.slide-up {
+            transform: translateY(-20px);
+            opacity: 0;
         }
 
         .quote-title {
@@ -398,11 +417,13 @@ v<!DOCTYPE html>
         </form>
 
         <div class="quote-box">
-            <span class="quote-title" id="quoteCategory">// Ensiklopedia Intelektual Islam</span>
-            <div>
-                <span id="quoteText"></span><span class="cursor"></span>
+            <div class="quote-content-wrapper" id="quoteWrapper">
+                <span class="quote-title" id="quoteCategory">// Ensiklopedia Intelektual Islam</span>
+                <div>
+                    <span id="quoteText"></span><span class="cursor"></span>
+                </div>
+                <div id="quoteAuthor"></div>
             </div>
-            <div id="quoteAuthor"></div>
         </div>
 
         <div id="adminPanel">
@@ -572,38 +593,161 @@ v<!DOCTYPE html>
             { quote: "Ketulusan dalam berorganisasi melahirkan kekompakan tim yang luar biasa tangguh.", author: "Ali bin Abi Thalib", category: "// Organisasi & Kerja Sama" },
             { quote: "Kesehatan jasmani ditopang oleh makanan yang halal, bersih, dan bergizi seimbang.", author: "Ibnu Sina", category: "// Kesehatan & Gizi" },
             { quote: "Keadilan hukum berlaku untuk semua kalangan tanpa pandang bulu, kaya maupun miskin.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Hukum" },
-            { quote: "Ilmu yang diamalkan ibarat pohon yang berbuah lebat, memberikan manfaat tiada henti bagi sesama.", author: "Imam Syafii", category: "// Pendidikan & Amal" }
+            { quote: "Ilmu yang diamalkan ibarat pohon yang berbuah lebat, memberikan manfaat tiada henti bagi sesama.", author: "Imam Syafii", category: "// Pendidikan & Amal" },
+            { quote: "Kunci keberhasilan sebuah urusan adalah musyawarah dan keterbukaan dalam menerima pandangan.", author: "Ali bin Abi Thalib", category: "// Birokrasi & Manajemen" },
+            { quote: "Hati yang gundah gelisah akan ditenangkan oleh zikir dan kesadaran diri kepada Sang Pencipta.", author: "Ibnu Athaillah", category: "// Spiritual & Ketenangan" },
+            { quote: "Ilmu astronomi menuntun manusia mengenali ketaturan alam semesta ciptaan Tuhan yang agung.", author: "Al-Battani", category: "// Sains & Astronomi" },
+            { quote: "Kedermawanan seorang pemimpin diukur dari seberapa besar ia memperhatikan kesejahteraan kaum duafa.", author: "Harun al-Rasyid", category: "// Kebijakan & Sosial" },
+            { quote: "Kebahagiaan sejati diraih saat seseorang mampu memberikan manfaat seluas-luasnya bagi sesama.", author: "Imam Al-Ghazali", category: "// Filsafat & Kemanusiaan" },
+            { quote: "Ujian hidup adalah cara Tuhan menempa mental manusia agar menjadi pribadi yang tangguh dan bijaksana.", author: "Sufyan ats-Tsauri", category: "// Motivasi & Keteguhan" },
+            { quote: "Keindahan bahasa dan sastra mencerminkan kehalusan budi pekerti serta kedalaman jiwa penuturnya.", author: "Al-Jahiz", category: "// Sastra & Budaya" },
+            { quote: "Ketepatan dalam mengelola waktu istirahat dan bekerja adalah rahasia vitalitas tubuh yang prima.", author: "Ibnu Sina", category: "// Kesehatan & Kebugaran" },
+            { quote: "Keadilan ekonomi tegak di atas pelarangan riba dan penegakan prinsip bagi hasil yang berkeadilan.", author: "Ibnu Rusyd", category: "// Ekonomi & Syariah" },
+            { quote: "Rendah hati di hadapan kebenaran adalah tanda utama orang yang memiliki kedalaman ilmu.", author: "Imam Syafii", category: "// Pendidikan & Akhlak" },
+            { quote: "Kepemimpinan yang amanah adalah perisai pelindung bagi keutuhan dan kemajuan umat.", author: "Abu Bakar Ash-Shiddiq", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Eksplorasi ilmu bumi dan geografi memperluas wawasan manusia tentang luasnya karunia alam semesta.", author: "Al-Idrisi", category: "// Sains & Geografi" },
+            { quote: "Ketenangan batin adalah benteng pertahanan terbaik dalam menghadapi badai permasalahan hidup.", author: "Hasan al-Bashri", category: "// Psikologi & Jiwa" },
+            { quote: "Kecerdasan emosional memampukan seseorang mengelola konflik dengan kepala dingin dan bijak.", author: "Ali bin Abi Thalib", category: "// Psikologi & Interaksi" },
+            { quote: "Integritas moral seorang pejabat publik jauh lebih berharga daripada fasilitas kemewahan jabatannya.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Integritas" },
+            { quote: "Penggunaan akal secara optimal dalam memahami hukum alam melahirkan kemajuan peradaban.", author: "Ibnu Tufail", category: "// Filsafat & Sains" },
+            { quote: "Kepedulian terhadap kebersihan lingkungan kerja mendatangkan kenyamanan dan produktivitas tinggi.", author: "Jabir bin Hayyan", category: "// Manajemen & Lingkungan" },
+            { quote: "Kekuatan sebuah ikatan persaudaraan terletak pada ketulusan saling mendoakan di dalam kesunyian.", author: "Abu Darda", category: "// Sosial & Persaudaraan" },
+            { quote: "Kesungguhan dalam meneliti fakta ilmiah menyelamatkan ilmu pengetahuan dari selubung mitos.", author: "Al-Biruni", category: "// Sains & Metodologi" },
+            { quote: "Pengeluaran anggaran yang berfokus pada sektor pendidikan adalah investasi terbaik bagi masa depan bangsa.", author: "Al-Mawardi", category: "// Birokrasi & Pendidikan" },
+            { quote: "Kebijaksanaan hidup tercermin dari kemampuan seseorang membedakan antara kebutuhan dan keinginan.", author: "Imam Al-Ghazali", category: "// Keuangan & Gaya Hidup" },
+            { quote: "Kesehatan mental yang stabil menumbuhkan optimisme tinggi dalam menghadapi berbagai rintangan.", author: "Ibnu Qayyim", category: "// Kesehatan Mental" },
+            { quote: "Keadilan sosial tercapai ketika hak-hak kaum marjinal terpenuhi tanpa ada diskriminasi.", author: "Umar bin Khattab", category: "// Hukum & Keadilan" },
+            { quote: "Semangat pantang menyerah adalah kunci utama pembuka pintu kesuksesan yang tertutup rapat.", author: "Ali bin Abi Thalib", category: "// Motivasi & Perjuangan" },
+            { quote: "Ketepatan janji adalah cerminan dari martabat dan kredibilitas kepribadian seorang muslim.", author: "Nabi Muhammad SAW", category: "// Etika & Kepercayaan" },
+            { quote: "Kemajuan ekonomi suatu wilayah ditentukan oleh kelancaran jalur perdagangan dan keamanan pasar.", author: "Ibnu Khaldun", category: "// Ekonomi & Perdagangan" },
+            { quote: "Keseimbangan antara logika berpikir dan kebersihan hati melahirkan keputusan yang adil dan tepat.", author: "Al-Farabi", category: "// Filsafat & Kebijaksanaan" },
+            { quote: "Ketekunan dalam membaca membuka cakrawala pemikiran seluas samudra pengetahuan.", author: "Ibnu Hazm", category: "// Pendidikan & Literasi" },
+            { quote: "Kedermawanan harta tidak akan pernah mengurangi kekayaan, melainkan mendatangkan berkah melimpah.", author: "Ali bin Abi Thalib", category: "// Ekonomi & Filantropi" },
+            { quote: "Kesehatan tubuh terpelihara melalui pola makan yang tidak berlebihan dan olah raga teratur.", author: "Ar-Razi", category: "// Kesehatan & Kebugaran" },
+            { quote: "Kepatuhan terhadap regulasi etika bisnis menjamin keberlangsungan usaha dalam jangka panjang.", author: "Al-Maqrizi", category: "// Kewirausahaan & Bisnis" },
+            { quote: "Kesabaran dalam menghadapi kesulitan adalah tanda kematangan jiwa seseorang.", author: "Imam Syafii", category: "// Psikologi & Karakter" },
+            { quote: "Kecintaan pada ilmu pengetahuan adalah motor penggerak kebangkitan peradaban agung.", author: "Ibnu Khaldun", category: "// Sains & Peradaban" },
+            { quote: "Kepemimpinan yang efektif memadukan ketegasan prinsip dengan kelembutan pendekatan sosial.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Kepemimpinan" },
+            { quote: "Ketenangan jiwa adalah harta karun tersembunyi yang tidak dapat dibeli dengan tumpukan harta.", author: "Ibrahim bin Adham", category: "// Spiritual & Ketenangan" },
+            { quote: "Keadilan distributif dalam pemanfaatan sumber daya alam mencegah monopoli oleh segelintir orang.", author: "Abu Ubaid", category: "// Ekonomi Publik" },
+            { quote: "Kecerdasan tanpa dibarengi akhlak mulia bagaikan pelita di tangan pencuri di malam gelap.", author: "Buya Hamka", category: "// Pendidikan & Moral" },
+            { quote: "Pengelolaan waktu yang disiplin adalah ciri orang-orang yang menghargai anugerah kehidupan.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
+            { quote: "Ketulusan beramal menyelamatkan amal perbuatan dari kesia-siaan di hadapan Sang Pencipta.", author: "Fudhalah bin ‘Ubaid", category: "// Spiritual & Ikhlas" },
+            { quote: "Kesehatan fisik dan ketenangan psikologis adalah dua nikmat terbesar yang sering disyukuri setelah hilang.", author: "Nabi Muhammad SAW", category: "// Kesehatan & Nikmat" },
+            { quote: "Keterbukaan informasi publik dalam pemerintahan mencegah kecurigaan dan membangun kepercayaan rakyat.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Transparansi" },
+            { quote: "Kreativitas inovatif dalam teknologi pangan dan pertanian menjamin ketahanan pangan suatu bangsa.", author: "Al-Jazari", category: "// Sains & Teknologi" },
+            { quote: "Kehormatan sejati diperoleh melalui prestasi kerja nyata dan budi pekerti luhur, bukan keturunan.", author: "Ali bin Abi Thalib", category: "// Sosial & Prestasi" },
+            { quote: "Kebaikan yang disembunyikan dari pandangan manusia adalah bukti ketulusan hati yang murni.", author: "Zunnun al-Misri", category: "// Spiritual & Akhlak" },
+            { quote: "Ketajaman analisis berpikir lahir dari kebiasaan merenungkan tanda-tanda kebesaran ciptaan-Nya.", author: "Al-Kindi", category: "// Filsafat & Intelektual" },
+            { quote: "Keseimbangan pasar ditentukan oleh hukum penawaran dan permintaan yang berjalan secara wajar.", author: "Ibnu Khaldun", category: "// Ekonomi & Pasar" },
+            { quote: "Kesehatan holistik memadukan perawatan fisik, pemeliharaan jiwa, dan kedamaian pikiran.", author: "Ibnu Sina", category: "// Kesehatan & Kedokteran" },
+            { quote: "Kepedulian terhadap nasib kaum dhuafa adalah ukuran keberhasilan moral suatu masyarakat.", author: "Abu Dzar Al-Ghifari", category: "// Sosial & Kemanusiaan" },
+            { quote: "Ketekunan dalam menyelesaikan tugas sekecil apa pun melatih mental menjadi seorang profesional.", author: "Hasan al-Bashri", category: "// Manajemen & Profesional" },
+            { quote: "Keadilan dalam distribusi pendapatan mencegah terjadinya ketimpangan sosial yang ekstrem.", author: "Al-Maqrizi", category: "// Ekonomi Publik" },
+            { quote: "Kecerdasan intelektual tanpa kebijaksanaan moral hanya akan melahirkan kerusakan di muka bumi.", author: "Buya Hamka", category: "// Pendidikan & Moral" },
+            { quote: "Keberanian moral untuk mengatakan kebenaran di hadapan penguasa zalim adalah jihad tertinggi.", author: "Nabi Muhammad SAW", category: "// Birokrasi & Keberanian" },
+            { quote: "Ketenangan pikiran tercapai tatkala seseorang berhenti merisaukan hal-hal di luar kuasa dirinya.", author: "Imam Al-Ghazali", category: "// Psikologi & Ketenangan" },
+            { quote: "Kedisiplinan dalam menuntut ilmu membedakan antara orang yang bersungguh-sungguh dan penikmat angan.", author: "Imam Syafii", category: "// Pendidikan & Akademik" },
+            { quote: "Kedermawanan seorang pemimpin menumbuhkan kecintaan yang mendalam di hati rakyatnya.", author: "Umar bin Abdul Aziz", category: "// Kepemimpinan & Sosial" },
+            { quote: "Kesejahteraan ekonomi tidak akan tercapai tanpa adanya keamanan hukum dan penegakan keadilan.", author: "Al-Mawardi", category: "// Ekonomi & Hukum" },
+            { quote: "Keluasan ilmu seseorang akan terlihat dari kerendahannya dalam menerima kritik yang membangun.", author: "Ibnu Taimiyah", category: "// Intelektual & Karakter" },
+            { quote: "Kesehatan tubuh ditopang oleh kebiasaan hidup bersih dan menghindari segala bentuk kemudharatan.", author: "Ar-Razi", category: "// Kesehatan & Preventif" },
+            { quote: "Keteraturan administrasi dalam pengelolaan keuangan negara adalah kunci pencegahan kebocoran anggaran.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Keuangan" },
+            { quote: "Kreativitas tanpa batas didorong oleh rasa ingin tahu yang tinggi terhadap rahasia alam semesta.", author: "Ibnu Al-Haytham", category: "// Sains & Inovasi" },
+            { quote: "Kehormatan diri dijaga dengan senantiasa menjaga lisan dan perbuatan dari hal yang sia-sia.", author: "Ali bin Abi Thalib", category: "// Etika & Perilaku" },
+            { quote: "Ketenangan hati adalah buah dari keyakinan penuh bahwa segala urusan berada dalam genggaman-Nya.", author: "Ibnu Athaillah", category: "// Spiritual & Tawakal" },
+            { quote: "Keadilan distributif anggaran publik memastikan terpenuhinya hak-hak dasar seluruh lapisan masyarakat.", author: "Abu Ubaid", category: "// Ekonomi Publik" },
+            { quote: "Kecintaan pada sesama manusia diwujudkan melalui kerja nyata dalam meringankan beban mereka.", author: "Ibnu Taimiyah", category: "// Sosial & Kemanusiaan" },
+            { quote: "Ketulusan niat dalam menuntut ilmu menjadi cahaya yang menuntun pemiliknya kepada kebenaran.", author: "Imam Syafii", category: "// Pendidikan & Spiritual" },
+            { quote: "Kesehatan mental yang prima lahir dari jiwa yang qanaah dan hati yang bersih dari rasa iri.", author: "Al-Ghazali", category: "// Kesehatan Mental" },
+            { quote: "Keterbukaan dalam musyawarah melahirkan keputusan terbaik yang didukung oleh seluruh anggota tim.", author: "Ali bin Abi Thalib", category: "// Organisasi & Manajemen" },
+            { quote: "Kemajuan peradaban diukur dari seberapa besar penghargaan masyarakatnya terhadap ilmu dan buku.", author: "Al-Jahiz", category: "// Pendidikan & Peradaban" },
+            { quote: "Keadilan hukum adalah fondasi utama yang menegakkan kedamaian dan ketenteraman dalam suatu negeri.", author: "Al-Mawardi", category: "// Hukum & Pemerintahan" },
+            { quote: "Keseimbangan antara hak dan kewajiban menciptakan keharmonisan dalam kehidupan bermasyarakat.", author: "Ibnu Khaldun", category: "// Sosial & Kemasyarakatan" },
+            { quote: "Ketenangan batin diperoleh melalui zikir yang istikamah dan perenungan mendalam atas ciptaan-Nya.", author: "Ibrahim bin Adham", category: "// Spiritual & Ketenangan" },
+            { quote: "Kecerdasan emosional dalam memimpin meredam konflik dan menyatukan berbagai perbedaan pandangan.", author: "Umar bin Al-Khattab", category: "// Kepemimpinan & Birokrasi" },
+            { quote: "Kesehatan jasmani dan rohani dijaga melalui pola hidup seimbang, ibadah, dan istirahat teratur.", author: "Ibnu Sina", category: "// Kesehatan & Kebugaran" },
+            { quote: "Kreativitas dalam merancang strategi ekonomi mendatangkan kemakmuran dan kestabilan pasar.", author: "Al-Maqrizi", category: "// Ekonomi & Strategi" },
+            { quote: "Kehormatan sejati seorang cendekiawan terletak pada keberaniannya menyuarakan kebenaran ilmiah.", author: "Al-Biruni", category: "// Sains & Intelektual" },
+            { quote: "Keadilan sosial tercapai tatkala kekayaan tidak hanya berputar di kalangan orang-orang kaya saja.", author: "Abu Dzar Al-Ghifari", category: "// Ekonomi Sosial" },
+            { quote: "Ketenangan jiwa adalah modal utama dalam menghadapi segala cobaan dan tekanan hidup sehari-hari.", author: "Hasan al-Bashri", category: "// Psikologi & Jiwa" },
+            { quote: "Ketulusan kerja dan profesionalisme bernilai ibadah yang mendatangkan keberkahan hidup berkelanjutan.", author: "Nabi Muhammad SAW", category: "// Etika Kerja" },
+            { quote: "Keluasan wawasan berpikir menghindarkan seseorang dari sikap fanatisme sempit yang merusak.", author: "Ibnu Rusyd", category: "// Intelektual & Filsafat" },
+            { quote: "Kesehatan preventif melalui kebersihan dan gizi seimbang adalah langkah awal pencegahan penyakit.", author: "Ar-Razi", category: "// Kesehatan & Preventif" },
+            { quote: "Keterbukaan birokrasi terhadap kritik masyarakat adalah ciri pemerintahan yang sehat dan bertanggung jawab.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Transparansi" },
+            { quote: "Kecintaan pada kebenaran mengalahkan segala bentuk kepentingan pribadi maupun golongan sesaat.", author: "Ali bin Abi Thalib", category: "// Moral & Integritas" },
+            { quote: "Kesejahteraan masyarakat diukur dari sejauh mana negara mampu melindungi hak-hak kaum lemah.", author: "Al-Mawardi", category: "// Pemerintahan & Sosial" },
+            { quote: "Ketenangan hati di tengah keramaian dunia diraih dengan memperbanyak mengingat Sang Pencipta.", author: "Imam Al-Ghazali", category: "// Spiritual & Jiwa" },
+            { quote: "Keadilan distributif dalam perekonomian mencegah penumpukan modal pada tangan segelintir orang.", author: "Ibnu Khaldun", category: "// Ekonomi & Keadilan" },
+            { quote: "Kecerdasan praktis dalam menyelesaikan masalah harian menunjukkan kematangan akal pikiran seseorang.", author: "Al-Farabi", category: "// Filsafat & Praktis" },
+            { quote: "Kesehatan mental yang stabil menumbuhkan ketahanan diri dalam menghadapi berbagai krisis kehidupan.", author: "Ibnu Qayyim", category: "// Kesehatan Mental" },
+            { quote: "Kreativitas seni dan sains berpadu harmonis dalam melahirkan peradaban manusia yang luhur.", author: "Sinan Pasha", category: "// Sains & Seni" },
+            { quote: "Kehormatan keluarga dan bangsa dijaga melalui tegaknya nilai-nilai kejujuran serta amanah.", author: "Abu Bakar Ash-Shiddiq", category: "// Moral & Bangsa" },
+            { quote: "Ketenangan batin adalah anugerah terbesar bagi hamba yang senantiasa qanaah dalam hidupnya.", author: "Ibrahim bin Adham", category: "// Spiritual & Qanaah" },
+            { quote: "Keadilan hukum bagi seluruh rakyat tanpa diskriminasi adalah pilar utama kekuatan suatu negara.", author: "Umar bin Al-Khattab", category: "// Hukum & Negara" },
+            { quote: "Kecerdasan akademik harus dibarengi dengan kehalusan budi pekerti agar bermanfaat bagi sesama.", author: "Buya Hamka", category: "// Pendidikan & Karakter" },
+            { quote: "Keseimbangan antara urusan duniawi dan ukhrawi adalah kunci kebahagiaan hidup yang hakiki.", author: "Imam Al-Ghazali", category: "// Kehidupan & Spiritual" },
+            { quote: "Ketekunan dalam meneliti rahasia alam semesta mempertebal keimanan kepada Sang Pencipta.", author: "Al-Battani", category: "// Sains & Keimanan" },
+            { quote: "Keluasan ilmu ulama salaf bersumber dari ketulusan niat dan pengamalan nyata dalam keseharian.", author: "Imam Syafii", category: "// Pendidikan & Akhlak" },
+            { quote: "Kesehatan jasmani dipelihara melalui keteraturan pola makan, olahraga, dan istirahat yang cukup.", author: "Ibnu Sina", category: "// Kesehatan & Kebugaran" },
+            { quote: "Keadilan ekonomi tegak di atas landasan moralitas syariah dan kepedulian sosial yang tinggi.", author: "Al-Maqrizi", category: "// Ekonomi Syariah" },
+            { quote: "Ketenangan pikiran tercapai tatkala seseorang melepaskan ambisi berlebihan terhadap dunia.", author: "Hasan al-Bashri", category: "// Psikologi & Spiritual" },
+            { quote: "Kreativitas tanpa henti dalam berinovasi menjadi motor kemajuan ekonomi dan teknologi suatu bangsa.", author: "Al-Jazari", category: "// Sains & Inovasi" },
+            { quote: "Kehormatan seorang pemimpin terlihat dari kemampuannya mendahulukan kepentingan rakyat di atas dirinya.", author: "Umar bin Abdul Aziz", category: "// Kepemimpinan & Birokrasi" },
+            { quote: "Keadilan distributif anggaran publik memastikan pemerataan pembangunan hingga ke pelosok negeri.", author: "Abu Ubaid", category: "// Birokrasi & Pembangunan" },
+            { quote: "Kecintaan pada ilmu pengetahuan melahirkan generasi penemu yang mengubah jalannya sejarah dunia.", author: "Ibnu Al-Haytham", category: "// Sains & Sejarah" },
+            { quote: "Ketenangan jiwa adalah benteng pertahanan terbaik dari godaan keputusasaan di kala musibah datang.", author: "Ibnu Athaillah", category: "// Spiritual & Ketahanan" },
+            { quote: "Kesejahteraan sosial tercipta tatkala semangat gotong royong dan kepedulian hidup di tengah masyarakat.", author: "Ibnu Taimiyah", category: "// Sosial & Kemasyarakatan" },
+            { quote: "Kecerdasan sosial memampukan seseorang berinteraksi dengan berbagai kalangan secara santun dan bijak.", author: "Ali bin Abi Thalib", category: "// Sosial & Interaksi" },
+            { quote: "Kesehatan mental dan fisik yang terjaga merupakan modal utama dalam menunaikan amal kebaikan.", author: "Ar-Razi", category: "// Kesehatan & Kebugaran" },
+            { quote: "Keadilan sosial adalah dhasar kokoh yang menjamin terciptanya kedamaian abadi di dalam suatu negeri.", author: "Al-Mawardi", category: "// Sosial & Negara" },
+            { quote: "Ketenangan hati diraih dengan memperbanyak syukur dan mengurangi keluhan atas takdir Tuhan.", author: "Imam Al-Hasan al-Basri", category: "// Spiritual & Syukur" },
+            { quote: "Kreativitas dalam manajemen sumber daya alam mendatangkan kemakmuran berkelanjutan bagi generasi.", author: "Ibnu Khaldun", category: "// Ekonomi & Lingkungan" },
+            { quote: "Kehormatan sejati tidak akan pernah luntur oleh cibiran orang yang dengki terhadap prestasi kita.", author: "Ali bin Abi Thalib", category: "// Motivasi & Karakter" }
         ];
 
         let currentQuoteIndex = 0;
 
         function updateQuoteDisplay() {
-            const thirtySecondsInterval = Math.floor(Date.now() / 30000);
-            currentQuoteIndex = thirtySecondsInterval % islamicQuotes.length;
-            
-            const currentData = islamicQuotes[currentQuoteIndex];
-            const fullQuoteString = `"${currentData.quote}"`;
-            
-            document.getElementById('quoteCategory').textContent = currentData.category;
-            
-            const quoteElement = document.getElementById('quoteText');
-            const authorElement = document.getElementById('quoteAuthor');
-            
-            quoteElement.textContent = "";
-            authorElement.style.display = 'none';
-            authorElement.textContent = `— ${currentData.author}`;
+            const wrapper = document.getElementById('quoteWrapper');
+            wrapper.classList.add('slide-down');
 
-            let charIndex = 0;
-            function typeWriter() {
-                if (charIndex < fullQuoteString.length) {
-                    quoteElement.textContent += fullQuoteString.charAt(charIndex);
-                    charIndex++;
-                    setTimeout(typeWriter, 20);
-                } else {
-                    authorElement.style.display = 'block';
+            setTimeout(() => {
+                const thirtySecondsInterval = Math.floor(Date.now() / 30000);
+                currentQuoteIndex = thirtySecondsInterval % islamicQuotes.length;
+                
+                const currentData = islamicQuotes[currentQuoteIndex];
+                const fullQuoteString = `"${currentData.quote}"`;
+                
+                document.getElementById('quoteCategory').textContent = currentData.category;
+                
+                const quoteElement = document.getElementById('quoteText');
+                const authorElement = document.getElementById('quoteAuthor');
+                
+                quoteElement.textContent = "";
+                authorElement.style.display = 'none';
+                authorElement.textContent = `— ${currentData.author}`;
+
+                wrapper.classList.remove('slide-down');
+                wrapper.classList.add('slide-up');
+
+                setTimeout(() => {
+                    wrapper.classList.remove('slide-up');
+                }, 50);
+
+                let charIndex = 0;
+                function typeWriter() {
+                    if (charIndex < fullQuoteString.length) {
+                        quoteElement.textContent += fullQuoteString.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(typeWriter, 20);
+                    } else {
+                        authorElement.style.display = 'block';
+                    }
                 }
-            }
-            typeWriter();
+                typeWriter();
+
+            }, 400);
         }
 
         function loadDaftarKegiatan() {
@@ -651,7 +795,7 @@ v<!DOCTYPE html>
                 if (newInterval % islamicQuotes.length !== currentQuoteIndex) {
                     updateQuoteDisplay();
                 }
-            }, 3000);
+            }, 30000);
         });
 
         document.getElementById('tambahInputKegiatanBtn').addEventListener('click', () => {
