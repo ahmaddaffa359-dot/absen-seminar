@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+v<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -23,7 +23,6 @@ body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color
 
 .wrap{max-width:440px;margin:0 auto}
 
-/* Tanpa kotak, hanya garis batas bersih */
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:2px solid var(--bd);margin-bottom:18px}
 .hd-brand{display:flex;align-items:center;gap:10px}
 .hd-logo{width:38px;height:38px;border-radius:50%;border:2px solid var(--bd);object-fit:cover;background:#000;flex-shrink:0}
@@ -201,7 +200,8 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
 document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(()=>{document.getElementById("brandLoader").classList.add("hide");}, 400);
 
-  const apiUrl="https://script.google.com/macros/s/AKfycbxoRjwZPNaYXNq4PYltKnCvM9eNPCrBskPU6L-EBK9dSob-ulF8IJ-2wb9ZDy7O_sCiJQ/exec";
+  // URL Web App Google Apps Script terbaru yang sudah terhubung
+  const apiUrl="https://script.google.com/macros/s/AKfycbx47ojRbuWMKxmNDO2hgh5W0RGbA_rZb1_JV9Io0aUi2NHjHAw4k26qUDKX2KgLV2FXjQ/exec";
   const ASK="lkei_admin_v8";
 
   const thm=document.getElementById("thm");
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         document.getElementById("mo").classList.add("on");
         fAb.reset();
       }else{notify(d.message||"gagal");}
-    }catch{notify("kesalahan jaringan");}
+    }catch(err){notify("kesalahan jaringan");console.error(err);}
   };
   document.getElementById("mC").onclick=()=>document.getElementById("mo").classList.remove("on");
 
