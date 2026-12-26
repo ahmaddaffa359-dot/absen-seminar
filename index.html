@@ -1,954 +1,145 @@
-<!DOCTYPE html>
+v<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi Terpusat - Lembaga Kajian Ekonomi Islam 2027</title>
-    <style>
-        :root {
-            --bg-color: #fcfcfc;
-            --text-color: #111111;
-            --accent-color: #000000;
-        }
-
-        body {
-            font-family: monospace, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        #toast-notification {
-            position: fixed;
-            top: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 440px;
-            padding: 14px 20px;
-            background: #111;
-            color: #fff;
-            font-weight: bold;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            z-index: 9999;
-            transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        #toast-notification.show {
-            top: 20px;
-        }
-
-        #toast-icon {
-            font-size: 1.2rem;
-            font-weight: 900;
-            line-height: 1;
-        }
-
-        .toast-success {
-            border-left: 6px solid #00ffcc;
-        }
-
-        .toast-error {
-            border-left: 6px solid #ff5555;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .brand-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .brand-logo-img {
-            width: 64px;
-            height: 64px;
-            object-fit: contain;
-            display: inline-block;
-            cursor: pointer;
-            user-select: none;
-            transition: transform 0.1s;
-        }
-
-        .brand-logo-img:active {
-            transform: scale(0.95);
-        }
-
-        .brand-title-group h1 {
-            font-size: 1rem;
-            margin: 12px 0 4px 0;
-            text-transform: uppercase;
-            letter-spacing: -0.5px;
-            line-height: 1.3;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 6px;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            color: #333;
-        }
-
-        input, select, button {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-bottom: 2px solid #111;
-            background: #ffffff;
-            font-family: monospace, sans-serif;
-            font-size: 0.95rem;
-            box-sizing: border-box;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, select:focus {
-            border-bottom-color: #000;
-            background: #fff;
-        }
-
-        button {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            margin-top: 10px;
-            border: none;
-            padding: 14px;
-            transition: opacity 0.1s;
-        }
-
-        button:active {
-            opacity: 0.8;
-        }
-
-        button:disabled {
-            background-color: #ddd;
-            color: #888;
-            cursor: not-allowed;
-        }
-
-        #loading {
-            display: none;
-            text-align: center;
-            font-weight: bold;
-            margin-top: 10px;
-            font-size: 0.9rem;
-            color: #555;
-        }
-
-        .quote-box {
-            margin-top: 28px;
-            padding: 4px 0 4px 14px;
-            border-left: 3px solid #111;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            min-height: 70px;
-        }
-
-        .quote-title {
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.65rem;
-            margin-bottom: 6px;
-            color: #444;
-            display: block;
-            letter-spacing: 0.5px;
-        }
-
-        #quoteText {
-            display: inline;
-            color: #222;
-        }
-
-        #quoteAuthor {
-            margin-top: 6px;
-            font-weight: bold;
-            font-size: 0.75rem;
-            color: #333;
-            text-transform: uppercase;
-            display: none;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 5px;
-            height: 12px;
-            background-color: var(--text-color);
-            margin-left: 2px;
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-
-        #adminPanel {
-            display: none;
-            margin-top: 28px;
-            border-top: 1px dashed #999;
-            padding-top: 20px;
-        }
-
-        .admin-header-title {
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .close-admin {
-            cursor: pointer;
-            background: #ff5555;
-            color: #fff;
-            border: none;
-            padding: 4px 8px;
-            font-size: 0.7rem;
-            font-family: monospace;
-            font-weight: bold;
-        }
-
-        .slider-container {
-            position: relative;
-            width: 100%;
-            height: 48px;
-            background-color: #eee;
-            border: 1px solid #ccc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-            box-sizing: border-box;
-            overflow: hidden;
-            margin-bottom: 14px;
-            touch-action: none;
-        }
-
-        #sliderText {
-            font-size: 0.7rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            color: #555;
-            pointer-events: none;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding: 0 10px;
-        }
-
-        #sliderThumb {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 48px;
-            height: 100%;
-            background-color: #111;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background 0.2s;
-        }
-
-        .slider-container.verified {
-            background-color: #00ffcc;
-            border-color: #00ffcc;
-        }
-
-        .slider-container.verified #sliderText {
-            color: #000;
-        }
-
-        .admin-sub-section {
-            margin-top: 16px;
-            display: none;
-        }
-
-        .rekap-table-container {
-            max-height: 300px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            margin-top: 10px;
-            background: #fff;
-        }
-
-        table.rekap-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.75rem;
-            text-align: left;
-        }
-
-        table.rekap-table th, table.rekap-table td {
-            padding: 8px;
-            border-bottom: 1px solid #eee;
-        }
-
-        table.rekap-table th {
-            background-color: #111;
-            color: #fff;
-            position: sticky;
-            top: 0;
-            text-transform: uppercase;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absensi LKEI 2027</title>
+<style>
+:root{--bg:#fcfcfc;--txt:#111}body{font-family:monospace;background:var(--bg);color:var(--txt);margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#toast-notification{position:fixed;top:-60px;left:50%;transform:translateX(-50%) scale(0.8);width:auto;min-width:180px;max-width:420px;padding:10px 18px;background:#111;color:#fff;font-weight:bold;font-size:0.85rem;text-transform:uppercase;z-index:9999;border-radius:30px;box-shadow:0 10px 25px rgba(0,0,0,0.2);transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none}
+#toast-notification.show{top:15px;transform:translateX(-50%) scale(1);opacity:1}
+.toast-success{border:2px solid #00ffcc}.toast-error{border:2px solid #ff5555}
+.container{width:100%;max-width:480px;padding:20px;box-sizing:border-box}
+.brand-header{text-align:center;margin-bottom:24px}.brand-logo-img{width:64px;height:64px;object-fit:contain;cursor:pointer}
+.form-group{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px;font-size:0.85rem;text-transform:uppercase}
+input,select,button{width:100%;padding:12px;border:1px solid #ccc;border-bottom:2px solid #111;background:#fff;font-family:monospace;font-size:0.95rem;box-sizing:border-box;outline:none}
+button{background:#111;color:#fff;font-weight:bold;cursor:pointer;text-transform:uppercase;margin-top:10px;border:none}
+#loading{display:none;text-align:center;font-weight:bold;margin-top:10px;font-size:0.9rem;color:#555}
+.quote-box{margin-top:28px;padding:4px 0 4px 14px;border-left:3px solid #111;font-size:0.85rem;min-height:70px}
+#adminPanel{display:none;margin-top:28px;border-top:1px dashed #999;padding-top:20px;transform-origin:top center;transition:all 0.35s cubic-bezier(0.16,1,0.3,1);opacity:1;transform:scale(1) translateY(0)}
+#adminPanel.minimizing{opacity:0;transform:scale(0.1) translateY(-100px);pointer-events:none}
+.admin-header-title{font-weight:bold;text-transform:uppercase;font-size:0.85rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.close-admin{cursor:pointer;background:#ff5555;color:#fff;border:none;padding:4px 8px;font-size:0.7rem}
+.slider-container{position:relative;width:100%;height:48px;background:#eee;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;user-select:none;overflow:hidden;margin-bottom:14px}
+#sliderThumb{position:absolute;left:0;top:0;width:48px;height:100%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold}
+.slider-container.verified{background:#00ffcc;border-color:#00ffcc}
+.rekap-table-container{max-height:300px;overflow-y:auto;border:1px solid #ccc;margin-top:10px;background:#fff}
+table.rekap-table{width:100%;border-collapse:collapse;font-size:0.75rem;text-align:left}
+table.rekap-table th,table.rekap-table td{padding:8px;border-bottom:1px solid #eee}
+table.rekap-table th{background:#111;color:#fff;position:sticky;top:0}
+</style>
 </head>
 <body>
-
-    <div id="toast-notification">
-        <span id="toast-icon">✓</span>
-        <span id="toast-message">Pesan notifikasi di sini...</span>
-    </div>
-
-    <div class="container">
-        <div class="brand-header">
-            <img src="logo-lkei.png" alt="Logo Lembaga Kajian Ekonomi Islam" class="brand-logo-img" id="secretLogo" title="Sistem Lembaga Kajian Ekonomi Islam">
-            <div class="brand-title-group">
-                <h1>Lembaga Kajian Ekonomi Islam</h1>
-            </div>
-        </div>
-        
-        <form id="attendanceForm">
-            <div class="form-group">
-                <label for="nama">Nama Lengkap</label>
-                <input type="text" id="nama" name="nama" required placeholder="Masukkan nama...">
-            </div>
-
-            <div class="form-group">
-                <label for="nim">NIM / ID Anggota</label>
-                <input type="text" id="nim" name="nim" required placeholder="Masukkan NIM...">
-            </div>
-
-            <div class="form-group">
-                <label for="kegiatan">Pilih Kegiatan</label>
-                <select id="kegiatan" name="kegiatan" required>
-                    <option value="">-- Memuat Kegiatan --</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="peran">Peran</label>
-                <select id="peran" name="peran" required>
-                    <option value="Peserta">Peserta</option>
-                    <option value="Panitia">Panitia</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="telp">No. Telepon / WhatsApp</label>
-                <input type="text" id="telp" name="telp" placeholder="08xxxxxxxxxx" required>
-            </div>
-
-            <div class="form-group">
-                <label for="keterangan">Keterangan Kehadiran</label>
-                <select id="keterangan" name="keterangan" required>
-                    <option value="Hadir">Hadir</option>
-                    <option value="Izin">Izin</option>
-                    <option value="Sakit">Sakit</option>
-                </select>
-            </div>
-
-            <button type="submit" id="submitBtn">Kirim Kehadiran</button>
-            <div id="loading">Menyimpan data...</div>
-        </form>
-
-        <div class="quote-box">
-            <span class="quote-title" id="quoteCategory">// Ensiklopedia Intelektual Islam</span>
-            <div>
-                <span id="quoteText"></span><span class="cursor"></span>
-            </div>
-            <div id="quoteAuthor"></div>
-        </div>
-
-        <div id="adminPanel">
-            <div class="admin-header-title">
-                <span>🔒 Panel Kontrol Admin</span>
-                <button type="button" class="close-admin" id="closeAdminBtn">Tutup</button>
-            </div>
-            
-            <div id="loginFormArea">
-                <div class="form-group" style="margin-bottom: 14px;">
-                    <label for="adminPass">Password Admin</label>
-                    <input type="password" id="adminPass" placeholder="Masukkan password admin...">
-                </div>
-
-                <label>Verifikasi Keamanan</label>
-                <div class="slider-container" id="sliderContainer">
-                    <div id="sliderThumb">➔</div>
-                    <span id="sliderText">Geser ke kanan untuk verifikasi</span>
-                </div>
-
-                <button type="button" id="adminLoginBtn" style="background-color: #111;" disabled>Masuk Admin</button>
-            </div>
-
-            <div class="admin-sub-section" id="adminDashboard">
-                <p style="font-size: 0.8rem; font-weight: bold; color: #008855; margin-top: 0;">✓ Login Admin Berhasil</p>
-                
-                <div style="margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px;">
-                    <label style="font-size: 0.8rem;">Kelola Pilihan Kegiatan</label>
-                    <div id="kegiatanEditorList" style="margin-bottom: 10px;"></div>
-                    <button type="button" id="tambahInputKegiatanBtn" style="background-color: #555; padding: 6px; font-size: 0.75rem; margin-top: 4px;">+ Tambah Baris Kegiatan</button>
-                    <button type="button" id="simpanKegiatanBtn" style="background-color: #008855; padding: 10px; font-size: 0.8rem;">Simpan Perubahan Kegiatan</button>
-                </div>
-
-                <div style="margin-bottom: 15px;">
-                    <label style="font-size: 0.8rem;" for="filterRekapKegiatan">Filter Rekap Berdasarkan Kegiatan</label>
-                    <select id="filterRekapKegiatan" style="padding: 8px; font-size: 0.8rem; margin-bottom: 8px;">
-                        <option value="Semua">-- Semua Kegiatan --</option>
-                    </select>
-                    <button type="button" id="loadRekapBtn" style="background-color: #111; margin-top: 0; padding: 10px; font-size: 0.8rem;">Muat / Perbarui Rekap Absensi</button>
-                </div>
-                
-                <div class="rekap-table-container">
-                    <table class="rekap-table" id="rekapTable">
-                        <thead>
-                            <tr>
-                                <th>Waktu</th>
-                                <th>Nama</th>
-                                <th>NIM</th>
-                                <th>Kegiatan</th>
-                                <th>Ket</th>
-                            </tr>
-                        </thead>
-                        <tbody id="rekapTableBody">
-                            <tr>
-                                <td colspan="5" style="text-align: center; color: #777;">Pilih filter dan klik muat di atas.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #888;">
-            Sistem Absensi Lembaga Kajian Ekonomi Islam v21.0
-        </div>
-    </div>
-
-    <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
-
-        const islamicQuotes = [
-            { quote: "Tidak boleh berniaga di pasar kami kecuali orang yang telah paham ilmu agama dan muamalah.", author: "Umar bin Khattab", category: "// Birokrasi & Kebijakan Publik" },
-            { quote: "Ilmu itu ada dua: ilmu agama untuk urusan akidah/ibadah, dan ilmu tentang badan untuk kesehatan.", author: "Imam Syafii", category: "// Kesehatan & Sains" },
-            { quote: "Pengaturan harta yang baik dan transparan adalah separuh dari penghidupan bermasyarakat.", author: "Ali bin Abi Thalib", category: "// Ekonomi & Keuangan" },
-            { quote: "Penyakit utama tubuh berasal dari pola makan yang salah, dan obat utamanya adalah pengaturan gizi.", author: "Ibnu Sina", category: "// Kesehatan & Kedokteran" },
-            { quote: "Keadilan sosial adalah pasak utama yang menegakkan kemakmuran serta stabilitas suatu bangsa.", author: "Al-Mawardi", category: "// Birokrasi & Tata Kelola" },
-            { quote: "Harta yang paling bernilai di dunia ini bukanlah emas, melainkan waktu dan ilmu yang bermanfaat.", author: "Ibnu Qayyim al-Jauziyyah", category: "// Pendidikan & Intelektual" },
-            { quote: "Pasar berfungsi secara adil ketika kejujuran dan keterbukaan harga ditegakkan tanpa manipulasi.", author: "Ibnu Khaldun", category: "// Ekonomi & Sosiologi" },
-            { quote: "Pencegahan adalah langkah medis terbaik sebelum mengobati berbagai penyakit fisik maupun mental.", author: "Ar-Razi (Rhazes)", category: "// Kesehatan & Preventif" },
-            { quote: "Sebaik-baik pemimpin adalah yang merasakan langsung denyut nadi, kesulitan, dan kesejahteraan rakyatnya.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Kepemimpinan" },
-            { quote: "Tuntutlah ilmu sepanjang hayat; ia adalah modal abadi peradaban yang tidak akan pernah merugi.", author: "Peribahasa Klasik Islam", category: "// Pendidikan & Pembelajaran" },
-            { quote: "Mata uang yang stabil dan berkeadilan mencegah eksploitasi masyarakat dalam transaksi perdagangan.", author: "Al-Maqrizi", category: "// Ekonomi Moneter" },
-            { quote: "Kesehatan jiwa dan raga saling memengaruhi; ketenangan batin adalah obat bagi fisik.", author: "Al-Ghazali", category: "// Kesehatan Mental & Jiwa" },
-            { quote: "Kebijakan publik yang baik harus berorientasi pada kemaslahatan umum di atas kepentingan golongan.", author: "Imam Al-Juwaini", category: "// Birokrasi & Hukum" },
-            { quote: "Matematika dan angka adalah bahasa universal untuk menghitung keadilan distributif dalam ekonomi.", author: "Al-Khwarizmi", category: "// Sains & Matematika" },
-            { quote: "Cinta kasih kepada sesama manusia diwujudkan melalui pelayanan kesehatan dan sosial yang merata.", author: "Ibnu Taimiyah", category: "// Sosial & Kemanusiaan" },
-            { quote: "Pendidikan anak sejak dini adalah fondasi utama bagi kekuatan moral suatu peradaban besar.", author: "Ibnu Sahnun", category: "// Pendidikan Anak" },
-            { quote: "Distribusi kekayaan yang merata mencegah jurang pemisah antara si kaya dan si miskin di masyarakat.", author: "Abu Ubaid al-Qasim", category: "// Ekonomi Publik" },
-            { quote: "Eksperimen empiris adalah kunci utama untuk membuktikan kebenaran ilmu kedokteran dan alam.", author: "Ibnu Al-Haytham", category: "// Sains & Eksperimen" },
-            { quote: "Amanah dalam jabatan birokrasi adalah ujian berat yang akan dimintai pertanggungjawaban mutlak.", author: "Hasan al-Bashri", category: "// Birokrasi & Etika" },
-            { quote: "Kebersihan lingkungan adalah cerminan dari iman serta pencegah utama timbulnya wabah penyakit.", author: "Jabir bin Hayyan", category: "// Kesehatan Lingkungan" },
-            { quote: "Kesabaran adalah kendaraan yang tidak akan pernah terperosok membawa pemiliknya menuju kemenangan.", author: "Umar bin Khattab", category: "// Motivasi & Karakter" },
-            { quote: "Barang siapa bersabar atas ujian kecil, ia akan diberi kekuatan menghadapi ujian yang lebih besar.", author: "Imam Al-Ghazali", category: "// Psikologi & Jiwa" },
-            { quote: "Kejujuran adalah bentuk perlindungan terbaik bagi reputasi seorang pedagang maupun pemimpin.", author: "Abu Bakar Ash-Shiddiq", category: "// Etika & Perdagangan" },
-            { quote: "Akal yang sehat terletak pada badan yang sehat melalui pola hidup yang teratur dan bersih.", author: "Ibnu Sina", category: "// Kesehatan & Kebugaran" },
-            { quote: "Kekayaan sejati bukanlah banyaknya harta, melainkan qanaah (rasa cukup) di dalam hati.", author: "Ali bin Abi Thalib", category: "// Keuangan & Mental" },
-            { quote: "Menunda pekerjaan hari ini demi esok adalah awal dari kerugian waktu yang teramat nyata.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
-            { quote: "Negara akan kuat jika birokrasinya bersih dari praktik korupsi dan kolusi yang merugikan rakyat.", author: "Nizam al-Mulk", category: "// Birokrasi & Pemerintahan" },
-            { quote: "Belajar di waktu kecil bagaikan mengukir di atas batu, kuat dan membekas selamanya.", author: "Peribahasa Arab", category: "// Pendidikan & Literasi" },
-            { quote: "Gunakanlah akalmu untuk merenungkan ciptaan Tuhan dan manfaatkan ilmu untuk kemaslahatan manusia.", author: "Al-Kindi", category: "// Filsafat & Sains" },
-            { quote: "Manajemen keuangan yang bijak memadukan antara ikhtiar maksimal dan kepedulian sosial melalui zakat.", author: "Al-Maqrizi", category: "// Ekonomi Islam" },
-            { quote: "Barang siapa yang tidak mau merasakan pahitnya menuntut ilmu sesaat, ia akan menelan hinanya kebodohan seumur hidup.", author: "Imam Syafii", category: "// Pendidikan & Akademik" },
-            { quote: "Hati menjadi bersih tatkala manusia mengurangi kecintaannya pada dunia yang fana.", author: "Ibrahim bin Adham", category: "// Spiritual & Jiwa" },
-            { quote: "Kebijaksanaan adalah barang yang hilang milik seorang mukmin, di pun ia temukan maka ia berhak mengambilnya.", author: "Ali bin Abi Thalib", category: "// Intelektual & Sains" },
-            { quote: "Pemerintahan yang zalim akan mempercepat kehancuran suatu peradaban, sekaya apa pun negara tersebut.", author: "Ibnu Khaldun", category: "// Birokrasi & Politik" },
-            { quote: "Obat terbaik untuk meredakan kemarahan adalah diam dan mengendalikan diri.", author: "Umar bin Khattab", category: "// Psikologi & Karakter" },
-            { quote: "Kehormatan seseorang terletak pada adabnya, bukan pada keturunan atau harta bendanya.", author: "Ali bin Abi Thalib", category: "// Etika & Sosial" },
-            { quote: "Janganlah engkau menghina seseorang karena kemiskinannya, karena roda kehidupan berputar setiap saat.", author: "Lukman al-Hakim", category: "// Sosial & Kemanusiaan" },
-            { quote: "Tanda-tanda matinya hati seseorang adalah ketika ia tidak lagi merasa menyesal atas dosa yang diperbuatnya.", author: "Ibnu Athaillah", category: "// Spiritual & Akhlak" },
-            { quote: "Rendah hati adalah pakaian para ulama dan perhiasan orang-orang yang berakal sehat.", author: "Imam Malik", category: "// Karakter & Pendidikan" },
-            { quote: "Sebaik-baik harta adalah yang dihasilkan dari jalan yang halal dan dibelanjakan untuk kebaikan.", author: "Nabi Muhammad SAW", category: "// Ekonomi & Syariah" },
-            { quote: "Kecerdasan sejati tidak diukur dari hafalan semata, kemanfaatan ilmu bagi sesama adalah ukuran utamanya.", author: "Imam Ahmad bin Hanbal", category: "// Pendidikan & Ilmu" },
-            { quote: "Keadilan dalam memimpin adalah fondasi yang membuat rakyat merasa aman di tanah airnya sendiri.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Kepemimpinan" },
-            { quote: "Kesederhanaan dalam hidup adalah bentuk kekayaan batin yang paling menenangkan.", author: "Abu Bakar Ash-Shiddiq", category: "// Gaya Hidup & Keuangan" },
-            { quote: "Jagalah lisanmu agar tidak mencaci maki orang lain, karena perkataan yang keluar tidak dapat ditarik kembali.", author: "Ali bin Abi Thalib", category: "// Komunikasi & Etika" },
-            { quote: "Ilmu kedokteran adalah seni menyelamatkan raga sekaligus memahami rahasia keajaiban penciptaan Tuhan.", author: "Ibnu Sina", category: "// Kesehatan & Kedokteran" },
-            { quote: "Keberanian bukanlah ketiadaan rasa takut, tetapi kemampuan untuk mengendalikannya demi kebenaran.", author: "Ali bin Abi Thalib", category: "// Kepemimpinan & Mental" },
-            { quote: "Belajar tanpa merenungkan maknanya bagaikan pohon tanpa buah yang tidak memberikan manfaat.", author: "Imam Al-Ghazali", category: "// Pendidikan & Refleksi" },
-            { quote: "Akal pikiran adalah pelita kehidupan; orang yang mengabaikannya akan berjalan dalam kegelapan abadi.", author: "Al-Farabi", category: "// Filsafat & Akal" },
-            { quote: "Kepedulian terhadap fakir miskin adalah ukuran kemajuan moral suatu masyarakat beradab.", author: "Abu Dzar Al-Ghifari", category: "// Ekonomi Sosial" },
-            { quote: "Sikap pemaaf adalah perhiasan terbaik bagi orang yang memiliki kekuasaan dan kekuatan.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Kepemimpinan" },
-            { quote: "Waktu berlalu begitu cepat bagaikan awan yang berjalan; manfaatkan ia untuk amal kebajikan.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
-            { quote: "Orang yang ikhlas dalam bekerja tidak akan mudah goyah oleh pujian maupun cacian manusia.", author: "Fudhalah bin ‘Ubaid", category: "// Profesionalisme & Etika" },
-            { quote: "Pikiran yang bersih akan melahirkan tindakan yang luhur dan membawa keberkahan dalam hidup.", author: "Ibnu Qayyim", category: "// Psikologi & Jiwa" },
-            { quote: "Keluasan wawasan seseorang diukur dari kerendahan hatinya saat berdiskusi dengan orang lain.", author: "Imam Syafii", category: "// Intelektual & Akademik" },
-            { quote: "Perekonomian yang sehat bertumpu pada sektor riil yang produktif, bukan pada spekulasi kosong.", author: "Ibnu Khaldun", category: "// Ekonomi & Pasar" },
-            { quote: "Kesehatan tubuh dijaga melalui keseimbangan antara asupan nutrisi, olahraga, dan istirahat yang cukup.", author: "Ar-Razi", category: "// Kesehatan & Kebugaran" },
-            { quote: "Amanah adalah beban terberat di dunia, namun ia adalah jalan kemuliaan di akhirat.", author: "Umar bin Khattab", category: "// Birokrasi & Integritas" },
-            { quote: "Sahabat sejati adalah mereka yang menegur kesalahanmu di kala sunyi, bukan yang memuji di hadapanmu.", author: "Imam Al-Ghazali", category: "// Sosial & Persahabatan" },
-            { quote: "Keberhasilan usaha dagang berakar pada kejujuran, ketepatan timbangan, dan ramah tamah.", author: "Umar bin Khattab", category: "// Kewirausahaan & Bisnis" },
-            { quote: "Pendidikan yang benar tidak hanya mencetak cerdas akalnya, tetapi juga luhur budi pekertinya.", author: "Buya Hamka", category: "// Pendidikan & Karakter" },
-            { quote: "Jangan pernah merasa malu untuk bertanya tentang hal yang belum kamu ketahui demi kemajuan ilmumu.", author: "Ibnu Abbas", category: "// Pendidikan & Belajar" },
-            { quote: "Kekuatan fisik tidak ada artinya tanpa keteguhan moral dan kebersihan hati nurani.", author: "Ali bin Abi Thalib", category: "// Karakter & Mental" },
-            { quote: "Pengelolaan anggaran negara harus transparan demi kemakmuran seluruh rakyat secara merata.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Keuangan" },
-            { quote: "Ketekunan dalam meneliti rahasia alam adalah bentuk ibadah intelektual kepada Sang Pencipta.", author: "Al-Biruni", category: "// Sains & Penelitian" },
-            { quote: "Roda perekonomian berputar karena adanya pertukaran yang adil dan perlindungan hak milik.", author: "Al-Maqrizi", category: "// Ekonomi & Perdagangan" },
-            { quote: "Ketenangan hati diperoleh dengan senantiasa bersyukur atas nikmat sekecil apa pun yang diterima.", author: "Imam Al-Hasan al-Basri", category: "// Spiritual & Mental" },
-            { quote: "Kerjasama dalam kebaikan adalah kunci utama untuk membangun peradaban yang kuat dan kokoh.", author: "Ibnu Taimiyah", category: "// Sosial & Organisasi" },
-            { quote: "Kebijaksanaan seorang pemimpin diuji saat ia harus mengambil keputusan sulit di tengah krisis.", author: "Ali bin Abi Thalib", category: "// Birokrasi & Kepemimpinan" },
-            { quote: "Harta yang diinfakkan di jalan kebaikan tidak akan pernah berkurang, malah melipatgandakan berkah.", author: "Nabi Muhammad SAW", category: "// Ekonomi & Filantropi" },
-            { quote: "Ilmu kedokteran berkembang pesat karena pengamatan teliti terhadap gejala klinis pada pasien.", author: "Ibnu Sina", category: "// Kesehatan & Sains" },
-            { quote: "Tingginya ilmu seseorang harus dibarengi dengan semakin luasnya rasa empati kepada sesama.", author: "Imam Syafii", category: "// Pendidikan & Sosial" },
-            { quote: "Disiplin diri adalah jembatan emas menuju tercapainya seluruh cita-cita dan target hidup.", author: "Hasan al-Bashri", category: "// Motivasi & Produktivitas" },
-            { quote: "Keindahan seni dan arsitektur lahir dari perpaduan akal kreatif dan kecintaan pada keharmonisan.", author: "Sinan Pasha", category: "// Seni & Sains" },
-            { quote: "Pemerintahan yang adil adalah pelindung bagi kaum lemah dari kesewenang-wenangan pihak yang kuat.", author: "Al-Mawardi", category: "// Birokrasi & Hukum" },
-            { quote: "Pikiran positif adalah obat penawar bagi berbagai keletihan mental di tengah kesibukan harian.", author: "Ibnu Qayyim", category: "// Psikologi & Kesehatan" },
-            { quote: "Kegagalan adalah guru terbaik bagi orang-orang yang mau bangkit mengevaluasi langkahnya.", author: "Ali bin Abi Thalib", category: "// Motivasi & Ketekunan" },
-            { quote: "Perdagangan internasional mempererat hubungan antar-bangsa melalui prinsip kejujuran dan kemaslahatan.", author: "Ibnu Khaldun", category: "// Ekonomi Global" },
-            { quote: "Membaca buku adalah cara terbaik berdialog dengan para pemikir besar lintas zaman.", author: "Al-Jahiz", category: "// Pendidikan & Literasi" },
-            { quote: "Keseimbangan hidup tercapai saat urusan dunia dan akhirat dijalankan dengan porsi yang proporsional.", author: "Imam Al-Ghazali", category: "// Kehidupan & Spiritual" },
-            { quote: "Ketulusan niat dalam bekerja bernilai ibadah dan mendatangkan keberkahan yang tak terduga.", author: "Umar bin Al-Khattab", category: "// Etika Kerja & Profesional" },
-            { quote: "Kesehatan pencegahan jauh lebih utama daripada mengobati penyakit yang sudah parah.", author: "Ar-Razi", category: "// Kesehatan & Preventif" },
-            { quote: "Keadilan distributif dalam anggaran memastikan tidak ada warga negara yang tertinggal dalam kemakmuran.", author: "Abu Ubaid", category: "// Ekonomi Publik" },
-            { quote: "Kehormatan sebuah lembaga dijaga oleh integritas dan kejujuran setiap anggotanya.", author: "Hasan al-Bashri", category: "// Organisasi & Birokrasi" },
-            { quote: "Semangat belajar yang tinggi tidak akan pernah padam oleh usia maupun keterbatasan keadaan.", author: "Imam Syafii", category: "// Pendidikan Sepanjang Hayat" },
-            { quote: "Kepedulian sosial adalah pilar yang merekatkan persaudaraan di dalam masyarakat majemuk.", author: "Ibnu Taimiyah", category: "// Sosial & Kemanusiaan" },
-            { quote: "Ketegasan dalam menegakkan aturan birokrasi harus dilandasi oleh rasa kasih sayang dan keadilan.", author: "Umar bin Abdul Aziz", category: "// Birokrasi & Kepemimpinan" },
-            { quote: "Inovasi dalam sains dan teknologi harus diarahkan untuk kemaslahatan umat manusia secara luas.", author: "Al-Jazari", category: "// Sains & Teknologi" },
-            { quote: "Pengelolaan keuangan yang cermat menyelamatkan seseorang dari kehinaan utang piutang.", author: "Ali bin Abi Thalib", category: "// Ekonomi & Keuangan Pribadi" },
-            { quote: "Senyum tulus di hadapan sesama manusia adalah bagian dari akhlak mulia dan sedekah termudah.", author: "Nabi Muhammad SAW", category: "// Etika & Sosial" },
-            { quote: "Ketenangan jiwa tercermin dari lisan yang terjaga dan hati yang bersih dari rasa dengki.", author: "Imam Al-Ghazali", category: "// Psikologi & Spiritual" },
-            { quote: "Kebebasan berpikir di dalam koridor etika melahirkan penemuan-penemuan ilmiah yang gemilang.", author: "Ibnu Al-Haytham", category: "// Sains & Intelektual" },
-            { quote: "Tanggung jawab moral seorang cendekiawan adalah membimbing masyarakat menuju kebaikan.", author: "Al-Kindi", category: "// Pendidikan & Intelektual" },
-            { quote: "Perencanaan yang matang sebelum bertindak menghindarkan seseorang dari kerugian besar.", author: "Umar bin Khattab", category: "// Strategi & Manajemen" },
-            { quote: "Kesejahteraan sosial tercapai tatkala kekayaan berputar di masyarakat, bukan hanya beredar di segelintir orang.", author: "Al-Maqrizi", category: "// Ekonomi & Keadilan" },
-            { quote: "Kedisiplinan waktu adalah cerminan dari penghargaan seseorang terhadap anugerah hidup.", author: "Hasan al-Bashri", category: "// Manajemen Waktu" },
-            { quote: "Ketulusan dalam berorganisasi melahirkan kekompakan tim yang luar biasa tangguh.", author: "Ali bin Abi Thalib", category: "// Organisasi & Kerja Sama" },
-            { quote: "Kesehatan jasmani ditopang oleh makanan yang halal, bersih, dan bergizi seimbang.", author: "Ibnu Sina", category: "// Kesehatan & Gizi" },
-            { quote: "Keadilan hukum berlaku untuk semua kalangan tanpa pandang bulu, kaya maupun miskin.", author: "Umar bin Al-Khattab", category: "// Birokrasi & Hukum" },
-            { quote: "Ilmu yang diamalkan ibarat pohon yang berbuah lebat, memberikan manfaat tiada henti bagi sesama.", author: "Imam Syafii", category: "// Pendidikan & Amal" }
-        ];
-
-        let currentQuoteIndex = 0;
-
-        function updateQuoteDisplay() {
-            const thirtySecondsInterval = Math.floor(Date.now() / 30000);
-            currentQuoteIndex = thirtySecondsInterval % islamicQuotes.length;
-            
-            const currentData = islamicQuotes[currentQuoteIndex];
-            const fullQuoteString = `"${currentData.quote}"`;
-            
-            document.getElementById('quoteCategory').textContent = currentData.category;
-            
-            const quoteElement = document.getElementById('quoteText');
-            const authorElement = document.getElementById('quoteAuthor');
-            
-            quoteElement.textContent = "";
-            authorElement.style.display = 'none';
-            authorElement.textContent = `— ${currentData.author}`;
-
-            let charIndex = 0;
-            function typeWriter() {
-                if (charIndex < fullQuoteString.length) {
-                    quoteElement.textContent += fullQuoteString.charAt(charIndex);
-                    charIndex++;
-                    setTimeout(typeWriter, 20);
-                } else {
-                    authorElement.style.display = 'block';
-                }
-            }
-            typeWriter();
-        }
-
-        function loadDaftarKegiatan() {
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: "getDaftarKegiatan" })
-            })
-            .then(res => res.json())
-            .then(resData => {
-                if (resData.ok) {
-                    const selectDropdown = document.getElementById('kegiatan');
-                    const filterDropdown = document.getElementById('filterRekapKegiatan');
-                    const editorContainer = document.getElementById('kegiatanEditorList');
-                    
-                    let dropdownHTML = '<option value="">-- Pilih Kegiatan --</option>';
-                    let filterHTML = '<option value="Semua">-- Semua Kegiatan --</option>';
-                    
-                    resData.data.forEach(keg => {
-                        dropdownHTML += `<option value="${keg}">${keg}</option>`;
-                        filterHTML += `<option value="${keg}">${keg}</option>`;
-                    });
-                    
-                    selectDropdown.innerHTML = dropdownHTML;
-                    filterDropdown.innerHTML = filterHTML;
-
-                    let editorHTML = '';
-                    resData.data.forEach((keg, index) => {
-                        editorHTML += `<div style="display: flex; gap: 6px; margin-bottom: 6px;">
-                            <input type="text" class="kegiatan-input-item" value="${keg}" style="padding: 8px; font-size: 0.8rem;">
-                            <button type="button" onclick="this.parentElement.remove()" style="width: 40px; margin-top: 0; background: #ff5555; padding: 8px;">✕</button>
-                        </div>`;
-                    });
-                    editorContainer.innerHTML = editorHTML;
-                }
-            })
-            .catch(err => console.log("Gagal memuat kegiatan"));
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            loadDaftarKegiatan();
-            updateQuoteDisplay();
-            setInterval(() => {
-                const newInterval = Math.floor(Date.now() / 30000);
-                if (newInterval % islamicQuotes.length !== currentQuoteIndex) {
-                    updateQuoteDisplay();
-                }
-            }, 3000);
-        });
-
-        document.getElementById('tambahInputKegiatanBtn').addEventListener('click', () => {
-            const editorContainer = document.getElementById('kegiatanEditorList');
-            const newDiv = document.createElement('div');
-            newDiv.style.cssText = "display: flex; gap: 6px; margin-bottom: 6px;";
-            newDiv.innerHTML = `
-                <input type="text" class="kegiatan-input-item" value="" placeholder="Nama kegiatan baru..." style="padding: 8px; font-size: 0.8rem;">
-                <button type="button" onclick="this.parentElement.remove()" style="width: 40px; margin-top: 0; background: #ff5555; padding: 8px;">✕</button>
-            `;
-            editorContainer.appendChild(newDiv);
-        });
-
-        document.getElementById('simpanKegiatanBtn').addEventListener('click', () => {
-            const inputs = document.querySelectorAll('.kegiatan-input-item');
-            let listBaru = [];
-            inputs.forEach(inp => {
-                if (inp.value.trim() !== "") {
-                    listBaru.push(inp.value.trim());
-                }
-            });
-
-            if (listBaru.length === 0) {
-                showNotification("Minimal harus ada 1 kegiatan!", "error");
-                return;
-            }
-
-            const payload = {
-                action: "simpanDaftarKegiatan",
-                kegiatanList: listBaru
-            };
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.ok) {
-                    showNotification("Pilihan kegiatan berhasil diperbarui!", "success");
-                    loadDaftarKegiatan();
-                } else {
-                    showNotification("Gagal menyimpan kegiatan.", "error");
-                }
-            })
-            .catch(() => {
-                showNotification("Kesalahan jaringan.", "error");
-            });
-        });
-
-        function playSound(type) {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-
-                if (type === 'success') {
-                    oscillator.type = 'sine';
-                    oscillator.frequency.setValueAtTime(440, audioCtx.currentTime); 
-                    oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08); 
-                    
-                    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-                    
-                    oscillator.start();
-                    oscillator.stop(audioCtx.currentTime + 0.2);
-                } else {
-                    oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
-                    oscillator.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
-                    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-                    oscillator.start();
-                    oscillator.stop(audioCtx.currentTime + 0.35);
-                }
-            } catch (e) {}
-        }
-
-        function showNotification(message, type = 'success') {
-            const toast = document.getElementById('toast-notification');
-            const toastMsg = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastMsg.textContent = message;
-            toast.className = ''; 
-
-            if (type === 'success') {
-                toast.classList.add('toast-success');
-                toastIcon.textContent = '✓';
-                playSound('success');
-            } else {
-                toast.classList.add('toast-error');
-                toastIcon.textContent = '✕';
-                playSound('error');
-            }
-
-            toast.classList.add('show');
-            setTimeout(() => { toast.classList.remove('show'); }, 3500);
-        }
-
-        let logoClicks = 0;
-        let clickTimer = null;
-        const secretLogo = document.getElementById('secretLogo');
-        const adminPanel = document.getElementById('adminPanel');
-        const closeAdminBtn = document.getElementById('closeAdminBtn');
-
-        secretLogo.addEventListener('click', () => {
-            logoClicks++;
-            if (clickTimer) clearTimeout(clickTimer);
-
-            if (logoClicks >= 3) {
-                adminPanel.style.display = 'block';
-                showNotification("Mode Admin Dibuka", "success");
-                logoClicks = 0;
-            } else {
-                clickTimer = setTimeout(() => { logoClicks = 0; }, 600);
-            }
-        });
-
-        closeAdminBtn.addEventListener('click', () => {
-            adminPanel.style.display = 'none';
-        });
-
-        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            const loading = document.getElementById('loading');
-            
-            submitBtn.style.display = 'none';
-            loading.style.display = 'block';
-
-            const payload = {
-                action: "submitAbsensi",
-                nama: document.getElementById('nama').value,
-                nim: document.getElementById('nim').value,
-                kegiatan: document.getElementById('kegiatan').value,
-                peran: document.getElementById('peran').value,
-                telp: document.getElementById('telp').value || "-",
-                keterangan: document.getElementById('keterangan').value || "Hadir"
-            };
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.ok) {
-                    showNotification("Kehadiran berhasil dicatat! Ref: " + data.refId, "success");
-                    document.getElementById('attendanceForm').reset();
-                } else {
-                    showNotification("Gagal: " + (data.message || "Kesalahan server"), "error");
-                }
-            })
-            .catch(error => {
-                showNotification("Gagal mengirim data ke server!", "error");
-            })
-            .finally(() => {
-                submitBtn.style.display = 'block';
-                loading.style.display = 'none';
-            });
-        });
-
-        let isVerified = false;
-        const sliderThumb = document.getElementById('sliderThumb');
-        const sliderContainer = document.getElementById('sliderContainer');
-        const sliderText = document.getElementById('sliderText');
-        const adminLoginBtn = document.getElementById('adminLoginBtn');
-
-        let isDragging = false;
-        let startX = 0;
-
-        function startDrag(clientX) {
-            if (isVerified) return;
-            isDragging = true;
-            startX = clientX - sliderThumb.offsetLeft;
-        }
-
-        function onDrag(clientX) {
-            if (!isDragging || isVerified) return;
-            let moveX = clientX - startX;
-            let maxMove = sliderContainer.clientWidth - sliderThumb.clientWidth;
-
-            if (moveX < 0) moveX = 0;
-            if (moveX > maxMove) moveX = maxMove;
-
-            sliderThumb.style.left = moveX + 'px';
-
-            if (moveX >= maxMove * 0.9) {
-                isVerified = true;
-                isDragging = false;
-                sliderThumb.style.left = maxMove + 'px';
-                sliderContainer.classList.add('verified');
-                sliderText.textContent = 'Verifikasi Berhasil ✓';
-                adminLoginBtn.removeAttribute('disabled');
-                playSound('success');
-            }
-        }
-
-        function endDrag() {
-            if (!isVerified && isDragging) {
-                isDragging = false;
-                sliderThumb.style.left = '0px';
-            }
-        }
-
-        sliderThumb.addEventListener('mousedown', (e) => startDrag(e.clientX));
-        window.addEventListener('mousemove', (e) => onDrag(e.clientX));
-        window.addEventListener('mouseup', endDrag);
-
-        sliderThumb.addEventListener('touchstart', (e) => {
-            startDrag(e.touches[0].clientX);
-        }, { passive: true });
-
-        window.addEventListener('touchmove', (e) => {
-            if (isDragging) {
-                onDrag(e.touches[0].clientX);
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchend', endDrag);
-
-        adminLoginBtn.addEventListener('click', function() {
-            const pass = document.getElementById('adminPass').value;
-
-            if (!isVerified) {
-                showNotification("Geser slider verifikasi terlebih dahulu!", "error");
-                return;
-            }
-
-            if (!pass) {
-                showNotification("Masukkan password admin!", "error");
-                return;
-            }
-
-            const loginPayload = {
-                action: "adminLogin",
-                username: "admin",
-                password: pass
-            };
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(loginPayload)
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.ok) {
-                    showNotification("Login Admin Berhasil!", "success");
-                    localStorage.setItem("isAdminLoggedIn", "true");
-                    
-                    document.getElementById('loginFormArea').style.display = 'none';
-                    document.getElementById('adminDashboard').style.display = 'block';
-                } else {
-                    showNotification("Password Admin Salah!", "error");
-                    isVerified = false;
-                    sliderContainer.classList.remove('verified');
-                    sliderThumb.style.left = '0px';
-                    sliderText.textContent = 'Geser ke kanan untuk verifikasi';
-                    adminLoginBtn.setAttribute('disabled', 'true');
-                    document.getElementById('adminPass').value = '';
-                }
-            })
-            .catch(() => {
-                showNotification("Terjadi kesalahan koneksi!", "error");
-            });
-        });
-
-        document.getElementById('loadRekapBtn').addEventListener('click', function() {
-            const tbody = document.getElementById('rekapTableBody');
-            const selectedFilter = document.getElementById('filterRekapKegiatan').value;
-            
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #555;">Memuat data kegiatan: <b>${selectedFilter}</b>...</td></tr>`;
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: "getRekapAbsensi", filterKegiatan: selectedFilter })
-            })
-            .then(res => res.json())
-            .then(resData => {
-                if (resData.ok) {
-                    if (resData.data.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777;">Belum ada data absensi untuk kegiatan ini.</td></tr>`;
-                        return;
-                    }
-
-                    let html = '';
-                    resData.data.forEach(item => {
-                        html += `<tr>
-                            <td>${item.timestamp}</td>
-                            <td><strong>${item.nama}</strong><br><span style="font-size:10px; color:#555;">Telp: ${item.telp}</span></td>
-                            <td>${item.nim}</td>
-                            <td>${item.kegiatan}<br><span style="font-size:10px; color:#555;">Peran: ${item.peran}</span></td>
-                            <td><b>${item.keterangan}</b></td>
-                        </tr>`;
-                    });
-                    tbody.innerHTML = html;
-                    showNotification("Rekap berhasil dimuat!", "success");
-                } else {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ff5555;">Gagal memuat rekap.</td></tr>`;
-                    showNotification("Gagal memuat rekap data", "error");
-                }
-            })
-            .catch(err => {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ff5555;">Kesalahan jaringan.</td></tr>`;
-                showNotification("Kesalahan jaringan server", "error");
-            });
-        });
-    </script>
+<div id="toast-notification"><span id="toast-icon">✓</span><span id="toast-message">Pesan...</span></div>
+<div class="container">
+<div class="brand-header">
+<img src="logo-lkei.png" alt="Logo" class="brand-logo-img" id="secretLogo">
+<h1>Lembaga Kajian Ekonomi Islam</h1>
+</div>
+<form id="attendanceForm">
+<div class="form-group"><label>Nama</label><input type="text" id="nama" required></div>
+<div class="form-group"><label>NIM</label><input type="text" id="nim" required></div>
+<div class="form-group"><label>Kegiatan</label><select id="kegiatan" required><option value="">-- Memuat --</option></select></div>
+<div class="form-group"><label>Peran</label><select id="peran" required><option value="Peserta">Peserta</option><option value="Panitia">Panitia</option></select></div>
+<div class="form-group"><label>Telp / WA</label><input type="text" id="telp" required></div>
+<div class="form-group"><label>Keterangan</label><select id="keterangan" required><option value="Hadir">Hadir</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option></select></div>
+<button type="submit" id="submitBtn">Kirim Kehadiran</button>
+<div id="loading">Menyimpan...</div>
+</form>
+<div class="quote-box"><span id="quoteCategory">// Quote</span>
+<span id="quoteText"></span></div>
+<div id="adminPanel">
+<div class="admin-header-title"><span>Admin</span><button type="button" class="close-admin" id="closeAdminBtn">Tutup</button></div>
+<div id="loginFormArea">
+<div class="form-group"><label>Password</label><input type="password" id="adminPass"></div>
+<div class="slider-container" id="sliderContainer"><div id="sliderThumb">➔</div><span id="sliderText">Geser untuk verifikasi</span></div>
+<button type="button" id="adminLoginBtn" disabled>Masuk</button>
+</div>
+<div id="adminDashboard" style="display:none;">
+<div style="margin-bottom:15px;"><label>Kelola Kegiatan</label><div id="kegiatanEditorList"></div><button type="button" id="tambahInputKegiatanBtn">+ Baris</button><button type="button" id="simpanKegiatanBtn" style="background:#008855;">Simpan</button></div>
+<div style="margin-bottom:15px;"><label>Filter Rekap</label><select id="filterRekapKegiatan"><option value="Semua">Semua</option></select><button type="button" id="loadRekapBtn">Muat Rekap</button></div>
+<div class="rekap-table-container"><table class="rekap-table"><thead><tr><th>Waktu</th><th>Nama</th><th>NIM</th><th>Kegiatan</th><th>Ket</th></tr></thead><tbody id="rekapTableBody"><tr><td colspan="5">Kosong</td></tr></tbody></table></div>
+</div>
+</div>
+</div>
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
+function showNotification(msg,type='success'){
+const t=document.getElementById('toast-notification'),m=document.getElementById('toast-message'),i=document.getElementById('toast-icon');
+m.textContent=msg;t.className='';
+if(type==='success'){t.classList.add('toast-success');i.textContent='✓';}else{t.classList.add('toast-error');i.textContent='✕';}
+t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);
+}
+function loadDaftarKegiatan(){
+fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:"getDaftarKegiatan"})}).then(r=>r.json()).then(d=>{
+if(d.ok){
+let h='<option value="">-- Pilih --</option>',f='<option value="Semua">Semua</option>',e='';
+d.data.forEach(k=>{h+=<option value="${k}">${k}</option>;f+=<option value="${k}">${k}</option>;e+=<div style="display:flex;gap:6px;margin-bottom:6px;"><input type="text" class="kegiatan-input-item" value="${k}"><button type="button" onclick="this.parentElement.remove()" style="width:40px;background:#ff5555;margin-top:0;">✕</button></div>;});
+document.getElementById('kegiatan').innerHTML=h;
+document.getElementById('filterRekapKegiatan').innerHTML=f;
+document.getElementById('kegiatanEditorList').innerHTML=e;
+}
+});
+}
+window.addEventListener('DOMContentLoaded',loadDaftarKegiatan);
+document.getElementById('tambahInputKegiatanBtn').addEventListener('click',()=>{
+const d=document.createElement('div');d.style.cssText="display:flex;gap:6px;margin-bottom:6px;";
+d.innerHTML='<input type="text" class="kegiatan-input-item" placeholder="Baru..."><button type="button" onclick="this.parentElement.remove()" style="width:40px;background:#ff5555;margin-top:0;">✕</button>';
+document.getElementById('kegiatanEditorList').appendChild(d);
+});
+document.getElementById('simpanKegiatanBtn').addEventListener('click',()=>{
+let l=[];document.querySelectorAll('.kegiatan-input-item').forEach(i=>{if(i.value.trim())l.push(i.value.trim())});
+if(!l.length)return showNotification("Minimal 1 kegiatan","error");
+fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:"simpanDaftarKegiatan",kegiatanList:l})}).then(r=>r.json()).then(d=>{if(d.ok){showNotification("Berhasil disimpan");loadDaftarKegiatan();}});
+});
+let clicks=0,timer=null;
+document.getElementById('secretLogo').addEventListener('click',()=>{
+clicks++;if(timer)clearTimeout(timer);
+if(clicks>=3){document.getElementById('adminPanel').style.display='block';showNotification("Admin Dibuka");clicks=0;}else{timer=setTimeout(()=>clicks=0,600);}
+});
+document.getElementById('closeAdminBtn').addEventListener('click',()=>{
+const p=document.getElementById('adminPanel');p.classList.add('minimizing');
+setTimeout(()=>{p.style.display='none';p.classList.remove('minimizing');},350);
+});
+document.getElementById('attendanceForm').addEventListener('submit',e=>{
+e.preventDefault();
+const b=document.getElementById('submitBtn'),l=document.getElementById('loading');
+b.style.display='none';l.style.display='block';
+fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({
+action:"submitAbsensi",nama:document.getElementById('nama').value,nim:document.getElementById('nim').value,
+kegiatan:document.getElementById('kegiatan').value,peran:document.getElementById('peran').value,
+telp:document.getElementById('telp').value,keterangan:document.getElementById('keterangan').value
+})}).then(r=>r.json()).then(d=>{
+if(d.ok){showNotification("Berhasil dicatat!");document.getElementById('attendanceForm').reset();}else{showNotification("Gagal","error");}
+}).catch(()=>showNotification("Kesalahan jaringan","error")).finally(()=>{b.style.display='block';l.style.display='none';});
+});
+let isV=false,isD=false,startX=0;
+const thumb=document.getElementById('sliderThumb'),cont=document.getElementById('sliderContainer'),txt=document.getElementById('sliderText'),btn=document.getElementById('adminLoginBtn');
+thumb.addEventListener('mousedown',e=>{if(!isV){isD=true;startX=e.clientX-thumb.offsetLeft;}});
+window.addEventListener('mousemove',e=>{
+if(!isD||isV)return;let m=e.clientX-startX,max=cont.clientWidth-thumb.clientWidth;
+if(m<0)m=0;if(m>max)m=max;thumb.style.left=m+'px';
+if(m>=max*0.9){isV=true;isD=false;thumb.style.left=max+'px';cont.classList.add('verified');txt.textContent='Terverifikasi ✓';btn.removeAttribute('disabled');}
+});
+window.addEventListener('mouseup',()=>{if(!isV&&isD){isD=false;thumb.style.left='0px';}});
+document.getElementById('adminLoginBtn').addEventListener('click',()=>{
+fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:"adminLogin",username:"admin",password:document.getElementById('adminPass').value})})
+.then(r=>r.json()).then(d=>{
+if(d.ok){showNotification("Login Sukses");document.getElementById('loginFormArea').style.display='none';document.getElementById('adminDashboard').style.display='block';}
+else{showNotification("Password Salah","error");isV=false;cont.classList.remove('verified');thumb.style.left='0px';txt.textContent='Geser untuk verifikasi';btn.setAttribute('disabled','true');}
+});
+});
+document.getElementById('loadRekapBtn').addEventListener('click',()=>{
+const tb=document.getElementById('rekapTableBody'),f=document.getElementById('filterRekapKegiatan').value;
+tb.innerHTML=<tr><td colspan="5">Memuat...</td></tr>;
+fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:"getRekapAbsensi",filterKegiatan:f})}).then(r=>r.json()).then(d=>{
+if(d.ok){
+if(!d.data.length)return tb.innerHTML=<tr><td colspan="5">Kosong</td></tr>;
+let h='';d.data.forEach(i=>{h+=<tr><td>${i.timestamp}</td><td><b>${i.nama}</b></td><td>${i.nim}</td><td>${i.kegiatan}</td><td><b>${i.keterangan}</b></td></tr>;});
+tb.innerHTML=h;showNotification("Rekap dimuat");
+}
+});
+});
+</script>
 </body>
 </html>
