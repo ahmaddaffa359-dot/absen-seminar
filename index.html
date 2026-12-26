@@ -52,7 +52,6 @@ textarea{min-height:50px;resize:vertical}
 .val{font-size:.85rem;font-weight:800;color:var(--text)}
 .itop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
 
-/* Dock Bersih Tanpa Box, Hanya Animasi Garis Bawah */
 .dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--bg);border-top:2px solid var(--bd);padding:8px 12px;display:flex;gap:12px;z-index:99;backdrop-filter:blur(8px)}
 .db{flex:1;border:none;background:transparent;padding:6px 2px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.6rem;text-transform:lowercase;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;transition:color .2s ease}
 .db-icon{width:16px;height:16px;stroke:currentColor;transition:transform .2s ease}
@@ -102,7 +101,7 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
       <img src="logo-lkei.png" class="hd-logo" alt="logo lkei" onerror="this.style.display='none'">
       <div>
         <h1>lembaga kajian ekonomi islam</h1>
-        <p>sistem absensi 2027 // v8</p>
+        <p>sistem absensi 2027 // v10</p>
       </div>
     </div>
     <div class="hd-r">
@@ -111,10 +110,16 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
     </div>
   </header>
 
+  <!-- VIEW FORM -->
   <div id="vForm" class="view on">
     <h3 class="sect">identitas kehadiran</h3>
     <form id="fAbsen" novalidate>
-      <div class="fg"><label>nama kegiatan</label><input id="kSel" type="text" placeholder="contoh: seminar_ekonomi_2027" required></div>
+      <div class="fg">
+        <label>pilih kegiatan <span class="opt">(sesuai pilihan aktif)</span></label>
+        <select id="kegSelect" required>
+          <option value="">memuat daftar kegiatan...</option>
+        </select>
+      </div>
       <div class="fg"><label>peran</label><select id="pSel"><option value="Peserta">peserta</option><option value="Panitia">panitia</option></select></div>
       <div class="fg"><label>nama lengkap</label><input id="nIn" type="text" placeholder="contoh: budi santoso" required></div>
       <div class="fg"><label>nim / id <span class="opt">(opsional)</span></label><input id="nimIn" type="text" placeholder="202101001"></div>
@@ -125,7 +130,14 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
     </form>
   </div>
 
+  <!-- VIEW REKAP -->
   <div id="vRekap" class="view">
+    <div class="fg" style="margin-bottom:14px">
+      <label>pilih kegiatan untuk rekap</label>
+      <select id="rKegSelect" style="width:100%;padding:10px 12px;border:none;border-bottom:2px solid var(--bd);background:var(--inp);color:var(--text);font-size:.84rem">
+        <option value="">pilih kegiatan...</option>
+      </select>
+    </div>
     <div class="stats">
       <div><div class="lbl">total</div><div class="sv" id="stTot">0</div></div>
       <div><div class="lbl">peserta</div><div class="sv" id="stPes">0</div></div>
@@ -141,6 +153,7 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
     </table>
   </div>
 
+  <!-- VIEW ADMIN -->
   <div id="vAdmin" class="view">
     <section id="aGate">
       <h3 class="sect">login administrator</h3>
@@ -157,6 +170,23 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
         <h3 class="sect" style="margin:0">panel kontrol & status</h3>
         <button class="btn-sm" id="aOut" style="background:var(--redbg);color:var(--red)">keluar</button>
       </div>
+      
+      <!-- PENGATURAN PILIHAN KEGIATAN AKTIF OLEH ADMIN -->
+      <div style="background:var(--inp);padding:12px;border:2px solid var(--bd);margin-bottom:16px">
+        <label style="margin-bottom:6px">daftar kegiatan aktif (pisahkan dengan koma jika banyak)</label>
+        <div style="display:flex;gap:6px">
+          <input id="adminKegInput" type="text" placeholder="SEMINAR-ISLAM, RAPAT-KERJA" style="background:var(--bg)">
+          <button class="btn-sm" id="saveKegBtn" style="background:var(--green);color:#fff;flex-shrink:0">simpan</button>
+        </div>
+      </div>
+
+      <div class="fg" style="margin-bottom:12px">
+        <label>pilih kegiatan yang ingin dilihat datanya</label>
+        <select id="adminViewKegSelect" style="width:100%;padding:10px 12px;border:none;border-bottom:2px solid var(--bd);background:var(--inp);color:var(--text);font-size:.84rem">
+          <option value="">pilih kegiatan...</option>
+        </select>
+      </div>
+
       <div style="font-family:'JetBrains Mono',monospace;font-size:.68rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--bd)">
         status sesi: <strong id="sTxt" style="color:var(--green)">aktif menerima</strong>
       </div>
@@ -200,9 +230,34 @@ td{padding:8px;border-bottom:1px solid var(--bd)}
 document.addEventListener("DOMContentLoaded",()=>{
   setTimeout(()=>{document.getElementById("brandLoader").classList.add("hide");}, 400);
 
-  // URL Web App Google Apps Script terbaru yang diperbarui
-  const apiUrl="https://script.google.com/macros/s/AKfycbz2TEidOTNW-K9mREFbNuL9v1foM4yVK0WEpZP4JCfX0gvF6r5uIafPk85L1ni9OPweeg/exec";
+  // Link Web App Google Apps Script terbaru yang terintegrasi
+  const apiUrl="https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
   const ASK="lkei_admin_v8";
+  const KEY_ACTIVE_KEG="lkei_active_kegiatan_list";
+
+  function getDefaultKegiatan(){
+    return "SEMINAR-ISLAM, RAPAT-KERJA-2027";
+  }
+
+  function getKegiatanList(){
+    const raw = localStorage.getItem(KEY_ACTIVE_KEG) || getDefaultKegiatan();
+    return raw.split(",").map(s=>s.trim()).filter(Boolean);
+  }
+
+  function populateDropdowns(){
+    const list = getKegiatanList();
+    const opts = list.map(k=>`<option value="${k}">${k}</option>`).join("");
+    
+    document.getElementById("kegSelect").innerHTML = opts || `<option value="">belum ada kegiatan</option>`;
+    document.getElementById("rKegSelect").innerHTML = `<option value="">pilih kegiatan...</option>` + opts;
+    document.getElementById("adminViewKegSelect").innerHTML = `<option value="">pilih kegiatan...</option>` + opts;
+    
+    const adminInput = document.getElementById("adminKegInput");
+    if(adminInput && document.activeElement !== adminInput) {
+      adminInput.value = localStorage.getItem(KEY_ACTIVE_KEG) || getDefaultKegiatan();
+    }
+  }
+  populateDropdowns();
 
   const thm=document.getElementById("thm");
   if(localStorage.getItem("lkei_th")==="d"){document.body.classList.add("dark");thm.textContent="☀";}
@@ -213,8 +268,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   function go(p){
     [vF,vR,vA].forEach(v=>v.classList.remove("on"));
-    if(p==="form")vF.classList.add("on");
-    else if(p==="rekap"){vR.classList.add("on");loadRekap();}
+    if(p==="form"){vF.classList.add("on");populateDropdowns();}
+    else if(p==="rekap"){vR.classList.add("on");populateDropdowns();}
     else if(p==="admin"){vA.classList.add("on");renderAdmin();}
     
     dbs.forEach(b=>{
@@ -232,12 +287,22 @@ document.addEventListener("DOMContentLoaded",()=>{
     setTimeout(()=>c.innerHTML="",1800);
   }
 
+  document.getElementById("saveKegBtn").onclick=()=>{
+    const val=document.getElementById("adminKegInput").value.trim();
+    if(!val){notify("masukkan minimal satu kegiatan!");return;}
+    localStorage.setItem(KEY_ACTIVE_KEG, val);
+    populateDropdowns();
+    notify("daftar kegiatan disimpan!");
+    loadAdminData();
+  };
+
   const fAb=document.getElementById("fAbsen");
   fAb.onsubmit=async e=>{
     e.preventDefault();
-    const keg=document.getElementById("kSel").value.trim();
+    const keg=document.getElementById("kegSelect").value;
     const nama=document.getElementById("nIn").value.trim();
-    if(!keg||!nama){notify("isi nama kegiatan & nama lengkap!");return;}
+    if(!keg){notify("pilih kegiatan terlebih dahulu!");return;}
+    if(!nama){notify("isi nama lengkap dulu!");return;}
     
     try{
       const r=await fetch(apiUrl,{method:"POST",body:JSON.stringify({
@@ -249,16 +314,19 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(d.ok){
         document.getElementById("mR").textContent=d.refId;
         document.getElementById("mo").classList.add("on");
-        fAb.reset();
+        document.getElementById("nIn").value="";
+        document.getElementById("nimIn").value="";
+        document.getElementById("tIn").value="";
+        document.getElementById("kIn").value="";
       }else{notify(d.message||"gagal");}
     }catch(err){notify("kesalahan jaringan");console.error(err);}
   };
   document.getElementById("mC").onclick=()=>document.getElementById("mo").classList.remove("on");
 
   async function loadRekap(){
-    const keg=document.getElementById("kSel").value.trim();
+    const keg=document.getElementById("rKegSelect").value;
     const rBody=document.getElementById("rBody");
-    if(!keg){rBody.innerHTML=`<tr><td colspan="4" class="empty">isi nama kegiatan dulu di form.</td></tr>`;return;}
+    if(!keg){rBody.innerHTML=`<tr><td colspan="4" class="empty">pilih kegiatan terlebih dahulu.</td></tr>`;return;}
     try{
       const r=await fetch(`${apiUrl}?action=rekap&kegiatan=${encodeURIComponent(keg)}`);
       const d=await r.json();
@@ -266,10 +334,11 @@ document.addEventListener("DOMContentLoaded",()=>{
       document.getElementById("stTot").textContent=rows.length;
       document.getElementById("stPes").textContent=rows.filter(x=>x.peran!=="Panitia").length;
       document.getElementById("stPan").textContent=rows.filter(x=>x.peran==="Panitia").length;
-      rBody.innerHTML=rows.length?rows.map(r=>`<tr><td>${r.waktu}</td><td><b>${r.nama}</b></td><td><span class="bp ${r.peran.toLowerCase()}">${r.peran}</span></td><td><span class="brf">${r.refId}</span></td></tr>`).join(""):`<tr><td colspan="4" class="empty">belum ada data.</td></tr>`;
+      rBody.innerHTML=rows.length?rows.map(r=>`<tr><td>${r.waktu}</td><td><b>${r.nama}</b></td><td><span class="bp ${r.peran.toLowerCase()}">${r.peran}</span></td><td><span class="brf">${r.refId}</span></td></tr>`).join(""):`<tr><td colspan="4" class="empty">belum ada data untuk kegiatan ini.</td></tr>`;
     }catch{rBody.innerHTML=`<tr><td colspan="4" class="empty">gagal memuat data.</td></tr>`;}
   }
   document.getElementById("rRef").onclick=loadRekap;
+  document.getElementById("rKegSelect").onchange=loadRekap;
 
   const aGate=document.getElementById("aGate"),aPanel=document.getElementById("aPanel"),aBody=document.getElementById("aBody");
   const getCr=()=>{try{return JSON.parse(sessionStorage.getItem(ASK));}catch{return null;}};
@@ -278,7 +347,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     const c=getCr(),ok=!!(c?.username&&c?.password);
     aGate.style.display=ok?"none":"block";
     aPanel.style.display=ok?"block":"none";
-    if(ok) loadAdminData();
+    if(ok){
+      populateDropdowns();
+      loadAdminData();
+    }
   }
 
   document.getElementById("aLForm").onsubmit=async e=>{
@@ -298,8 +370,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("aOut").onclick=()=>{sessionStorage.removeItem(ASK);renderAdmin();};
 
   async function loadAdminData(){
-    const c=getCr(),keg=document.getElementById("kSel").value.trim();
-    if(!keg){aBody.innerHTML=`<tr><td colspan="4" class="empty">masukkan nama kegiatan di form dulu.</td></tr>`;return;}
+    const c=getCr(),keg=document.getElementById("adminViewKegSelect").value;
+    if(!keg){aBody.innerHTML=`<tr><td colspan="4" class="empty">pilih kegiatan pada dropdown di atas.</td></tr>`;return;}
     try{
       const r=await fetch(apiUrl,{method:"POST",body:JSON.stringify({action:"adminRekap",username:c.username,password:c.password,kegiatan:keg})});
       const d=await r.json();
@@ -308,11 +380,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     }catch{aBody.innerHTML=`<tr><td colspan="4" class="empty">gagal memuat.</td></tr>`;}
   }
   document.getElementById("bRef").onclick=loadAdminData;
+  document.getElementById("adminViewKegSelect").onchange=loadAdminData;
   
   aBody.onclick=async e=>{
     const btn=e.target.closest("button[data-r]");if(!btn)return;
     if(!confirm("hapus data?"))return;
-    const c=getCr(),keg=document.getElementById("kSel").value.trim();
+    const c=getCr(),keg=document.getElementById("adminViewKegSelect").value;
     try{
       await fetch(apiUrl,{method:"POST",body:JSON.stringify({action:"hapusEntri",username:c.username,password:c.password,kegiatan:keg,refId:btn.dataset.r})});
       loadAdminData();
