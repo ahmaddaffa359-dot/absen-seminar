@@ -95,13 +95,6 @@
             line-height: 1.3;
         }
 
-        .brand-title-group p {
-            font-size: 0.75rem;
-            margin: 0;
-            color: #666;
-            text-transform: uppercase;
-        }
-
         .form-group {
             margin-bottom: 16px;
         }
@@ -339,7 +332,6 @@
             <img src="logo-lkei.png" alt="Logo Lembaga Kajian Ekonomi Islam" class="brand-logo-img" id="secretLogo" title="Sistem Lembaga Kajian Ekonomi Islam">
             <div class="brand-title-group">
                 <h1>Lembaga Kajian Ekonomi Islam</h1>
-                <p>Divisi Kewirausahaan 2027</p>
             </div>
         </div>
         
@@ -357,10 +349,7 @@
             <div class="form-group">
                 <label for="kegiatan">Pilih Kegiatan</label>
                 <select id="kegiatan" name="kegiatan" required>
-                    <option value="">-- Pilih Kegiatan --</option>
-                    <option value="Rapat Pleno">Rapat Pleno</option>
-                    <option value="Gathering Divisi">Gathering Divisi</option>
-                    <option value="Work Program Divisi">Work Program Divisi</option>
+                    <option value="">-- Memuat Kegiatan --</option>
                 </select>
             </div>
 
@@ -369,7 +358,6 @@
                 <select id="peran" name="peran" required>
                     <option value="Peserta">Peserta</option>
                     <option value="Panitia">Panitia</option>
-                    <option value="Pengurus Inti">Pengurus Inti</option>
                 </select>
             </div>
 
@@ -422,9 +410,21 @@
 
             <div class="admin-sub-section" id="adminDashboard">
                 <p style="font-size: 0.8rem; font-weight: bold; color: #008855; margin-top: 0;">✓ Login Admin Berhasil</p>
-                <p style="font-size: 0.8rem; color: #555; margin-bottom: 10px;">Data rekapitulasi kehadiran peserta:</p>
                 
-                <button type="button" id="loadRekapBtn" style="background-color: #111; margin-top: 0; padding: 10px; font-size: 0.8rem;">Muat / Perbarui Rekap Absensi</button>
+                <div style="margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px;">
+                    <label style="font-size: 0.8rem;">Kelola Pilihan Kegiatan</label>
+                    <div id="kegiatanEditorList" style="margin-bottom: 10px;"></div>
+                    <button type="button" id="tambahInputKegiatanBtn" style="background-color: #555; padding: 6px; font-size: 0.75rem; margin-top: 4px;">+ Tambah Baris Kegiatan</button>
+                    <button type="button" id="simpanKegiatanBtn" style="background-color: #008855; padding: 10px; font-size: 0.8rem;">Simpan Perubahan Kegiatan</button>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-size: 0.8rem;" for="filterRekapKegiatan">Filter Rekap Berdasarkan Kegiatan</label>
+                    <select id="filterRekapKegiatan" style="padding: 8px; font-size: 0.8rem; margin-bottom: 8px;">
+                        <option value="Semua">-- Semua Kegiatan --</option>
+                    </select>
+                    <button type="button" id="loadRekapBtn" style="background-color: #111; margin-top: 0; padding: 10px; font-size: 0.8rem;">Muat / Perbarui Rekap Absensi</button>
+                </div>
                 
                 <div class="rekap-table-container">
                     <table class="rekap-table" id="rekapTable">
@@ -439,7 +439,7 @@
                         </thead>
                         <tbody id="rekapTableBody">
                             <tr>
-                                <td colspan="5" style="text-align: center; color: #777;">Klik tombol muat di atas.</td>
+                                <td colspan="5" style="text-align: center; color: #777;">Pilih filter dan klik muat di atas.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -588,7 +588,45 @@
             typeWriter();
         }
 
+        function loadDaftarKegiatan() {
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: "getDaftarKegiatan" })
+            })
+            .then(res => res.json())
+            .then(resData => {
+                if (resData.ok) {
+                    const selectDropdown = document.getElementById('kegiatan');
+                    const filterDropdown = document.getElementById('filterRekapKegiatan');
+                    const editorContainer = document.getElementById('kegiatanEditorList');
+                    
+                    let dropdownHTML = '<option value="">-- Pilih Kegiatan --</option>';
+                    let filterHTML = '<option value="Semua">-- Semua Kegiatan --</option>';
+                    
+                    resData.data.forEach(keg => {
+                        dropdownHTML += `<option value="${keg}">${keg}</option>`;
+                        filterHTML += `<option value="${keg}">${keg}</option>`;
+                    });
+                    
+                    selectDropdown.innerHTML = dropdownHTML;
+                    filterDropdown.innerHTML = filterHTML;
+
+                    let editorHTML = '';
+                    resData.data.forEach((keg, index) => {
+                        editorHTML += `<div style="display: flex; gap: 6px; margin-bottom: 6px;">
+                            <input type="text" class="kegiatan-input-item" value="${keg}" style="padding: 8px; font-size: 0.8rem;">
+                            <button type="button" onclick="this.parentElement.remove()" style="width: 40px; margin-top: 0; background: #ff5555; padding: 8px;">✕</button>
+                        </div>`;
+                    });
+                    editorContainer.innerHTML = editorHTML;
+                }
+            })
+            .catch(err => console.log("Gagal memuat kegiatan"));
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
+            loadDaftarKegiatan();
             updateQuoteDisplay();
             setInterval(() => {
                 const newInterval = Math.floor(Date.now() / 30000);
@@ -596,6 +634,55 @@
                     updateQuoteDisplay();
                 }
             }, 3000);
+        });
+
+        document.getElementById('tambahInputKegiatanBtn').addEventListener('click', () => {
+            const editorContainer = document.getElementById('kegiatanEditorList');
+            const newDiv = document.createElement('div');
+            newDiv.style.cssText = "display: flex; gap: 6px; margin-bottom: 6px;";
+            newDiv.innerHTML = `
+                <input type="text" class="kegiatan-input-item" value="" placeholder="Nama kegiatan baru..." style="padding: 8px; font-size: 0.8rem;">
+                <button type="button" onclick="this.parentElement.remove()" style="width: 40px; margin-top: 0; background: #ff5555; padding: 8px;">✕</button>
+            `;
+            editorContainer.appendChild(newDiv);
+        });
+
+        document.getElementById('simpanKegiatanBtn').addEventListener('click', () => {
+            const inputs = document.querySelectorAll('.kegiatan-input-item');
+            let listBaru = [];
+            inputs.forEach(inp => {
+                if (inp.value.trim() !== "") {
+                    listBaru.push(inp.value.trim());
+                }
+            });
+
+            if (listBaru.length === 0) {
+                showNotification("Minimal harus ada 1 kegiatan!", "error");
+                return;
+            }
+
+            const payload = {
+                action: "simpanDaftarKegiatan",
+                kegiatanList: listBaru
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.ok) {
+                    showNotification("Pilihan kegiatan berhasil diperbarui!", "success");
+                    loadDaftarKegiatan();
+                } else {
+                    showNotification("Gagal menyimpan kegiatan.", "error");
+                }
+            })
+            .catch(() => {
+                showNotification("Kesalahan jaringan.", "error");
+            });
         });
 
         function playSound(type) {
@@ -823,18 +910,20 @@
 
         document.getElementById('loadRekapBtn').addEventListener('click', function() {
             const tbody = document.getElementById('rekapTableBody');
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #555;">Memuat data dari Google Sheets...</td></tr>`;
+            const selectedFilter = document.getElementById('filterRekapKegiatan').value;
+            
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #555;">Memuat data kegiatan: <b>${selectedFilter}</b>...</td></tr>`;
 
             fetch(SCRIPT_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: "getRekapAbsensi" })
+                body: JSON.stringify({ action: "getRekapAbsensi", filterKegiatan: selectedFilter })
             })
             .then(res => res.json())
             .then(resData => {
                 if (resData.ok) {
                     if (resData.data.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777;">Belum ada data absensi masuk.</td></tr>`;
+                        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777;">Belum ada data absensi untuk kegiatan ini.</td></tr>`;
                         return;
                     }
 
@@ -849,7 +938,7 @@
                         </tr>`;
                     });
                     tbody.innerHTML = html;
-                    showNotification("Data rekap berhasil dimuat!", "success");
+                    showNotification("Rekap berhasil dimuat!", "success");
                 } else {
                     tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ff5555;">Gagal memuat rekap.</td></tr>`;
                     showNotification("Gagal memuat rekap data", "error");
